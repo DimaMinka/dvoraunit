@@ -57,7 +57,7 @@ export default function GearHubView({
 
   return (
     <div className="scanlines grid-backdrop min-h-screen bg-[#121212] text-[#e5e2e1] selection:bg-[#bccca1] selection:text-[#121212]">
-      <div className="mx-auto flex min-h-screen w-full max-w-[430px] flex-col">
+      <div className="relative z-10 mx-auto flex min-h-screen w-full max-w-[430px] flex-col">
         {/* Sticky Header */}
         <header className="sticky top-0 z-30 flex items-center justify-between border-b border-[#4a4e52]/40 bg-[#121212]/95 px-3 py-2.5 backdrop-blur-sm">
           <button
