@@ -6,6 +6,7 @@ import {
 } from "lucide-react";
 import MissionPrepPage from "./pages/MissionPrepPage";
 import PatchOrderPage from "./pages/PatchOrderPage";
+import GearPage from "./pages/GearPage";
 
 export default function App() {
   const [sysTime, setSysTime] = useState("");
@@ -20,6 +21,9 @@ export default function App() {
     if (path.includes("/patch") || hash.includes("/patch")) {
       return "/patch";
     }
+    if (path.includes("/gear") || hash.includes("/gear")) {
+      return "/gear";
+    }
     return "/";
   });
 
@@ -32,6 +36,8 @@ export default function App() {
         setCurrentPath("/prep");
       } else if (path.includes("/patch") || hash.includes("/patch")) {
         setCurrentPath("/patch");
+      } else if (path.includes("/gear") || hash.includes("/gear")) {
+        setCurrentPath("/gear");
       } else {
         setCurrentPath("/");
       }
@@ -74,6 +80,11 @@ export default function App() {
   // If on /patch, render PatchOrderPage
   if (currentPath === "/patch") {
     return <PatchOrderPage onBackToMain={() => navigateTo("/")} />;
+  }
+
+  // If on /gear, render GearPage
+  if (currentPath === "/gear") {
+    return <GearPage onBackToMain={() => navigateTo("/")} />;
   }
 
   return (

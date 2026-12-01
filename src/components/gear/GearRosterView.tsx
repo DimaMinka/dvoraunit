@@ -164,21 +164,22 @@ export default function GearRosterView({
               </div>
             ) : (
               filteredFighters.map((fighter) => (
-                <FighterRow
-                  key={fighter.slot}
-                  fighter={fighter}
-                  itemType={itemType}
-                  isExpanded={isSized && expandedSlot === fighter.slot}
-                  onToggleExpand={() =>
-                    setExpandedSlot((prev) =>
-                      prev === fighter.slot ? null : fighter.slot,
-                    )
-                  }
-                  onToggleStatus={() => onToggleStatus(fighter.slot)}
-                  onChangeShirtSize={(size) => onChangeShirtSize(fighter.slot, size)}
-                  onChangePantsWaist={(waist) => onChangePantsWaist(fighter.slot, waist)}
-                  onChangePantsInseam={(inseam) => onChangePantsInseam(fighter.slot, inseam)}
-                />
+                <React.Fragment key={fighter.slot}>
+                  <FighterRow
+                    fighter={fighter}
+                    itemType={itemType}
+                    isExpanded={isSized && expandedSlot === fighter.slot}
+                    onToggleExpand={() =>
+                      setExpandedSlot((prev) =>
+                        prev === fighter.slot ? null : fighter.slot,
+                      )
+                    }
+                    onToggleStatus={() => onToggleStatus(fighter.slot)}
+                    onChangeShirtSize={(size) => onChangeShirtSize(fighter.slot, size)}
+                    onChangePantsWaist={(waist) => onChangePantsWaist(fighter.slot, waist)}
+                    onChangePantsInseam={(inseam) => onChangePantsInseam(fighter.slot, inseam)}
+                  />
+                </React.Fragment>
               ))
             )}
           </section>
