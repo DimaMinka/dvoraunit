@@ -46,6 +46,13 @@ export interface GearUiStrings {
   // Gallery
   slideLabel: string;
   opticalPlaceholder: string;
+  // Quick Claim
+  selectYourNumber: string;
+  confirmAndSendWa: string;
+  resendWa: string;
+  confirmedBadge: string;
+  alreadyClaimedError: string;
+  claimingText: string;
 }
 
 export const GEAR_UI_TEXT: Record<GearLang, GearUiStrings> = {
@@ -91,6 +98,12 @@ export const GEAR_UI_TEXT: Record<GearLang, GearUiStrings> = {
     donateBtn: 'DONATE // SPONSOR',
     slideLabel: 'SLIDE',
     opticalPlaceholder: '[OPTICAL FEED // PLACEHOLDER]',
+    selectYourNumber: 'SELECT YOUR NUMBER',
+    confirmAndSendWa: 'CONFIRM & SEND WHATSAPP',
+    resendWa: 'RESEND WHATSAPP',
+    confirmedBadge: 'CONFIRMED',
+    alreadyClaimedError: 'SLOT ALREADY CLAIMED BY ANOTHER OPERATOR',
+    claimingText: 'CONFIRMING...',
   },
   ru: {
     dir: 'ltr',
@@ -134,5 +147,11 @@ export const GEAR_UI_TEXT: Record<GearLang, GearUiStrings> = {
     donateBtn: 'ПОДДЕРЖАТЬ // ДОНАТ',
     slideLabel: 'СЛАЙД',
     opticalPlaceholder: '[ОПТИКА // ЗАГЛУШКА]',
+    selectYourNumber: 'ВЫБЕРИ СВОЙ НОМЕР',
+    confirmAndSendWa: 'ПОДТВЕРДИТЬ И В WHATSAPP',
+    resendWa: 'ОТПРАВИТЬ ПОВТОРНО В WHATSAPP',
+    confirmedBadge: 'ПОДТВЕРЖДЕНО',
+    alreadyClaimedError: 'ЭТОТ НОМЕР УЖЕ ЗАНЯТ ДРУГИМ БОЙЦЕМ',
+    claimingText: 'ПОДТВЕРЖДЕНИЕ...',
   },
 };

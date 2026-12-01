@@ -29,6 +29,9 @@ interface FighterRowProps {
   status: FighterStatus;
   t: GearUiStrings;
   isExpanded: boolean;
+  isClaimMode?: boolean;
+  isSelectedForClaim?: boolean;
+  isClaimedRemote?: boolean;
   onToggleExpand: () => void;
   onToggleStatus: () => void;
   onChangeShirtSize: (size: ShirtSize | null) => void;
@@ -43,6 +46,9 @@ export default function FighterRow({
   status,
   t,
   isExpanded,
+  isClaimMode = false,
+  isSelectedForClaim = false,
+  isClaimedRemote = false,
   onToggleExpand,
   onToggleStatus,
   onChangeShirtSize,
@@ -50,9 +56,9 @@ export default function FighterRow({
   onChangePantsInseam,
 }: FighterRowProps) {
   const isSized = item.type === 'sized';
-  const isFixed = getFixedItemStatus(squadId, fighter.slot, item.id) !== null;
+  const isFixed = getFixedItemStatus(squadId, fighter.slot, item.id) !== null || isClaimedRemote;
   const isMissing = status === 'MISSING';
-  const isIssued = status === 'ISSUED';
+  const isIssued = status === 'ISSUED' || isClaimedRemote;
   const slotLabel = String(fighter.slot).padStart(2, '0');
   const sizeLabel = formatFighterSizeLabel(fighter);
   const hasAnySize =
@@ -75,11 +81,13 @@ export default function FighterRow({
   return (
     <div
       className={`border transition-colors ${
-        isMissing
-          ? 'border-[#d32f2f]/60 bg-[#1a1414]'
-          : isIssued
-            ? 'border-[#54623f]/60 bg-[#171a15]'
-            : 'border-[#4a4e52]/40 bg-[#171717]'
+        isSelectedForClaim
+          ? 'border-[#bccca1] bg-[#22281d] ring-1 ring-[#bccca1]/50'
+          : isMissing
+            ? 'border-[#d32f2f]/60 bg-[#1a1414]'
+            : isIssued
+              ? 'border-[#54623f]/60 bg-[#171a15]'
+              : 'border-[#4a4e52]/40 bg-[#171717]'
       }`}
     >
       {/* Collapsed Row */}
@@ -104,8 +112,14 @@ export default function FighterRow({
               <span className="flex h-6 w-6 items-center justify-center border border-[#d32f2f] bg-[#d32f2f]/20 text-[#ff6b6b]">
                 <X className="h-3.5 w-3.5 stroke-[2.5]" />
               </span>
-            ) : isIssued ? (
-              <span className="flex h-6 w-6 items-center justify-center border border-[#bccca1] bg-[#bccca1]/15 text-[#bccca1]">
+            ) : isIssued || isSelectedForClaim ? (
+              <span
+                className={`flex h-6 w-6 items-center justify-center border ${
+                  isSelectedForClaim
+                    ? 'border-[#bccca1] bg-[#bccca1] text-[#121212]'
+                    : 'border-[#bccca1] bg-[#bccca1]/15 text-[#bccca1]'
+                }`}
+              >
                 <Check className="h-3.5 w-3.5 stroke-[2.5]" />
               </span>
             ) : (

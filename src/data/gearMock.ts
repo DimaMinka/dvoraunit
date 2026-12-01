@@ -81,7 +81,21 @@ export const FIXED_GEAR_STATUS: Partial<
   Record<SquadId, Record<number, Record<string, 'ISSUED' | 'MISSING'>>>
 > = {
   'SQ-07': {
+    1: { 'patches-numbered': 'ISSUED' },
+    7: { 'patches-numbered': 'ISSUED' },
     9: { 'patches-numbered': 'ISSUED' },
+  },
+};
+
+/**
+ * Config for fixed callsigns per squad and slot.
+ */
+export const FIXED_CALLSIGNS: Partial<
+  Record<SquadId, Record<number, string>>
+> = {
+  'SQ-07': {
+    7: 'CONDOR',
+    9: 'HAWK',
   },
 };
 

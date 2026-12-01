@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { ArrowLeft, Check, MessageCircle, Share2 } from 'lucide-react';
 import {
   MockGearItem,
@@ -9,11 +9,18 @@ import {
 } from '../../data/gearMock';
 import { GearLang, GearUiStrings } from '../../i18n/gearUi';
 import {
+  claimSlotInSupabase,
+  fetchClaimedSlots,
+  loadLocalClaim,
+  saveLocalClaim,
+} from '../../lib/gearClaims';
+import {
   FighterRecord,
   getItemStats,
   getItemStatus,
 } from '../../lib/gearInventory';
 import {
+  buildPatchClaimMessage,
   buildSquadSummaryReport,
   buildWhatsAppUrl,
 } from '../../lib/gearWhatsapp';
@@ -58,6 +65,32 @@ export default function GearRosterView({
   const [expandedSlot, setExpandedSlot] = useState<number | null>(null);
   const [isGalleryOpen, setIsGalleryOpen] = useState(false);
 
+  const isClaimMode = item.id === 'patches-numbered';
+  const [remoteClaimedSlots, setRemoteClaimedSlots] = useState<number[]>([]);
+  const [pendingSlot, setPendingSlot] = useState<number | null>(null);
+  const [confirmedSlot, setConfirmedSlot] = useState<number | null>(() =>
+    isClaimMode ? loadLocalClaim(selectedSquad, item.id) : null,
+  );
+  const [isClaiming, setIsClaiming] = useState(false);
+  const [claimError, setClaimError] = useState<string | null>(null);
+
+  useEffect(() => {
+    if (!isClaimMode) return;
+    setConfirmedSlot(loadLocalClaim(selectedSquad, item.id));
+    setPendingSlot(null);
+    setClaimError(null);
+
+    let cancelled = false;
+    fetchClaimedSlots(selectedSquad, item.id).then((slots) => {
+      if (!cancelled) {
+        setRemoteClaimedSlots(slots);
+      }
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, [isClaimMode, selectedSquad, item.id]);
+
   const isSized = item.type === 'sized';
   const stats = getItemStats(fighters, item.id);
 
@@ -69,6 +102,64 @@ export default function GearRosterView({
   const squadReportUrl = buildWhatsAppUrl(
     buildSquadSummaryReport(selectedSquad, fighters, item),
   );
+
+  const handleSelectClaimSlot = (slot: number) => {
+    if (!isClaimMode || confirmedSlot !== null) return;
+    if (remoteClaimedSlots.includes(slot)) return;
+    setClaimError(null);
+    setPendingSlot((prev) => (prev === slot ? null : slot));
+  };
+
+  const handleConfirmClaim = async () => {
+    if (!isClaimMode || pendingSlot === null || isClaiming) return;
+    const fighter = fighters.find((f) => f.slot === pendingSlot);
+    if (!fighter) return;
+
+    setIsClaiming(true);
+    setClaimError(null);
+
+    const result = await claimSlotInSupabase(
+      selectedSquad,
+      item.id,
+      pendingSlot,
+      fighter.callsign,
+    );
+
+    if (result.ok === false && result.reason === 'already_claimed') {
+      setClaimError(t.alreadyClaimedError);
+      setPendingSlot(null);
+      const updated = await fetchClaimedSlots(selectedSquad, item.id);
+      setRemoteClaimedSlots(updated);
+      setIsClaiming(false);
+      return;
+    }
+
+    saveLocalClaim(selectedSquad, item.id, pendingSlot);
+    setConfirmedSlot(pendingSlot);
+    setRemoteClaimedSlots((prev) =>
+      prev.includes(pendingSlot) ? prev : [...prev, pendingSlot],
+    );
+    setPendingSlot(null);
+    setIsClaiming(false);
+
+    const msg = buildPatchClaimMessage(selectedSquad, pendingSlot, fighter.callsign);
+    window.open(buildWhatsAppUrl(msg), '_blank', 'noopener,noreferrer');
+  };
+
+  const confirmedFighter =
+    confirmedSlot !== null
+      ? fighters.find((f) => f.slot === confirmedSlot)
+      : undefined;
+  const resendWaUrl =
+    confirmedSlot !== null && confirmedFighter
+      ? buildWhatsAppUrl(
+          buildPatchClaimMessage(
+            selectedSquad,
+            confirmedSlot,
+            confirmedFighter.callsign,
+          ),
+        )
+      : '#';
 
   return (
     <div
@@ -189,6 +280,18 @@ export default function GearRosterView({
               </button>
             </div>
 
+          {/* Claim Mode Status / Error Banner */}
+          {isClaimMode && confirmedSlot !== null && (
+            <div className="border border-[#bccca1]/70 bg-[#1e241b] px-3 py-2 font-mono text-xs font-bold tracking-wider text-[#bccca1] uppercase">
+              {t.confirmedBadge}: #{String(confirmedSlot).padStart(2, '0')}
+            </div>
+          )}
+          {isClaimMode && claimError && (
+            <div className="border border-[#d32f2f] bg-[#d32f2f]/15 px-3 py-2 font-mono text-xs font-bold tracking-wider text-[#ff8a80] uppercase">
+              {claimError}
+            </div>
+          )}
+
           {/* Fighter List */}
           <section className="space-y-1.5" aria-label="Squad roster">
             {filteredFighters.length === 0 ? (
@@ -205,12 +308,19 @@ export default function GearRosterView({
                     status={getItemStatus(fighter, item.id)}
                     t={t}
                     isExpanded={isSized && expandedSlot === fighter.slot}
+                    isClaimMode={isClaimMode}
+                    isSelectedForClaim={isClaimMode && pendingSlot === fighter.slot}
+                    isClaimedRemote={isClaimMode && remoteClaimedSlots.includes(fighter.slot)}
                     onToggleExpand={() =>
                       setExpandedSlot((prev) =>
                         prev === fighter.slot ? null : fighter.slot,
                       )
                     }
-                    onToggleStatus={() => onToggleStatus(fighter.slot)}
+                    onToggleStatus={() =>
+                      isClaimMode
+                        ? handleSelectClaimSlot(fighter.slot)
+                        : onToggleStatus(fighter.slot)
+                    }
                     onChangeShirtSize={(size) => onChangeShirtSize(fighter.slot, size)}
                     onChangePantsWaist={(waist) => onChangePantsWaist(fighter.slot, waist)}
                     onChangePantsInseam={(inseam) => onChangePantsInseam(fighter.slot, inseam)}
@@ -232,15 +342,47 @@ export default function GearRosterView({
         {/* Fixed Bottom Footer */}
         <footer className="fixed right-0 bottom-0 left-0 z-30 border-t border-[#4a4e52]/40 bg-[#121212]/95 px-3 pt-2.5 pb-[calc(0.625rem+env(safe-area-inset-bottom))] backdrop-blur-sm">
           <div className="mx-auto w-full max-w-[406px]">
-            <a
-              href={squadReportUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex min-h-[46px] w-full items-center justify-center gap-2 border border-[#bccca1] bg-[#bccca1] px-4 font-mono text-xs font-bold tracking-[0.14em] text-[#121212] uppercase transition-colors hover:bg-[#d8e8bb] active:bg-[#54623f] active:text-[#e5e2e1]"
-            >
-              <MessageCircle className="h-4 w-4" />
-              <span>{t.sendSquadReport}</span>
-            </a>
+            {isClaimMode ? (
+              confirmedSlot !== null ? (
+                <a
+                  href={resendWaUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex min-h-[46px] w-full items-center justify-center gap-2 border border-[#bccca1] bg-[#1e241b] px-4 font-mono text-xs font-bold tracking-[0.14em] text-[#bccca1] uppercase transition-colors hover:bg-[#bccca1] hover:text-[#121212]"
+                >
+                  <MessageCircle className="h-4 w-4" />
+                  <span>
+                    {t.resendWa} (#{String(confirmedSlot).padStart(2, '0')})
+                  </span>
+                </a>
+              ) : (
+                <button
+                  type="button"
+                  disabled={pendingSlot === null || isClaiming}
+                  onClick={handleConfirmClaim}
+                  className="flex min-h-[46px] w-full items-center justify-center gap-2 border border-[#bccca1] bg-[#bccca1] px-4 font-mono text-xs font-bold tracking-[0.14em] text-[#121212] uppercase transition-colors hover:bg-[#d8e8bb] active:bg-[#54623f] active:text-[#e5e2e1] disabled:border-[#4a4e52]/50 disabled:bg-[#1a1a1a] disabled:text-[#8f9287]"
+                >
+                  <MessageCircle className="h-4 w-4" />
+                  <span>
+                    {isClaiming
+                      ? t.claimingText
+                      : pendingSlot !== null
+                        ? `${t.confirmAndSendWa} (#${String(pendingSlot).padStart(2, '0')})`
+                        : t.selectYourNumber}
+                  </span>
+                </button>
+              )
+            ) : (
+              <a
+                href={squadReportUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex min-h-[46px] w-full items-center justify-center gap-2 border border-[#bccca1] bg-[#bccca1] px-4 font-mono text-xs font-bold tracking-[0.14em] text-[#121212] uppercase transition-colors hover:bg-[#d8e8bb] active:bg-[#54623f] active:text-[#e5e2e1]"
+              >
+                <MessageCircle className="h-4 w-4" />
+                <span>{t.sendSquadReport}</span>
+              </a>
+            )}
           </div>
         </footer>
 

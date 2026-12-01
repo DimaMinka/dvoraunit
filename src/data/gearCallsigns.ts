@@ -1,4 +1,4 @@
-import { SquadId } from './gearMock';
+import { FIXED_CALLSIGNS, SquadId } from './gearMock';
 
 /**
  * 7 squads x 30 slots = 210 globally unique tactical callsigns.
@@ -51,7 +51,7 @@ export const SQUAD_CALLSIGNS: Record<SquadId, readonly string[]> = {
     'PUMA', 'PYTHON', 'KINETIC', 'ANVIL', 'NOMAD',
     'RAPTOR', 'PATRIOT', 'MONOLITH', 'SHADOW', 'LION',
     'LANCE', 'RIPTIDE', 'APEX', 'JACKAL', 'ODIN',
-    'CONDOR', 'HERON', 'PRISM', 'DEMON', 'REAPER',
+    'STRIKER', 'HERON', 'PRISM', 'DEMON', 'REAPER',
   ],
   'SQ-07': [
     'PHOENIX', 'GATOR', 'MARS', 'CORSAIR', 'CACTUS',
@@ -64,6 +64,8 @@ export const SQUAD_CALLSIGNS: Record<SquadId, readonly string[]> = {
 };
 
 export function getSquadCallsign(squadId: SquadId, slot: number): string {
+  const fixed = FIXED_CALLSIGNS[squadId]?.[slot];
+  if (fixed) return fixed;
   const bank = SQUAD_CALLSIGNS[squadId];
   const callsign = bank?.[slot - 1];
   return callsign ?? `OP-${String(slot).padStart(2, '0')}`;

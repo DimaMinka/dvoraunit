@@ -5,6 +5,7 @@ import {
   getItemStats,
   getItemStatus,
 } from './gearInventory';
+import { WHATSAPP_NUMBER } from './patchOrder';
 
 /**
  * Single-fighter self-report line for 1-tap WhatsApp send.
@@ -86,7 +87,19 @@ export function buildSquadSummaryReport(
   return lines.join('\n');
 }
 
-export function buildWhatsAppUrl(message: string, phone?: string): string {
+export function buildPatchClaimMessage(
+  squadId: SquadId,
+  slot: number,
+  callsign: string,
+): string {
+  const slotStr = `#${String(slot).padStart(2, '0')}`;
+  return `${squadId} | ${slotStr} ${callsign} | PATCH ${slotStr}: CONFIRMED`;
+}
+
+export function buildWhatsAppUrl(
+  message: string,
+  phone: string = WHATSAPP_NUMBER,
+): string {
   const encoded = encodeURIComponent(message);
   if (phone && phone.trim().length > 0) {
     const cleanPhone = phone.replace(/[^\d]/g, '');

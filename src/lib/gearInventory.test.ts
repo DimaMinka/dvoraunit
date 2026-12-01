@@ -35,10 +35,13 @@ describe('gearInventory', () => {
     const state = createInitialSquadState('SQ-07', 16);
     const fighters = getActiveFighters(state);
     expect(fighters).toHaveLength(16);
-    expect(fighters[0].shirtSize).toBeNull();
-    expect(fighters[0].pantsWaist).toBeNull();
-    expect(fighters[0].pantsInseam).toBeNull();
-    expect(fighters[0].itemStatus).toEqual({});
+    expect(fighters[1].shirtSize).toBeNull();
+    expect(fighters[1].pantsWaist).toBeNull();
+    expect(fighters[1].pantsInseam).toBeNull();
+    expect(fighters[1].itemStatus).toEqual({});
+    expect(fighters[0].itemStatus['patches-numbered']).toBe('ISSUED');
+    expect(fighters[8].callsign).toBe('HAWK');
+    expect(fighters[8].itemStatus['patches-numbered']).toBe('ISSUED');
   });
 
   it('changes squad size non-destructively (1..30)', () => {

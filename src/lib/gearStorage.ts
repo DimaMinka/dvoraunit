@@ -1,5 +1,6 @@
 import LZString from 'lz-string';
 import {
+  FIXED_CALLSIGNS,
   PantsInseam,
   PantsWaist,
   SQUADS,
@@ -76,12 +77,14 @@ export function loadAllSquadsState(): AllSquadsState {
           const slot = Number(slotKey);
           if (!Number.isInteger(slot) || slot < 1 || slot > 30 || !rec) continue;
           const baseRec = baseSquad.fighters[slot] ?? createFighterRecord(squadId, slot);
+          const fixedCallsign = FIXED_CALLSIGNS[squadId]?.[slot];
           nextFighters[slot] = {
             slot,
             callsign:
-              typeof rec.callsign === 'string' && rec.callsign.trim()
+              fixedCallsign ??
+              (typeof rec.callsign === 'string' && rec.callsign.trim()
                 ? rec.callsign
-                : baseRec.callsign,
+                : baseRec.callsign),
             shirtSize: rec.shirtSize ?? null,
             pantsWaist: rec.pantsWaist ?? null,
             pantsInseam: rec.pantsInseam ?? null,
