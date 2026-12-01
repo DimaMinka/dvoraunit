@@ -53,6 +53,8 @@ export interface GearUiStrings {
   confirmedBadge: string;
   alreadyClaimedError: string;
   claimingText: string;
+  claimNoticeTitle: string;
+  claimNoticeBody: string;
 }
 
 export const GEAR_UI_TEXT: Record<GearLang, GearUiStrings> = {
@@ -100,10 +102,13 @@ export const GEAR_UI_TEXT: Record<GearLang, GearUiStrings> = {
     opticalPlaceholder: '[OPTICAL FEED // PLACEHOLDER]',
     selectYourNumber: 'SELECT YOUR NUMBER',
     confirmAndSendWa: 'CONFIRM & SEND WHATSAPP',
-    resendWa: 'RESEND WHATSAPP',
+    resendWa: 'SEND AGAIN // WHATSAPP',
     confirmedBadge: 'CONFIRMED',
     alreadyClaimedError: 'SLOT ALREADY CLAIMED BY ANOTHER OPERATOR',
     claimingText: 'CONFIRMING...',
+    claimNoticeTitle: '// PATCH NUMBER SELECTION',
+    claimNoticeBody:
+      'Pick your favorite available number for the patch order. Callsigns are fictional for atmosphere — no personal data is stored. Just select one free number and tap the button below to send.',
   },
   ru: {
     dir: 'ltr',
@@ -149,9 +154,12 @@ export const GEAR_UI_TEXT: Record<GearLang, GearUiStrings> = {
     opticalPlaceholder: '[ОПТИКА // ЗАГЛУШКА]',
     selectYourNumber: 'ВЫБЕРИ СВОЙ НОМЕР',
     confirmAndSendWa: 'ПОДТВЕРДИТЬ И В WHATSAPP',
-    resendWa: 'ОТПРАВИТЬ ПОВТОРНО В WHATSAPP',
+    resendWa: 'ОТПРАВИТЬ В WHATSAPP',
     confirmedBadge: 'ПОДТВЕРЖДЕНО',
     alreadyClaimedError: 'ЭТОТ НОМЕР УЖЕ ЗАНЯТ ДРУГИМ БОЙЦЕМ',
     claimingText: 'ПОДТВЕРЖДЕНИЕ...',
+    claimNoticeTitle: '// ВЫБОР НОМЕРА ДЛЯ ЗАКАЗА ПАТЧЕЙ',
+    claimNoticeBody:
+      'Выбери свой любимый свободный номер для заказа патчей. Имена здесь вымышленные (ники для атмосферы) — никакие личные данные не сохраняются. Просто выбери один свободный номер и нажми кнопку внизу для отправки.',
   },
 };

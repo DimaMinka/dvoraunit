@@ -99,8 +99,9 @@ Mobile-first (`390px`) equipment tracking and fighter self-reporting module runn
 * **Tests:** `npm test` (`vitest run`).
 
 ### AI Quota Usage Log (`/gear` module)
-* **Stage 1 (UI prototype, `SQ-01..07` views, gallery modal, `/gear` route) + quick fixes:** ~15% of the 5-hour Gemini Models pool (`Hydrogen Low/Medium`).
-* **Stage 2 (210-callsign bank, `gearInventory.ts`, WhatsApp self-report) & Stage 3 (`localStorage`, `lz-string` deep links, EN/RU i18n, `vitest` suite):** completed within the remaining 5-hour Gemini Models pool (`Neon Medium` + `Hydrogen Medium`).
+* **Total Weekly Quota Used (Gemini Models):** ~4% (`96% → 92%` remaining) across all 3 stages + Supabase Quick Claim integration (`Hydrogen Low/Medium` + `Neon Low/Medium`).
+* **Stage 1 (UI prototype, `SQ-01..07` views, gallery modal, `/gear` route) + quick fixes:** ~15% of the initial 5-hour Gemini Models pool (`Hydrogen Low/Medium`).
+* **Stage 2 & 3 (210-callsign bank, `gearInventory.ts`, `localStorage` + `lz-string` deep links, EN/RU/HE UI, `vitest` suite, Supabase `gear_claims` Quick Claim):** ~4% of the refreshed 5-hour pool (`96% left`).
 
 ---
 

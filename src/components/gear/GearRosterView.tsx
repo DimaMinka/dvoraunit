@@ -150,16 +150,6 @@ export default function GearRosterView({
     confirmedSlot !== null
       ? fighters.find((f) => f.slot === confirmedSlot)
       : undefined;
-  const resendWaUrl =
-    confirmedSlot !== null && confirmedFighter
-      ? buildWhatsAppUrl(
-          buildPatchClaimMessage(
-            selectedSquad,
-            confirmedSlot,
-            confirmedFighter.callsign,
-          ),
-        )
-      : '#';
 
   return (
     <div
@@ -280,6 +270,32 @@ export default function GearRosterView({
               </button>
             </div>
 
+          {/* Claim Mode Info Notice (EN/RU + HE) */}
+          {isClaimMode && (
+            <div className="space-y-2.5 border border-[#54623f]/60 bg-[#181c15] p-3">
+              <div>
+                <div className="font-mono text-[10px] font-bold tracking-[0.14em] text-[#bccca1] uppercase">
+                  {t.claimNoticeTitle}
+                </div>
+                <p className="mt-1 text-xs leading-relaxed text-[#c2c9bc]">
+                  {t.claimNoticeBody}
+                </p>
+              </div>
+              <div
+                dir="rtl"
+                style={{ fontFamily: 'system-ui, -apple-system, BlinkMacSystemFont, sans-serif' }}
+                className="border-t border-[#54623f]/40 pt-2 text-right"
+              >
+                <div className="text-xs font-bold text-[#bccca1]">
+                  בחירת מספר להזמנת פאצ׳ים
+                </div>
+                <p className="mt-0.5 text-xs leading-relaxed text-[#c2c9bc]">
+                  בחרו מספר פנוי אהוב להזמנת הפאצ׳ים. השמות כאן בדויים לאווירה בלבד — שום מידע אישי לא נשמר. פשוט תבחרו מספר פנוי ולחצו על הכפתור למטה לשליחה.
+                </p>
+              </div>
+            </div>
+          )}
+
           {/* Claim Mode Status / Error Banner */}
           {isClaimMode && confirmedSlot !== null && (
             <div className="border border-[#bccca1]/70 bg-[#1e241b] px-3 py-2 font-mono text-xs font-bold tracking-wider text-[#bccca1] uppercase">
@@ -330,13 +346,15 @@ export default function GearRosterView({
             )}
           </section>
 
-          {/* Supply Summary Card */}
-          <SupplySummaryCard
-            item={item}
-            fighters={fighters}
-            t={t}
-            onOpenGallery={() => setIsGalleryOpen(true)}
-          />
+          {/* Supply Summary Card (hidden in Quick Claim mode) */}
+          {!isClaimMode && (
+            <SupplySummaryCard
+              item={item}
+              fighters={fighters}
+              t={t}
+              onOpenGallery={() => setIsGalleryOpen(true)}
+            />
+          )}
         </main>
 
         {/* Fixed Bottom Footer */}
@@ -344,17 +362,17 @@ export default function GearRosterView({
           <div className="mx-auto w-full max-w-[406px]">
             {isClaimMode ? (
               confirmedSlot !== null ? (
-                <a
-                  href={resendWaUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex min-h-[46px] w-full items-center justify-center gap-2 border border-[#bccca1] bg-[#1e241b] px-4 font-mono text-xs font-bold tracking-[0.14em] text-[#bccca1] uppercase transition-colors hover:bg-[#bccca1] hover:text-[#121212]"
+                <button
+                  type="button"
+                  disabled
+                  className="flex min-h-[46px] w-full items-center justify-center gap-2 border border-[#54623f]/60 bg-[#181c15] px-4 font-mono text-xs font-bold tracking-[0.14em] text-[#bccca1] uppercase"
                 >
-                  <MessageCircle className="h-4 w-4" />
+                  <Check className="h-4 w-4" />
                   <span>
-                    {t.resendWa} (#{String(confirmedSlot).padStart(2, '0')})
+                    {t.confirmedBadge} (#{String(confirmedSlot).padStart(2, '0')}
+                    {confirmedFighter ? ` · ${confirmedFighter.callsign}` : ''})
                   </span>
-                </a>
+                </button>
               ) : (
                 <button
                   type="button"
