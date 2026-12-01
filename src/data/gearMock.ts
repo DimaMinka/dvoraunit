@@ -81,7 +81,7 @@ export interface MockGearItem {
 }
 
 export const CURRENCY_SYMBOL = '₪';
-export const TOTAL_RAISED_MOCK = 14800;
+export const TOTAL_RAISED_MOCK = 20000;
 export const SUPPORT_EMAIL = 'support@dvoraunit.com';
 
 const BASE_16_FIGHTERS: MockFighter[] = [
@@ -202,10 +202,58 @@ export const MOCK_GEAR_CATALOG: MockGearItem[] = [
     donateUrl: `mailto:${SUPPORT_EMAIL}?subject=DVORA%20Support%20-%20Numbered%20Patches`,
   },
   {
-    id: 'plate-carrier',
+    id: 'storm-suit-em',
+    category: 'UNIFORM',
+    title: 'EM TACTICAL STORM SUIT',
+    shortHeaderTitle: 'STORM SUIT',
+    type: 'sized',
+    active: true,
+    unitPrice: 0,
+    raisedAmount: 0,
+    productLinks: [
+      {
+        label: 'NERIA-DAVID',
+        url: 'https://neria-david.co.il/product/%D7%97%D7%9C%D7%99%D7%A4%D7%AA-%D7%A1%D7%A2%D7%A8%D7%94-%D7%98%D7%A7%D7%98%D7%99%D7%AA-%D7%9E%D7%A2%D7%99%D7%9C-%D7%A2%D7%9E%D7%99%D7%93-%D7%9C%D7%92%D7%A9%D7%9D-em/',
+      },
+    ],
+    gallery: [
+      {
+        id: 'ss-1',
+        title: 'EM TACTICAL STORM SUIT',
+        caption: 'Waterproof tactical storm jacket & pants set.',
+      },
+    ],
+    donateUrl: `mailto:${SUPPORT_EMAIL}?subject=DVORA%20Support%20-%20EM%20Storm%20Suit`,
+  },
+  {
+    id: 'reflex-rifle-sling',
+    category: 'WEAPONS',
+    title: 'RE-FLEX3D™ RIFLE SLING',
+    shortHeaderTitle: 'RIFLE SLING',
+    type: 'numbered',
+    active: true,
+    unitPrice: 0,
+    raisedAmount: 0,
+    productLinks: [
+      {
+        label: 'AGILITE',
+        url: 'https://agilite.co.il/en/products/re-flex-rifle-sling',
+      },
+    ],
+    gallery: [
+      {
+        id: 'rs-1',
+        title: 'RE-FLEX3D™ RIFLE SLING',
+        caption: 'Agilite rapid-adjust 2-point tactical rifle sling.',
+      },
+    ],
+    donateUrl: `mailto:${SUPPORT_EMAIL}?subject=DVORA%20Support%20-%20RE-FLEX3D%20Sling`,
+  },
+  {
+    id: 'gatorz-eyewear',
     category: 'PROTECTION',
-    title: 'BALLISTIC PLATE CARRIER',
-    shortHeaderTitle: 'PLATE CARRIER',
+    title: 'GATORZ EYEWEAR',
+    shortHeaderTitle: 'GATORZ',
     type: 'placeholder',
     active: false,
     unitPrice: 0,
@@ -215,10 +263,36 @@ export const MOCK_GEAR_CATALOG: MockGearItem[] = [
     donateUrl: `mailto:${SUPPORT_EMAIL}`,
   },
   {
-    id: 'optics-sling',
+    id: 'multimission-vest',
+    category: 'PROTECTION',
+    title: 'MULTIMISSION VEST',
+    shortHeaderTitle: 'MULTIMISSION VEST',
+    type: 'placeholder',
+    active: false,
+    unitPrice: 0,
+    raisedAmount: 0,
+    productLinks: [],
+    gallery: [],
+    donateUrl: `mailto:${SUPPORT_EMAIL}`,
+  },
+  {
+    id: 'm4-hand-guards',
     category: 'WEAPONS',
-    title: 'TACTICAL OPTICS & SLING',
-    shortHeaderTitle: 'OPTICS & SLING',
+    title: 'M4 HAND GUARDS',
+    shortHeaderTitle: 'M4 HAND GUARDS',
+    type: 'placeholder',
+    active: false,
+    unitPrice: 0,
+    raisedAmount: 0,
+    productLinks: [],
+    gallery: [],
+    donateUrl: `mailto:${SUPPORT_EMAIL}`,
+  },
+  {
+    id: 'boots-511',
+    category: 'UNIFORM',
+    title: '5.11 TACTICAL BOOTS',
+    shortHeaderTitle: '5.11 BOOTS',
     type: 'placeholder',
     active: false,
     unitPrice: 0,

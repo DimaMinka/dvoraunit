@@ -255,11 +255,40 @@ export default function GearHubView({
                 TOTAL RAISED FOR FIGHTERS
               </span>
               <span className="font-mono text-xl font-bold text-[#bccca1] tabular-nums">
-                {CURRENCY_SYMBOL} {TOTAL_RAISED_MOCK.toLocaleString('en-US')}
+                {CURRENCY_SYMBOL} {TOTAL_RAISED_MOCK.toLocaleString('en-US')}+
               </span>
             </div>
             <p className="mt-2 text-xs leading-relaxed text-[#8f9287]">
               Direct civilian support supplying certified mil-spec gear directly to frontline operators.
+            </p>
+          </section>
+
+          {/* Gratitude / Credits */}
+          <section className="border border-[#4a4e52]/40 bg-[#151515] p-3.5">
+            <div className="font-mono text-[10px] font-bold tracking-[0.14em] text-[#bccca1]/80 uppercase">
+              {lang === 'ru' ? '[БЛАГОДАРНОСТЬ // ПОДДЕРЖКА]' : '[FIELD CREDITS // GRATITUDE]'}
+            </div>
+            <ul className="mt-2 space-y-1.5 text-xs leading-relaxed text-[#c2c9bc]">
+              {lang === 'ru' ? (
+                <>
+                  <li>• <strong className="text-[#e5e2e1]">Алексу (Германия)</strong> — за форму 5.11, весты, очки</li>
+                  <li>• <strong className="text-[#e5e2e1]">Сослуживцу Косте (США)</strong> — за помощь с ботинками 5.11</li>
+                  <li>• <strong className="text-[#e5e2e1]">Илье (Петах-Тиква)</strong> — за помощь с формой, вестами, очками, ботинками, ремнём для винтовки, кепкой 5.11</li>
+                  <li>• <strong className="text-[#e5e2e1]">Дейву (Нью-Йорк)</strong> — за помощь с покупкой формы</li>
+                </>
+              ) : (
+                <>
+                  <li>• <strong className="text-[#e5e2e1]">Alex (Germany)</strong> — 5.11 uniforms, vests, eyewear</li>
+                  <li>• <strong className="text-[#e5e2e1]">Kosta (USA)</strong> — fellow operator, 5.11 boots</li>
+                  <li>• <strong className="text-[#e5e2e1]">Ilya (Petah Tikva)</strong> — uniforms, vests, eyewear, boots, rifle sling, 5.11 cap</li>
+                  <li>• <strong className="text-[#e5e2e1]">Dave (New York)</strong> — uniform purchase support</li>
+                </>
+              )}
+            </ul>
+            <p className="mt-2.5 border-t border-[#4a4e52]/30 pt-2 text-[11px] leading-relaxed text-[#8f9287]">
+              {lang === 'ru'
+                ? 'И многим другим, кто знает нашу часть и понимает важность поддержки северного фронта.'
+                : 'And to many others who know our unit and understand the importance of supporting the northern front.'}
             </p>
           </section>
         </main>
