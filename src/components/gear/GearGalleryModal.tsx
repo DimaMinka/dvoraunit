@@ -1,11 +1,13 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { ChevronLeft, ChevronRight, ImageOff, X } from 'lucide-react';
 import { MockGallerySlide } from '../../data/gearMock';
+import { GearUiStrings } from '../../i18n/gearUi';
 
 interface GearGalleryModalProps {
   isOpen: boolean;
   itemTitle: string;
   slides: MockGallerySlide[];
+  t: GearUiStrings;
   onClose: () => void;
 }
 
@@ -13,6 +15,7 @@ export default function GearGalleryModal({
   isOpen,
   itemTitle,
   slides,
+  t,
   onClose,
 }: GearGalleryModalProps) {
   const [activeIndex, setActiveIndex] = useState(0);
@@ -91,7 +94,7 @@ export default function GearGalleryModal({
               {itemTitle}
             </div>
             <div className="font-mono text-[10px] tracking-widest text-[#bccca1] tabular-nums">
-              SLIDE {activeIndex + 1} / {slides.length}
+              {t.slideLabel} {activeIndex + 1} / {slides.length}
             </div>
           </div>
           <button
@@ -125,7 +128,7 @@ export default function GearGalleryModal({
                 <ImageOff className="h-6 w-6" />
               </div>
               <div className="font-mono text-xs font-bold tracking-[0.14em] text-[#bccca1] uppercase">
-                [OPTICAL FEED // PLACEHOLDER]
+                {t.opticalPlaceholder}
               </div>
               <p className="max-w-[260px] font-mono text-[11px] leading-relaxed text-[#8f9287]">
                 {currentSlide.title}

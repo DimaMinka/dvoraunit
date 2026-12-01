@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { ArrowLeft, ArrowRight, Mail, Minus, Plus } from 'lucide-react';
+import { ArrowLeft, ArrowRight, Check, Mail, Minus, Plus, Share2 } from 'lucide-react';
 import {
   CURRENCY_SYMBOL,
   GEAR_CATEGORIES,
@@ -12,6 +12,7 @@ import {
   SquadId,
   TOTAL_RAISED_MOCK,
 } from '../../data/gearMock';
+import { GearLang, GearUiStrings } from '../../i18n/gearUi';
 
 interface GearHubViewProps {
   selectedSquad: SquadId;
@@ -21,8 +22,11 @@ interface GearHubViewProps {
   catalog: MockGearItem[];
   onSelectItem: (itemId: string) => void;
   onBackToMain: () => void;
-  lang: 'en' | 'ru';
-  onChangeLang: (lang: 'en' | 'ru') => void;
+  lang: GearLang;
+  t: GearUiStrings;
+  linkCopied: boolean;
+  onCopyShareLink: () => void;
+  onChangeLang: (lang: GearLang) => void;
 }
 
 export default function GearHubView({
@@ -34,6 +38,9 @@ export default function GearHubView({
   onSelectItem,
   onBackToMain,
   lang,
+  t,
+  linkCopied,
+  onCopyShareLink,
   onChangeLang,
 }: GearHubViewProps) {
   const [activeCategory, setActiveCategory] = useState<GearCategory>('ALL');
@@ -56,7 +63,10 @@ export default function GearHubView({
   };
 
   return (
-    <div className="scanlines grid-backdrop min-h-screen bg-[#121212] text-[#e5e2e1] selection:bg-[#bccca1] selection:text-[#121212]">
+    <div
+      dir={t.dir}
+      className="scanlines grid-backdrop min-h-screen bg-[#121212] text-[#e5e2e1] selection:bg-[#bccca1] selection:text-[#121212]"
+    >
       <div className="relative z-10 mx-auto flex min-h-screen w-full max-w-[430px] flex-col">
         {/* Sticky Header */}
         <header className="sticky top-0 z-30 flex items-center justify-between border-b border-[#4a4e52]/40 bg-[#121212]/95 px-3 py-2.5 backdrop-blur-sm">
@@ -70,7 +80,7 @@ export default function GearHubView({
           </button>
 
           <h1 className="truncate px-2 font-mono text-xs font-bold tracking-[0.14em] text-[#e5e2e1] uppercase">
-            DVORA // GEAR SUPPLY
+            {t.hubTitle}
           </h1>
 
           <div
@@ -109,11 +119,25 @@ export default function GearHubView({
           <section className="space-y-3 border border-[#4a4e52]/40 bg-[#171717] p-3">
             <div className="flex items-center justify-between">
               <span className="font-mono text-[11px] font-bold tracking-[0.15em] text-[#bccca1] uppercase">
-                // UNIT CONFIGURATION
+                {t.unitConfig}
               </span>
-              <span className="font-mono text-[11px] text-[#8f9287]">
-                {selectedSquad}
-              </span>
+              <button
+                type="button"
+                onClick={onCopyShareLink}
+                className="inline-flex items-center gap-1 border border-[#4a4e52]/60 bg-[#121212] px-2 py-1 font-mono text-[10px] font-bold tracking-wider text-[#c2c9bc] uppercase transition-colors hover:border-[#bccca1] hover:text-[#bccca1]"
+              >
+                {linkCopied ? (
+                  <>
+                    <Check className="h-3 w-3 text-[#bccca1]" />
+                    <span className="text-[#bccca1]">{t.linkCopied}</span>
+                  </>
+                ) : (
+                  <>
+                    <Share2 className="h-3 w-3" />
+                    <span>{t.copyLink}</span>
+                  </>
+                )}
+              </button>
             </div>
 
             {/* Squad Selector SQ-01..SQ-07 */}
@@ -141,10 +165,10 @@ export default function GearHubView({
             <div className="flex items-center justify-between border-t border-[#4a4e52]/30 pt-3">
               <div>
                 <div className="font-mono text-xs font-bold tracking-wider text-[#e5e2e1] uppercase">
-                  OPERATORS COUNT (1–30)
+                  {t.operatorsCount}
                 </div>
                 <div className="font-mono text-[10px] tracking-wider text-[#8f9287] uppercase">
-                  ACTIVE SQUAD ROSTER SIZE
+                  {t.activeRosterSize}
                 </div>
               </div>
 
@@ -216,7 +240,7 @@ export default function GearHubView({
                       </div>
                     </div>
                     <span className="shrink-0 border border-[#4a4e52]/40 px-2 py-0.5 font-mono text-[10px] tracking-widest text-[#8f9287] uppercase">
-                      SOON
+                      {t.soonBadge}
                     </span>
                   </div>
                 );
@@ -248,25 +272,25 @@ export default function GearHubView({
           {/* Total Raised Card */}
           <section className="border border-[#54623f]/60 bg-[#181c15] p-4">
             <div className="font-mono text-[10px] font-bold tracking-[0.16em] text-[#bccca1]/80 uppercase">
-              [PROJECT IMPACT // FIELD LOGISTICS]
+              {t.projectImpact}
             </div>
             <div className="mt-1.5 flex items-baseline justify-between gap-2">
               <span className="font-mono text-xs font-bold tracking-wider text-[#c2c9bc] uppercase">
-                TOTAL RAISED FOR FIGHTERS
+                {t.totalRaised}
               </span>
               <span className="font-mono text-xl font-bold text-[#bccca1] tabular-nums">
                 {CURRENCY_SYMBOL} {TOTAL_RAISED_MOCK.toLocaleString('en-US')}+
               </span>
             </div>
             <p className="mt-2 text-xs leading-relaxed text-[#8f9287]">
-              Direct civilian support supplying certified mil-spec gear directly to frontline operators.
+              {t.impactDesc}
             </p>
           </section>
 
           {/* Gratitude / Credits */}
           <section className="border border-[#4a4e52]/40 bg-[#151515] p-3.5">
             <div className="font-mono text-[10px] font-bold tracking-[0.14em] text-[#bccca1]/80 uppercase">
-              {lang === 'ru' ? '[БЛАГОДАРНОСТЬ // ПОДДЕРЖКА]' : '[FIELD CREDITS // GRATITUDE]'}
+              {t.creditsTitle}
             </div>
             <ul className="mt-2 space-y-1.5 text-xs leading-relaxed text-[#c2c9bc]">
               {lang === 'ru' ? (
@@ -286,9 +310,7 @@ export default function GearHubView({
               )}
             </ul>
             <p className="mt-2.5 border-t border-[#4a4e52]/30 pt-2 text-[11px] leading-relaxed text-[#8f9287]">
-              {lang === 'ru'
-                ? 'И многим другим, кто знает нашу часть и понимает важность поддержки северного фронта.'
-                : 'And to many others who know our unit and understand the importance of supporting the northern front.'}
+              {t.creditsOutro}
             </p>
           </section>
         </main>
@@ -301,7 +323,7 @@ export default function GearHubView({
               className="flex min-h-[46px] w-full items-center justify-center gap-2 border border-[#bccca1] bg-[#bccca1] px-4 font-mono text-xs font-bold tracking-[0.14em] text-[#121212] uppercase transition-colors hover:bg-[#d8e8bb] active:bg-[#54623f] active:text-[#e5e2e1]"
             >
               <Mail className="h-4 w-4" />
-              <span>EMAIL // SUPPORT THE UNIT</span>
+              <span>{t.emailSupport}</span>
             </a>
           </div>
         </footer>

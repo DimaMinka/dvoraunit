@@ -87,4 +87,21 @@ Pushing changes to either the `main` or `master` branches triggers the automated
 
 ---
 
+## 🎒 `/gear` — Gear Supply & Squad Roster
+
+Mobile-first (`390px`) equipment tracking and fighter self-reporting module running purely on GitHub Pages without a backend:
+
+* **Squads `SQ-01`..`SQ-07`:** Non-destructive roster sizing (`1–30` operators) with 210 globally unique tactical callsigns (`src/data/gearCallsigns.ts`).
+* **Inventory Core (`src/lib/gearInventory.ts`):** Explicit `TBD` (`null`) defaults for sizes and issue status, automatic deficit & budget calculation.
+* **WhatsApp Reporting (`src/lib/gearWhatsapp.ts`):** 1-tap fighter self-report and full squad summary export.
+* **Persistence & Deep Links (`src/lib/gearStorage.ts`):** `localStorage` autosave + `lz-string` compressed query deep links (`/gear?sq=7&item=uniform-511&g=...`).
+* **Localization (`src/i18n/gearUi.ts`):** EN / RU UI switch with RTL (`dir`) layout readiness.
+* **Tests:** `npm test` (`vitest run`).
+
+### AI Quota Usage Log (`/gear` module)
+* **Stage 1 (UI prototype, `SQ-01..07` views, gallery modal, `/gear` route) + quick fixes:** ~15% of the 5-hour Gemini Models pool (`Hydrogen Low/Medium`).
+* **Stage 2 (210-callsign bank, `gearInventory.ts`, WhatsApp self-report) & Stage 3 (`localStorage`, `lz-string` deep links, EN/RU i18n, `vitest` suite):** completed within the remaining 5-hour Gemini Models pool (`Neon Medium` + `Hydrogen Medium`).
+
+---
+
 *Secure Uplink Stable. For Authorized Use Only.*

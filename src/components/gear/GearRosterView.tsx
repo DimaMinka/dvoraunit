@@ -1,13 +1,22 @@
 import React, { useState } from 'react';
-import { ArrowLeft, MessageCircle } from 'lucide-react';
+import { ArrowLeft, Check, MessageCircle, Share2 } from 'lucide-react';
 import {
-  MockFighter,
   MockGearItem,
   PantsInseam,
   PantsWaist,
   ShirtSize,
   SquadId,
 } from '../../data/gearMock';
+import { GearLang, GearUiStrings } from '../../i18n/gearUi';
+import {
+  FighterRecord,
+  getItemStats,
+  getItemStatus,
+} from '../../lib/gearInventory';
+import {
+  buildSquadSummaryReport,
+  buildWhatsAppUrl,
+} from '../../lib/gearWhatsapp';
 import FighterRow from './FighterRow';
 import GearGalleryModal from './GearGalleryModal';
 import SupplySummaryCard from './SupplySummaryCard';
@@ -17,14 +26,17 @@ type RosterFilter = 'ALL' | 'MISSING' | 'ISSUED';
 interface GearRosterViewProps {
   selectedSquad: SquadId;
   item: MockGearItem;
-  fighters: MockFighter[];
-  lang: 'en' | 'ru';
-  onChangeLang: (lang: 'en' | 'ru') => void;
+  fighters: FighterRecord[];
+  lang: GearLang;
+  t: GearUiStrings;
+  linkCopied: boolean;
+  onCopyShareLink: () => void;
+  onChangeLang: (lang: GearLang) => void;
   onBackToHub: () => void;
   onToggleStatus: (slot: number) => void;
-  onChangeShirtSize: (slot: number, size: ShirtSize) => void;
-  onChangePantsWaist: (slot: number, waist: PantsWaist) => void;
-  onChangePantsInseam: (slot: number, inseam: PantsInseam) => void;
+  onChangeShirtSize: (slot: number, size: ShirtSize | null) => void;
+  onChangePantsWaist: (slot: number, waist: PantsWaist | null) => void;
+  onChangePantsInseam: (slot: number, inseam: PantsInseam | null) => void;
 }
 
 export default function GearRosterView({
@@ -32,6 +44,9 @@ export default function GearRosterView({
   item,
   fighters,
   lang,
+  t,
+  linkCopied,
+  onCopyShareLink,
   onChangeLang,
   onBackToHub,
   onToggleStatus,
@@ -42,29 +57,24 @@ export default function GearRosterView({
   const [filter, setFilter] = useState<RosterFilter>('ALL');
   const [expandedSlot, setExpandedSlot] = useState<number | null>(null);
   const [isGalleryOpen, setIsGalleryOpen] = useState(false);
-  const [reportToast, setReportToast] = useState(false);
 
   const isSized = item.type === 'sized';
-  const itemType = isSized ? 'sized' : 'numbered';
-
-  const getStatus = (fighter: MockFighter) =>
-    isSized ? fighter.uniformStatus : fighter.patchStatus;
-
-  const missingCount = fighters.filter((f) => getStatus(f) === 'MISSING').length;
-  const issuedCount = fighters.length - missingCount;
+  const stats = getItemStats(fighters, item.id);
 
   const filteredFighters = fighters.filter((fighter) => {
     if (filter === 'ALL') return true;
-    return getStatus(fighter) === filter;
+    return getItemStatus(fighter, item.id) === filter;
   });
 
-  const handleSendReport = () => {
-    setReportToast(true);
-    window.setTimeout(() => setReportToast(false), 2200);
-  };
+  const squadReportUrl = buildWhatsAppUrl(
+    buildSquadSummaryReport(selectedSquad, fighters, item),
+  );
 
   return (
-    <div className="scanlines grid-backdrop min-h-screen bg-[#121212] text-[#e5e2e1] selection:bg-[#bccca1] selection:text-[#121212]">
+    <div
+      dir={t.dir}
+      className="scanlines grid-backdrop min-h-screen bg-[#121212] text-[#e5e2e1] selection:bg-[#bccca1] selection:text-[#121212]"
+    >
       <div className="relative z-10 mx-auto flex min-h-screen w-full max-w-[430px] flex-col">
         {/* Sticky Header (no duplicate squad label) */}
         <header className="sticky top-0 z-30 flex items-center justify-between border-b border-[#4a4e52]/40 bg-[#121212]/95 px-3 py-2.5 backdrop-blur-sm">
@@ -113,61 +123,87 @@ export default function GearRosterView({
 
         {/* Main Content */}
         <main className="flex-1 space-y-3 px-3 pt-3 pb-28">
-          {/* Filter Tabs */}
-          <div className="grid grid-cols-3 gap-1.5" role="tablist" aria-label="Roster filter">
-            <button
-              type="button"
-              role="tab"
-              aria-selected={filter === 'ALL'}
-              onClick={() => setFilter('ALL')}
-              className={`min-h-[40px] border px-2 font-mono text-[11px] font-bold tracking-wider uppercase tabular-nums transition-colors ${
-                filter === 'ALL'
-                  ? 'border-[#bccca1] bg-[#2e342b] text-[#bccca1]'
-                  : 'border-[#4a4e52]/40 bg-[#171717] text-[#8f9287] hover:text-[#e5e2e1]'
-              }`}
-            >
-              ALL ({fighters.length})
-            </button>
-            <button
-              type="button"
-              role="tab"
-              aria-selected={filter === 'MISSING'}
-              onClick={() => setFilter('MISSING')}
-              className={`min-h-[40px] border px-2 font-mono text-[11px] font-bold tracking-wider uppercase tabular-nums transition-colors ${
-                filter === 'MISSING'
-                  ? 'border-[#d32f2f] bg-[#d32f2f]/20 text-[#ff8a80]'
-                  : 'border-[#4a4e52]/40 bg-[#171717] text-[#8f9287] hover:text-[#e5e2e1]'
-              }`}
-            >
-              MISSING ({missingCount})
-            </button>
-            <button
-              type="button"
-              role="tab"
-              aria-selected={filter === 'ISSUED'}
-              onClick={() => setFilter('ISSUED')}
-              className={`min-h-[40px] border px-2 font-mono text-[11px] font-bold tracking-wider uppercase tabular-nums transition-colors ${
-                filter === 'ISSUED'
-                  ? 'border-[#bccca1] bg-[#2e342b] text-[#bccca1]'
-                  : 'border-[#4a4e52]/40 bg-[#171717] text-[#8f9287] hover:text-[#e5e2e1]'
-              }`}
-            >
-              ISSUED ({issuedCount})
-            </button>
-          </div>
+            <div className="flex items-center justify-between gap-2">
+              <span className="font-mono text-[10px] font-bold tracking-[0.12em] text-[#8f9287] uppercase">
+                {selectedSquad} // {t.activeRosterSize}
+              </span>
+              <button
+                type="button"
+                onClick={onCopyShareLink}
+                className="inline-flex items-center gap-1 border border-[#4a4e52]/60 bg-[#171717] px-2 py-1 font-mono text-[10px] font-bold tracking-wider text-[#c2c9bc] uppercase transition-colors hover:border-[#bccca1] hover:text-[#bccca1]"
+              >
+                {linkCopied ? (
+                  <>
+                    <Check className="h-3 w-3 text-[#bccca1]" />
+                    <span className="text-[#bccca1]">{t.linkCopied}</span>
+                  </>
+                ) : (
+                  <>
+                    <Share2 className="h-3 w-3" />
+                    <span>{t.copyLink}</span>
+                  </>
+                )}
+              </button>
+            </div>
+
+            {/* Filter Tabs */}
+            <div className="grid grid-cols-3 gap-1.5" role="tablist" aria-label="Roster filter">
+              <button
+                type="button"
+                role="tab"
+                aria-selected={filter === 'ALL'}
+                onClick={() => setFilter('ALL')}
+                className={`min-h-[40px] border px-2 font-mono text-[11px] font-bold tracking-wider uppercase tabular-nums transition-colors ${
+                  filter === 'ALL'
+                    ? 'border-[#bccca1] bg-[#2e342b] text-[#bccca1]'
+                    : 'border-[#4a4e52]/40 bg-[#171717] text-[#8f9287] hover:text-[#e5e2e1]'
+                }`}
+              >
+                {t.filterAll} ({stats.total})
+              </button>
+              <button
+                type="button"
+                role="tab"
+                aria-selected={filter === 'MISSING'}
+                onClick={() => setFilter('MISSING')}
+                className={`min-h-[40px] border px-2 font-mono text-[11px] font-bold tracking-wider uppercase tabular-nums transition-colors ${
+                  filter === 'MISSING'
+                    ? 'border-[#d32f2f] bg-[#d32f2f]/20 text-[#ff8a80]'
+                    : 'border-[#4a4e52]/40 bg-[#171717] text-[#8f9287] hover:text-[#e5e2e1]'
+                }`}
+              >
+                {t.filterMissing} ({stats.missingCount})
+              </button>
+              <button
+                type="button"
+                role="tab"
+                aria-selected={filter === 'ISSUED'}
+                onClick={() => setFilter('ISSUED')}
+                className={`min-h-[40px] border px-2 font-mono text-[11px] font-bold tracking-wider uppercase tabular-nums transition-colors ${
+                  filter === 'ISSUED'
+                    ? 'border-[#bccca1] bg-[#2e342b] text-[#bccca1]'
+                    : 'border-[#4a4e52]/40 bg-[#171717] text-[#8f9287] hover:text-[#e5e2e1]'
+                }`}
+              >
+                {t.filterIssued} ({stats.issuedCount})
+              </button>
+            </div>
 
           {/* Fighter List */}
           <section className="space-y-1.5" aria-label="Squad roster">
             {filteredFighters.length === 0 ? (
               <div className="border border-[#4a4e52]/40 bg-[#171717] px-4 py-6 text-center font-mono text-xs tracking-wider text-[#8f9287] uppercase">
-                NO OPERATORS IN [{filter}] FILTER
+                {t.emptyFilter} [{filter}]
               </div>
             ) : (
               filteredFighters.map((fighter) => (
                 <React.Fragment key={fighter.slot}>
                   <FighterRow
+                    squadId={selectedSquad}
+                    item={item}
                     fighter={fighter}
-                    itemType={itemType}
+                    status={getItemStatus(fighter, item.id)}
+                    t={t}
                     isExpanded={isSized && expandedSlot === fighter.slot}
                     onToggleExpand={() =>
                       setExpandedSlot((prev) =>
@@ -188,28 +224,23 @@ export default function GearRosterView({
           <SupplySummaryCard
             item={item}
             fighters={fighters}
+            t={t}
             onOpenGallery={() => setIsGalleryOpen(true)}
           />
         </main>
 
-        {/* Prototype Toast */}
-        {reportToast && (
-          <div className="fixed right-3 bottom-20 left-3 z-40 mx-auto max-w-[406px] border border-[#bccca1] bg-[#1e241b] px-3 py-2 text-center font-mono text-[11px] font-bold tracking-wider text-[#bccca1] uppercase shadow-lg">
-            [PROTOTYPE] WHATSAPP REPORT READY FOR {selectedSquad}
-          </div>
-        )}
-
         {/* Fixed Bottom Footer */}
         <footer className="fixed right-0 bottom-0 left-0 z-30 border-t border-[#4a4e52]/40 bg-[#121212]/95 px-3 pt-2.5 pb-[calc(0.625rem+env(safe-area-inset-bottom))] backdrop-blur-sm">
           <div className="mx-auto w-full max-w-[406px]">
-            <button
-              type="button"
-              onClick={handleSendReport}
+            <a
+              href={squadReportUrl}
+              target="_blank"
+              rel="noopener noreferrer"
               className="flex min-h-[46px] w-full items-center justify-center gap-2 border border-[#bccca1] bg-[#bccca1] px-4 font-mono text-xs font-bold tracking-[0.14em] text-[#121212] uppercase transition-colors hover:bg-[#d8e8bb] active:bg-[#54623f] active:text-[#e5e2e1]"
             >
               <MessageCircle className="h-4 w-4" />
-              <span>WHATSAPP // SEND REPORT →</span>
-            </button>
+              <span>{t.sendSquadReport}</span>
+            </a>
           </div>
         </footer>
 
@@ -218,6 +249,7 @@ export default function GearRosterView({
           isOpen={isGalleryOpen}
           itemTitle={item.title}
           slides={item.gallery}
+          t={t}
           onClose={() => setIsGalleryOpen(false)}
         />
       </div>
