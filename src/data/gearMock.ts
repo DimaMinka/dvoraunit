@@ -85,7 +85,10 @@ export const FIXED_GEAR_STATUS: Partial<
   Record<SquadId, Record<number, Record<string, FixedGearEntry>>>
 > = {
   'SQ-02': {
-    1: { 'uniform-511': { status: 'ISSUED', supporterId: 'alex' } },
+    1: {
+      'uniform-511': { status: 'ISSUED', supporterId: 'alex' },
+      'lowa-zephyr-boots': 'MISSING',
+    },
   },
   'SQ-05': {
     5: { 'uniform-511': { status: 'ISSUED', supporterId: 'alex' } },
@@ -109,6 +112,7 @@ export const FIXED_GEAR_STATUS: Partial<
       'patches-numbered': 'ISSUED',
       'gatorz-eyewear': { status: 'ISSUED', supporterId: 'ilya' },
       'marom-atlas-55': { status: 'ISSUED', supporterId: 'denis' },
+      'imi-mlok-handguard': 'MISSING',
     },
     9: {
       'patches-numbered': 'ISSUED',
@@ -522,6 +526,24 @@ export const MOCK_GEAR_CATALOG: MockGearItem[] = [
       {
         label: 'TIMETOEDC',
         url: 'https://www.timetoedc.com/products/retzuat-neshek-zerodark-z101-imi-defense-klipsim',
+      },
+    ],
+    gallery: [],
+    donateUrl: `mailto:${SUPPORT_EMAIL}`,
+  },
+  {
+    id: 'lowa-zephyr-boots',
+    category: 'UNIFORM',
+    title: 'LOWA ZEPHYR MID GTX BOOTS',
+    shortHeaderTitle: 'LOWA ZEPHYR',
+    type: 'placeholder',
+    active: true,
+    unitPrice: 850,
+    raisedAmount: 0,
+    productLinks: [
+      {
+        label: 'NERIA-DAVID',
+        url: 'https://neria-david.co.il/product/%D7%A0%D7%A2%D7%9C%D7%99-%D7%9C%D7%95%D7%90%D7%94-%D7%98%D7%A7%D7%98%D7%99%D7%95%D7%AA-lowa-zephyr-mid-gtx/',
       },
     ],
     gallery: [],
