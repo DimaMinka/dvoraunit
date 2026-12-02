@@ -4,9 +4,12 @@ import { SUPPORT_EMAIL } from '../../data/gearMock';
 import { SupporterRecord } from '../../data/supportersMock';
 import { GearLang } from '../../i18n/gearUi';
 import { SupportersUiStrings } from '../../i18n/supportersUi';
+import { ActiveGearRequest } from '../../lib/supportersSync';
+import ActiveRequestsSection from './ActiveRequestsSection';
 
 interface SupportersHubViewProps {
   supporters: SupporterRecord[];
+  activeRequests: ActiveGearRequest[];
   lang: GearLang;
   t: SupportersUiStrings;
   onChangeLang: (lang: GearLang) => void;
@@ -17,6 +20,7 @@ interface SupportersHubViewProps {
 
 export default function SupportersHubView({
   supporters,
+  activeRequests,
   lang,
   t,
   onChangeLang,
@@ -171,6 +175,9 @@ export default function SupportersHubView({
               </div>
             )}
           </section>
+
+          {/* Active Fighter Requests */}
+          <ActiveRequestsSection requests={activeRequests} t={t} />
 
           {/* All Supporters Table */}
           <section className="space-y-2">

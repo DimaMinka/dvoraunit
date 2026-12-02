@@ -6,6 +6,7 @@ import {
   getItemStatus,
 } from './gearInventory';
 import { WHATSAPP_NUMBER } from './patchOrder';
+import { ActiveGearRequest } from './supportersSync';
 
 /**
  * Single-fighter self-report line for 1-tap WhatsApp send.
@@ -94,6 +95,28 @@ export function buildPatchClaimMessage(
 ): string {
   const slotStr = `#${String(slot).padStart(2, '0')}`;
   return `${squadId} | ${slotStr} ${callsign} | PATCH ${slotStr}: CONFIRMED`;
+}
+
+export function buildSponsorRequestMessage(
+  request: ActiveGearRequest,
+  singleItem?: MockGearItem,
+): string {
+  const slotStr = `#${String(request.slot).padStart(2, '0')}`;
+  if (singleItem) {
+    const pricePart =
+      singleItem.unitPrice > 0
+        ? ` (${CURRENCY_SYMBOL}${singleItem.unitPrice.toLocaleString('en-US')})`
+        : '';
+    return `DVORA // SPONSOR REQUEST\n${request.squadId} · ${slotStr} ${request.callsign}\nITEM: ${singleItem.title}${pricePart}`;
+  }
+
+  const itemNames = request.items.map((item) => `- ${item.title} (${CURRENCY_SYMBOL}${item.unitPrice.toLocaleString('en-US')})`);
+  return [
+    `DVORA // SPONSOR FULL REQUEST`,
+    `${request.squadId} · ${slotStr} ${request.callsign}`,
+    ...itemNames,
+    `TOTAL: ${CURRENCY_SYMBOL}${request.totalIls.toLocaleString('en-US')}`,
+  ].join('\n');
 }
 
 export function buildWhatsAppUrl(

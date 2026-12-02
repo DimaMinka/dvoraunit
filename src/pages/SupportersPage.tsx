@@ -12,6 +12,7 @@ import {
   saveGearLang,
 } from '../lib/gearStorage';
 import {
+  getActiveGearRequests,
   getSupporterGearItems,
   resolveSupportersWithDynamicTotals,
 } from '../lib/supportersSync';
@@ -59,6 +60,7 @@ export default function SupportersPage({
     allSquadsState,
     MOCK_GEAR_CATALOG,
   );
+  const activeRequests = getActiveGearRequests(MOCK_GEAR_CATALOG);
   const selectedSupporter = selectedId
     ? sortedSupporters.find((s) => s.id === selectedId) ?? null
     : null;
@@ -104,6 +106,7 @@ export default function SupportersPage({
   return (
     <SupportersHubView
       supporters={sortedSupporters}
+      activeRequests={activeRequests}
       lang={lang}
       t={t}
       onChangeLang={setLang}

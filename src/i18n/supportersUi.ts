@@ -20,6 +20,12 @@ export interface SupportersUiStrings {
   soonBadge: string;
   activeBadge: string;
   backToGear: string;
+  // Active Requests
+  activeRequestsTitle: string;
+  operatorsUnit: string;
+  itemsShort: string;
+  sponsorBtn: string;
+  sponsorFullKit: string;
 }
 
 export const SUPPORTERS_UI_TEXT: Record<GearLang, SupportersUiStrings> = {
@@ -42,6 +48,11 @@ export const SUPPORTERS_UI_TEXT: Record<GearLang, SupportersUiStrings> = {
     soonBadge: 'SOON',
     activeBadge: 'ACTIVE',
     backToGear: 'OPEN GEAR SUPPLY →',
+    activeRequestsTitle: '// ACTIVE REQUESTS',
+    operatorsUnit: 'OPERATORS',
+    itemsShort: 'ITEMS',
+    sponsorBtn: 'SPONSOR',
+    sponsorFullKit: 'SPONSOR FULL KIT',
   },
   ru: {
     dir: 'ltr',
@@ -62,5 +73,10 @@ export const SUPPORTERS_UI_TEXT: Record<GearLang, SupportersUiStrings> = {
     soonBadge: 'СКОРО',
     activeBadge: 'АКТИВНО',
     backToGear: 'ПЕРЕЙТИ В /GEAR →',
+    activeRequestsTitle: '// АКТИВНЫЕ ЗАПРОСЫ БОЙЦОВ',
+    operatorsUnit: 'БОЙЦОВ',
+    itemsShort: 'ПОЗ.',
+    sponsorBtn: 'ПОМОЧЬ',
+    sponsorFullKit: 'ЗАКРЫТЬ ВЕСЬ ЗАПРОС',
   },
 };

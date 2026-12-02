@@ -16,6 +16,7 @@ import {
   toggleItemStatus,
 } from './gearInventory';
 import {
+  getActiveGearRequests,
   getIssuedFightersForSupporterItem,
   getSupporterGearItems,
   resolveSupportersWithDynamicTotals,
@@ -206,5 +207,18 @@ describe('supportersSync', () => {
     const items = getSupporterGearItems(alex, MOCK_GEAR_CATALOG);
     expect(items.length).toBe(alex.gearItemIds.length);
     expect(alex.sortWeightIls).toBeGreaterThanOrEqual(5200);
+  });
+
+  it('collects active MISSING requests from FIXED_GEAR_STATUS', () => {
+    const requests = getActiveGearRequests(MOCK_GEAR_CATALOG);
+    const req5 = requests.find((r) => r.squadId === 'SQ-07' && r.slot === 5);
+    const req10 = requests.find((r) => r.squadId === 'SQ-07' && r.slot === 10);
+
+    expect(req5).toBeDefined();
+    expect(req5!.totalIls).toBe(2400);
+
+    expect(req10).toBeDefined();
+    expect(req10!.items).toHaveLength(5);
+    expect(req10!.totalIls).toBe(3810);
   });
 });

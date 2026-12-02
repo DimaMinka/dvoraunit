@@ -1,5 +1,7 @@
+import { getSquadCallsign } from '../data/gearCallsigns';
 import {
   CURRENCY_SYMBOL,
+  FIXED_GEAR_STATUS,
   MockGearItem,
   SQUADS,
   SquadId,
@@ -7,9 +9,18 @@ import {
 import { SupporterRecord } from '../data/supportersMock';
 import {
   AllSquadsState,
+  getFixedItemStatus,
   getFixedItemSupporter,
   getItemStatus,
 } from './gearInventory';
+
+export interface ActiveGearRequest {
+  squadId: SquadId;
+  slot: number;
+  callsign: string;
+  items: MockGearItem[];
+  totalIls: number;
+}
 
 export interface IssuedFighterRef {
   squadId: SquadId;
@@ -78,6 +89,48 @@ export function getTotalSupportersImpactIls(
     catalog,
   );
   return resolved.reduce((sum, s) => sum + s.sortWeightIls, 0);
+}
+
+export function getActiveGearRequests(
+  catalog: MockGearItem[],
+): ActiveGearRequest[] {
+  const byId = new Map(catalog.map((item) => [item.id, item]));
+  const requests: ActiveGearRequest[] = [];
+
+  for (const squadId of SQUADS) {
+    const squadFixed = FIXED_GEAR_STATUS[squadId];
+    if (!squadFixed) continue;
+
+    const slots = Object.keys(squadFixed)
+      .map(Number)
+      .filter((s) => Number.isInteger(s))
+      .sort((a, b) => a - b);
+
+    for (const slot of slots) {
+      const slotEntries = squadFixed[slot];
+      if (!slotEntries) continue;
+
+      const items: MockGearItem[] = [];
+      for (const itemId of Object.keys(slotEntries)) {
+        if (getFixedItemStatus(squadId, slot, itemId) !== 'MISSING') continue;
+        const item = byId.get(itemId);
+        if (item) items.push(item);
+      }
+
+      if (items.length === 0) continue;
+
+      const totalIls = items.reduce((sum, item) => sum + item.unitPrice, 0);
+      requests.push({
+        squadId,
+        slot,
+        callsign: getSquadCallsign(squadId, slot),
+        items,
+        totalIls,
+      });
+    }
+  }
+
+  return requests;
 }
 
 export function getSupporterGearItems(
