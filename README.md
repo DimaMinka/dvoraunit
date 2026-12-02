@@ -108,10 +108,10 @@ Transparent donor ledger synchronized with `/gear` via `FIXED_GEAR_STATUS` (`src
 * **Active Requests (`ActiveRequestsSection.tsx`):** Live list of unfulfilled `'MISSING'` gear requests from operators (`SQ-07 #05`, `SQ-07 #07`, `SQ-07 #10`, `SQ-02 #01`, etc.) with store links and 1-tap WhatsApp sponsorship (single item or full kit).
 * **Supporter Drill-down (`/supporters?id=...`):** Shows funded equipment and the exact operators who received it.
 
-### AI Quota Usage Log (`/gear` module)
-* **Total Weekly Quota Used (Gemini Models):** ~4% (`96% → 92%` remaining) across all 3 stages + Supabase Quick Claim integration (`Hydrogen Low/Medium` + `Neon Low/Medium`).
-* **Stage 1 (UI prototype, `SQ-01..07` views, gallery modal, `/gear` route) + quick fixes:** ~15% of the initial 5-hour Gemini Models pool (`Hydrogen Low/Medium`).
-* **Stage 2 & 3 (210-callsign bank, `gearInventory.ts`, `localStorage` + `lz-string` deep links, EN/RU/HE UI, `vitest` suite, Supabase `gear_claims` Quick Claim):** ~4% of the refreshed 5-hour pool (`96% left`).
+### AI Quota Usage Log (`/gear`, `/supporters`, `ACTIVE REQUESTS`, `/` ONLINE)
+* **Total Weekly Quota Used (Gemini Models):** **~21%** (`96% → 75%` remaining) across the entire `/gear` + `/supporters` + `ACTIVE REQUESTS` + `/` ONLINE release (`Hydrogen Low/Medium` + `Neon Low/Medium`).
+* **Stage 1–3 (`/gear` + Supabase Quick Claim):** ~4% weekly (`96% → 92%`).
+* **Supporters, Active Requests & Home ONLINE (`/` + EN/RU):** ~17% weekly (`92% → 75%`, current 5h pool `81% left`).
 
 ---
 
