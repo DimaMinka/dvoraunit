@@ -133,6 +133,7 @@ export const FIXED_GEAR_STATUS: Partial<
       'tactical-tshirt': { status: 'ISSUED', supporterId: 'ilya' },
       'boots-511-xprt': { status: 'ISSUED', supporterId: 'ilya' },
       'boots-merrell-moab': { status: 'ISSUED', supporterId: 'ilya' },
+      'gbrs-riser-mount': 'MISSING',
     },
     10: {
       'imi-mlok-handguard': 'MISSING',
