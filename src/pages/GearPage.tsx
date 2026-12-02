@@ -2,13 +2,18 @@ import React, { useEffect, useState } from 'react';
 import GearHubView from '../components/gear/GearHubView';
 import GearRosterView from '../components/gear/GearRosterView';
 import {
-  DEFAULT_SQUAD,
+  DEFAULT_SQUAD_SIZE,
   MOCK_GEAR_CATALOG,
   PantsInseam,
   PantsWaist,
   ShirtSize,
   SquadId,
 } from '../data/gearMock';
+import { SUPPORTERS_LIST } from '../data/supportersMock';
+import {
+  getTotalSupportersImpactIls,
+  resolveSupportersWithDynamicTotals,
+} from '../lib/supportersSync';
 import { GEAR_UI_TEXT, GearLang } from '../i18n/gearUi';
 import {
   AllSquadsState,
@@ -31,21 +36,25 @@ import {
 
 interface GearPageProps {
   onBackToMain: () => void;
+  onOpenSupporters?: (supporterId?: string) => void;
 }
 
-export default function GearPage({ onBackToMain }: GearPageProps) {
+export default function GearPage({
+  onBackToMain,
+  onOpenSupporters,
+}: GearPageProps) {
   const [initialParams] = useState(() =>
     typeof window !== 'undefined' ? parseGearQueryParams(window.location.search) : {},
   );
 
-  const [selectedSquad, setSelectedSquad] = useState<SquadId>(
-    () => initialParams.squadId ?? DEFAULT_SQUAD,
+  const [selectedSquad, setSelectedSquad] = useState<SquadId | null>(
+    () => initialParams.squadId ?? null,
   );
 
   const [allSquads, setAllSquads] = useState<AllSquadsState>(() => {
     const stored = loadAllSquadsState();
-    const targetSquad = initialParams.squadId ?? DEFAULT_SQUAD;
-    if (initialParams.encodedState) {
+    const targetSquad = initialParams.squadId;
+    if (targetSquad && initialParams.encodedState) {
       const decoded = decodeSquadShareState(initialParams.encodedState, targetSquad);
       if (decoded) {
         return {
@@ -80,20 +89,35 @@ export default function GearPage({ onBackToMain }: GearPageProps) {
     window.scrollTo(0, 0);
   }, [activeItemId]);
 
-  const currentSquadState = allSquads[selectedSquad];
+  const currentSquadState = selectedSquad ? allSquads[selectedSquad] : null;
   const t = GEAR_UI_TEXT[lang];
 
   const activeItem =
-    activeItemId !== null
+    selectedSquad !== null && activeItemId !== null
       ? MOCK_GEAR_CATALOG.find((item) => item.id === activeItemId && item.active) ??
         null
       : null;
 
-  const activeFighters = getActiveFighters(currentSquadState);
+  const activeFighters = currentSquadState
+    ? getActiveFighters(currentSquadState)
+    : [];
+
+  const resolvedSupporters = resolveSupportersWithDynamicTotals(
+    SUPPORTERS_LIST,
+    allSquads,
+    MOCK_GEAR_CATALOG,
+  );
+  const top3Supporters = resolvedSupporters.slice(0, 3);
+  const totalRaisedIls = getTotalSupportersImpactIls(
+    SUPPORTERS_LIST,
+    allSquads,
+    MOCK_GEAR_CATALOG,
+  );
 
   const updateCurrentSquad = (
-    updater: (squad: typeof currentSquadState) => typeof currentSquadState,
+    updater: (squad: NonNullable<typeof currentSquadState>) => NonNullable<typeof currentSquadState>,
   ) => {
+    if (!selectedSquad) return;
     setAllSquads((prev) => ({
       ...prev,
       [selectedSquad]: updater(prev[selectedSquad]),
@@ -125,7 +149,7 @@ export default function GearPage({ onBackToMain }: GearPageProps) {
   };
 
   const handleCopyShareLink = async () => {
-    if (typeof window === 'undefined') return;
+    if (typeof window === 'undefined' || !currentSquadState) return;
     const url = buildGearShareUrl(
       window.location.origin,
       window.location.pathname,
@@ -141,7 +165,7 @@ export default function GearPage({ onBackToMain }: GearPageProps) {
     }
   };
 
-  if (activeItem) {
+  if (activeItem && selectedSquad) {
     return (
       <GearRosterView
         selectedSquad={selectedSquad}
@@ -150,6 +174,8 @@ export default function GearPage({ onBackToMain }: GearPageProps) {
         lang={lang}
         t={t}
         linkCopied={linkCopied}
+        topSupporters={top3Supporters}
+        onOpenSupporters={onOpenSupporters}
         onCopyShareLink={handleCopyShareLink}
         onChangeLang={setLang}
         onBackToHub={() => setActiveItemId(null)}
@@ -165,11 +191,17 @@ export default function GearPage({ onBackToMain }: GearPageProps) {
     <GearHubView
       selectedSquad={selectedSquad}
       onSelectSquad={setSelectedSquad}
-      squadSize={currentSquadState.activeCount}
+      squadSize={currentSquadState?.activeCount ?? DEFAULT_SQUAD_SIZE}
       onChangeSquadSize={handleChangeSquadSize}
       catalog={MOCK_GEAR_CATALOG}
-      onSelectItem={setActiveItemId}
+      totalRaisedIls={totalRaisedIls}
+      topSupporters={top3Supporters}
+      onSelectItem={(itemId) => {
+        if (!selectedSquad) return;
+        setActiveItemId(itemId);
+      }}
       onBackToMain={onBackToMain}
+      onOpenSupporters={onOpenSupporters}
       lang={lang}
       t={t}
       linkCopied={linkCopied}

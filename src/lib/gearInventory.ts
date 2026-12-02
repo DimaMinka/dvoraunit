@@ -2,6 +2,7 @@ import { getSquadCallsign } from '../data/gearCallsigns';
 import {
   DEFAULT_SQUAD_SIZE,
   FIXED_GEAR_STATUS,
+  FixedGearEntry,
   MAX_SQUAD_SIZE,
   MIN_SQUAD_SIZE,
   MockGearItem,
@@ -58,15 +59,27 @@ export function clampSquadSize(count: number): number {
   return Math.min(MAX_SQUAD_SIZE, Math.max(MIN_SQUAD_SIZE, Math.round(count)));
 }
 
+function resolveEntryStatus(entry: FixedGearEntry | undefined): FighterStatus {
+  if (!entry) return null;
+  return typeof entry === 'string' ? entry : entry.status;
+}
+
 export function createFighterRecord(squadId: SquadId, slot: number): FighterRecord {
-  const fixedStatuses = FIXED_GEAR_STATUS[squadId]?.[slot];
+  const fixedEntries = FIXED_GEAR_STATUS[squadId]?.[slot];
+  const itemStatus: Record<string, FighterStatus> = {};
+  if (fixedEntries) {
+    for (const [itemId, entry] of Object.entries(fixedEntries)) {
+      const status = resolveEntryStatus(entry);
+      if (status) itemStatus[itemId] = status;
+    }
+  }
   return {
     slot,
     callsign: getSquadCallsign(squadId, slot),
     shirtSize: null,
     pantsWaist: null,
     pantsInseam: null,
-    itemStatus: fixedStatuses ? { ...fixedStatuses } : {},
+    itemStatus,
   };
 }
 
@@ -132,7 +145,17 @@ export function getFixedItemStatus(
   slot: number,
   itemId: string,
 ): FighterStatus {
-  return FIXED_GEAR_STATUS[squadId]?.[slot]?.[itemId] ?? null;
+  return resolveEntryStatus(FIXED_GEAR_STATUS[squadId]?.[slot]?.[itemId]);
+}
+
+export function getFixedItemSupporter(
+  squadId: SquadId,
+  slot: number,
+  itemId: string,
+): string | undefined {
+  const entry = FIXED_GEAR_STATUS[squadId]?.[slot]?.[itemId];
+  if (!entry || typeof entry === 'string') return undefined;
+  return entry.supporterId;
 }
 
 export function getItemStatus(
@@ -143,7 +166,7 @@ export function getItemStatus(
 }
 
 /**
- * Cycles item status: null (TBD) -> MISSING -> ISSUED -> MISSING
+ * Cycles item status: null (TBD) -> MISSING -> ISSUED -> null
  * No-op if the slot/item is locked in FIXED_GEAR_STATUS.
  */
 export function toggleItemStatus(
@@ -157,7 +180,11 @@ export function toggleItemStatus(
   const current = state.fighters[slot] ?? createFighterRecord(state.squadId, slot);
   const currentStatus = getItemStatus(current, itemId);
   const nextStatus: FighterStatus =
-    currentStatus === 'MISSING' ? 'ISSUED' : 'MISSING';
+    currentStatus === null
+      ? 'MISSING'
+      : currentStatus === 'MISSING'
+        ? 'ISSUED'
+        : null;
 
   return {
     ...state,

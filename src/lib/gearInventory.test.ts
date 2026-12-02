@@ -1,10 +1,13 @@
 import { describe, expect, it } from 'vitest';
 import { SQUAD_CALLSIGNS } from '../data/gearCallsigns';
 import { MOCK_GEAR_CATALOG } from '../data/gearMock';
+import { SUPPORTERS_LIST } from '../data/supportersMock';
 import {
+  createInitialAllSquadsState,
   createInitialSquadState,
   getActiveFighters,
   getDeficitSummary,
+  getFixedItemSupporter,
   getItemStats,
   setPantsInseam,
   setPantsWaist,
@@ -12,6 +15,11 @@ import {
   setSquadSize,
   toggleItemStatus,
 } from './gearInventory';
+import {
+  getIssuedFightersForSupporterItem,
+  getSupporterGearItems,
+  resolveSupportersWithDynamicTotals,
+} from './supportersSync';
 import {
   decodeSquadShareState,
   encodeSquadShareState,
@@ -60,12 +68,12 @@ describe('gearInventory', () => {
     expect(fighters[8].shirtSize).toBe('XL');
     expect(fighters[8].itemStatus['uniform-511']).toBe('MISSING');
 
-    // Clamps to 1..30
-    expect(setSquadSize(state, 0).activeCount).toBe(1);
+    // Clamps to 0..30
+    expect(setSquadSize(state, -5).activeCount).toBe(0);
     expect(setSquadSize(state, 99).activeCount).toBe(30);
   });
 
-  it('cycles status null -> MISSING -> ISSUED -> MISSING', () => {
+  it('cycles status null -> MISSING -> ISSUED -> null', () => {
     let state = createInitialSquadState('SQ-01', 4);
     expect(state.fighters[1].itemStatus['patches-numbered']).toBeUndefined();
 
@@ -76,7 +84,7 @@ describe('gearInventory', () => {
     expect(state.fighters[1].itemStatus['patches-numbered']).toBe('ISSUED');
 
     state = toggleItemStatus(state, 1, 'patches-numbered');
-    expect(state.fighters[1].itemStatus['patches-numbered']).toBe('MISSING');
+    expect(state.fighters[1].itemStatus['patches-numbered']).toBeNull();
   });
 
   it('computes deficit summary and separates unknown-size MISSING fighters', () => {
@@ -159,5 +167,44 @@ describe('gearStorage', () => {
       itemId: 'uniform-511',
       encodedState: 'abc123',
     });
+  });
+});
+
+describe('supportersSync', () => {
+  it('syncs fixed issued gear to supporter item operator list', () => {
+    const allState = createInitialAllSquadsState();
+    expect(getFixedItemSupporter('SQ-07', 9, 'uniform-511')).toBe('alex');
+
+    const alexIssued = getIssuedFightersForSupporterItem(
+      'uniform-511',
+      allState,
+      'alex',
+    );
+    expect(alexIssued).toContainEqual({
+      squadId: 'SQ-07',
+      slot: 9,
+      callsign: 'HAWK',
+    });
+    expect(alexIssued).toContainEqual({
+      squadId: 'SQ-05',
+      slot: 5,
+      callsign: 'KODIAK',
+    });
+  });
+
+  it('sorts supporters for Top 3 and resolves valid catalog items', () => {
+    const allState = createInitialAllSquadsState();
+    const sorted = resolveSupportersWithDynamicTotals(
+      SUPPORTERS_LIST,
+      allState,
+      MOCK_GEAR_CATALOG,
+    );
+    expect(sorted.length).toBeGreaterThanOrEqual(3);
+    expect(sorted[0].sortWeightIls).toBeGreaterThanOrEqual(sorted[1].sortWeightIls);
+
+    const alex = sorted.find((s) => s.id === 'alex')!;
+    const items = getSupporterGearItems(alex, MOCK_GEAR_CATALOG);
+    expect(items.length).toBe(alex.gearItemIds.length);
+    expect(alex.sortWeightIls).toBeGreaterThanOrEqual(5200);
   });
 });

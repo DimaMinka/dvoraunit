@@ -18,8 +18,8 @@ export const SQUADS: SquadId[] = [
 ];
 
 export const DEFAULT_SQUAD: SquadId = 'SQ-07';
-export const DEFAULT_SQUAD_SIZE = 16;
-export const MIN_SQUAD_SIZE = 1;
+export const DEFAULT_SQUAD_SIZE = 10;
+export const MIN_SQUAD_SIZE = 0;
 export const MAX_SQUAD_SIZE = 30;
 
 export type GearCategory = 'ALL' | 'UNIFORM' | 'PATCHES' | 'PROTECTION' | 'WEAPONS';
@@ -27,7 +27,6 @@ export type GearCategory = 'ALL' | 'UNIFORM' | 'PATCHES' | 'PROTECTION' | 'WEAPO
 export const GEAR_CATEGORIES: GearCategory[] = [
   'ALL',
   'UNIFORM',
-  'PATCHES',
   'PROTECTION',
   'WEAPONS',
 ];
@@ -73,17 +72,58 @@ export const CURRENCY_SYMBOL = '₪';
 export const TOTAL_RAISED_MOCK = 20000;
 export const SUPPORT_EMAIL = 'support@dvoraunit.com';
 
+export type FixedGearEntry =
+  | 'ISSUED'
+  | 'MISSING'
+  | { status: 'ISSUED' | 'MISSING'; supporterId?: string };
+
 /**
  * Config for pre-set / fixed gear statuses per squad and slot.
  * Add or remove entries here to fix or clear statuses for specific operators.
  */
 export const FIXED_GEAR_STATUS: Partial<
-  Record<SquadId, Record<number, Record<string, 'ISSUED' | 'MISSING'>>>
+  Record<SquadId, Record<number, Record<string, FixedGearEntry>>>
 > = {
+  'SQ-02': {
+    1: { 'uniform-511': { status: 'ISSUED', supporterId: 'alex' } },
+  },
+  'SQ-05': {
+    5: { 'uniform-511': { status: 'ISSUED', supporterId: 'alex' } },
+    13: {
+      'uniform-511': { status: 'ISSUED', supporterId: 'alex' },
+      'multimission-vest': { status: 'ISSUED', supporterId: 'alex' },
+    },
+  },
+  'SQ-06': {
+    2: {
+      'uniform-511': { status: 'ISSUED', supporterId: 'alex' },
+      'multimission-vest': { status: 'ISSUED', supporterId: 'alex' },
+      'marom-dolphin-pouch': { status: 'ISSUED', supporterId: 'alex' },
+    },
+    14: { 'uniform-511': { status: 'ISSUED', supporterId: 'alex' } },
+  },
   'SQ-07': {
     1: { 'patches-numbered': 'ISSUED' },
-    7: { 'patches-numbered': 'ISSUED' },
-    9: { 'patches-numbered': 'ISSUED' },
+    7: {
+      'patches-numbered': 'ISSUED',
+      'gatorz-eyewear': { status: 'ISSUED', supporterId: 'ilya' },
+      'marom-atlas-55': { status: 'ISSUED', supporterId: 'denis' },
+    },
+    9: {
+      'patches-numbered': 'ISSUED',
+      'uniform-511': { status: 'ISSUED', supporterId: 'alex' },
+      'gatorz-eyewear': { status: 'ISSUED', supporterId: 'alex' },
+      'multimission-vest': { status: 'ISSUED', supporterId: 'alex' },
+      'marom-dolphin-pouch': { status: 'ISSUED', supporterId: 'alex' },
+      'boots-511': { status: 'ISSUED', supporterId: 'kosta' },
+      'cap-511': { status: 'ISSUED', supporterId: 'ilya' },
+      'masada-rifle-sling': { status: 'ISSUED', supporterId: 'ilya' },
+      'masada-high-cut-helmet': { status: 'ISSUED', supporterId: 'alex-tlv' },
+      'fleece-511': { status: 'ISSUED', supporterId: 'ilya' },
+      'tactical-tshirt': { status: 'ISSUED', supporterId: 'ilya' },
+      'boots-511-xprt': { status: 'ISSUED', supporterId: 'ilya' },
+      'boots-merrell-moab': { status: 'ISSUED', supporterId: 'ilya' },
+    },
   },
 };
 
@@ -106,7 +146,7 @@ export const MOCK_GEAR_CATALOG: MockGearItem[] = [
     title: 'NUMBERED SQUAD PATCHES',
     shortHeaderTitle: 'NUMBERED PATCHES',
     type: 'numbered',
-    active: true,
+    active: false,
     unitPrice: 18,
     raisedAmount: 54,
     productLinks: [
@@ -146,8 +186,8 @@ export const MOCK_GEAR_CATALOG: MockGearItem[] = [
     title: '5.11 TACTICAL UNIFORM',
     shortHeaderTitle: '5.11 UNIFORM',
     type: 'sized',
-    active: false,
-    unitPrice: 650,
+    active: true,
+    unitPrice: 2400,
     raisedAmount: 1950,
     productLinks: [
       { label: '5.11 SHIRT', url: 'https://www.511tactical.com/rapid-assault-shirt.html' },
@@ -226,13 +266,26 @@ export const MOCK_GEAR_CATALOG: MockGearItem[] = [
     donateUrl: `mailto:${SUPPORT_EMAIL}?subject=DVORA%20Support%20-%20RE-FLEX3D%20Sling`,
   },
   {
+    id: 'masada-rifle-sling',
+    category: 'WEAPONS',
+    title: 'MASADA ARMOUR RIFLE SLING',
+    shortHeaderTitle: 'MASADA SLING',
+    type: 'placeholder',
+    active: true,
+    unitPrice: 200,
+    raisedAmount: 0,
+    productLinks: [],
+    gallery: [],
+    donateUrl: `mailto:${SUPPORT_EMAIL}?subject=DVORA%20Support%20-%20Masada%20Sling`,
+  },
+  {
     id: 'gatorz-eyewear',
     category: 'PROTECTION',
     title: 'GATORZ EYEWEAR',
     shortHeaderTitle: 'GATORZ',
     type: 'placeholder',
-    active: false,
-    unitPrice: 0,
+    active: true,
+    unitPrice: 1350,
     raisedAmount: 0,
     productLinks: [],
     gallery: [],
@@ -244,8 +297,34 @@ export const MOCK_GEAR_CATALOG: MockGearItem[] = [
     title: 'MULTIMISSION VEST',
     shortHeaderTitle: 'MULTIMISSION VEST',
     type: 'placeholder',
-    active: false,
-    unitPrice: 0,
+    active: true,
+    unitPrice: 1300,
+    raisedAmount: 0,
+    productLinks: [],
+    gallery: [],
+    donateUrl: `mailto:${SUPPORT_EMAIL}`,
+  },
+  {
+    id: 'marom-dolphin-pouch',
+    category: 'PROTECTION',
+    title: 'MAROM DOLPHIN 15L VEST BAG',
+    shortHeaderTitle: 'MAROM 15L BAG',
+    type: 'placeholder',
+    active: true,
+    unitPrice: 150,
+    raisedAmount: 0,
+    productLinks: [],
+    gallery: [],
+    donateUrl: `mailto:${SUPPORT_EMAIL}`,
+  },
+  {
+    id: 'masada-high-cut-helmet',
+    category: 'PROTECTION',
+    title: 'MASADA HIGH CUT HELMET',
+    shortHeaderTitle: 'HIGH CUT HELMET',
+    type: 'placeholder',
+    active: true,
+    unitPrice: 1400,
     raisedAmount: 0,
     productLinks: [],
     gallery: [],
@@ -270,8 +349,86 @@ export const MOCK_GEAR_CATALOG: MockGearItem[] = [
     title: '5.11 TACTICAL BOOTS',
     shortHeaderTitle: '5.11 BOOTS',
     type: 'placeholder',
-    active: false,
-    unitPrice: 0,
+    active: true,
+    unitPrice: 850,
+    raisedAmount: 0,
+    productLinks: [],
+    gallery: [],
+    donateUrl: `mailto:${SUPPORT_EMAIL}`,
+  },
+  {
+    id: 'boots-511-xprt',
+    category: 'UNIFORM',
+    title: '5.11 XPRT 3.0 BOOTS',
+    shortHeaderTitle: 'XPRT 3.0',
+    type: 'placeholder',
+    active: true,
+    unitPrice: 810,
+    raisedAmount: 0,
+    productLinks: [],
+    gallery: [],
+    donateUrl: `mailto:${SUPPORT_EMAIL}`,
+  },
+  {
+    id: 'boots-merrell-moab',
+    category: 'UNIFORM',
+    title: 'MERRELL MOAB 3 BOOTS',
+    shortHeaderTitle: 'MERRELL MOAB',
+    type: 'placeholder',
+    active: true,
+    unitPrice: 700,
+    raisedAmount: 0,
+    productLinks: [],
+    gallery: [],
+    donateUrl: `mailto:${SUPPORT_EMAIL}`,
+  },
+  {
+    id: 'cap-511',
+    category: 'UNIFORM',
+    title: '5.11 TACTICAL CAP',
+    shortHeaderTitle: '5.11 CAP',
+    type: 'placeholder',
+    active: true,
+    unitPrice: 120,
+    raisedAmount: 0,
+    productLinks: [],
+    gallery: [],
+    donateUrl: `mailto:${SUPPORT_EMAIL}`,
+  },
+  {
+    id: 'fleece-511',
+    category: 'UNIFORM',
+    title: '5.11 TACTICAL FLEECE',
+    shortHeaderTitle: '5.11 FLEECE',
+    type: 'placeholder',
+    active: true,
+    unitPrice: 100,
+    raisedAmount: 0,
+    productLinks: [],
+    gallery: [],
+    donateUrl: `mailto:${SUPPORT_EMAIL}`,
+  },
+  {
+    id: 'tactical-tshirt',
+    category: 'UNIFORM',
+    title: 'TACTICAL T-SHIRTS (2 PCS)',
+    shortHeaderTitle: 'TACTICAL TEES',
+    type: 'placeholder',
+    active: true,
+    unitPrice: 100,
+    raisedAmount: 0,
+    productLinks: [],
+    gallery: [],
+    donateUrl: `mailto:${SUPPORT_EMAIL}`,
+  },
+  {
+    id: 'marom-atlas-55',
+    category: 'PROTECTION',
+    title: 'MAROM DOLPHIN ATLAS 55 BIONIC',
+    shortHeaderTitle: 'ATLAS 55L',
+    type: 'placeholder',
+    active: true,
+    unitPrice: 2189,
     raisedAmount: 0,
     productLinks: [],
     gallery: [],

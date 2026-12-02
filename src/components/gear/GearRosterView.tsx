@@ -7,6 +7,7 @@ import {
   ShirtSize,
   SquadId,
 } from '../../data/gearMock';
+import { SupporterRecord } from '../../data/supportersMock';
 import { GearLang, GearUiStrings } from '../../i18n/gearUi';
 import {
   claimSlotInSupabase,
@@ -37,6 +38,8 @@ interface GearRosterViewProps {
   lang: GearLang;
   t: GearUiStrings;
   linkCopied: boolean;
+  topSupporters?: SupporterRecord[];
+  onOpenSupporters?: (supporterId?: string) => void;
   onCopyShareLink: () => void;
   onChangeLang: (lang: GearLang) => void;
   onBackToHub: () => void;
@@ -53,6 +56,8 @@ export default function GearRosterView({
   lang,
   t,
   linkCopied,
+  topSupporters = [],
+  onOpenSupporters,
   onCopyShareLink,
   onChangeLang,
   onBackToHub,
@@ -65,7 +70,7 @@ export default function GearRosterView({
   const [expandedSlot, setExpandedSlot] = useState<number | null>(null);
   const [isGalleryOpen, setIsGalleryOpen] = useState(false);
 
-  const isClaimMode = item.id === 'patches-numbered';
+  const isClaimMode = false;
   const [remoteClaimedSlots, setRemoteClaimedSlots] = useState<number[]>([]);
   const [pendingSlot, setPendingSlot] = useState<number | null>(null);
   const [confirmedSlot, setConfirmedSlot] = useState<number | null>(() =>
@@ -354,6 +359,53 @@ export default function GearRosterView({
               t={t}
               onOpenGallery={() => setIsGalleryOpen(true)}
             />
+          )}
+
+          {/* Top 3 Supporters */}
+          {topSupporters.length > 0 && (
+            <section className="border border-[#4a4e52]/40 bg-[#151515] p-3.5">
+              <div className="font-mono text-[10px] font-bold tracking-[0.14em] text-[#bccca1]/80 uppercase">
+                {t.creditsTitle}
+              </div>
+              <div className="mt-2.5 space-y-1.5">
+                {topSupporters.map((supporter, idx) => (
+                  <button
+                    key={supporter.id}
+                    type="button"
+                    onClick={() => onOpenSupporters?.(supporter.id)}
+                    className="flex w-full items-center justify-between border border-[#4a4e52]/30 bg-[#1a1a1a] px-2.5 py-2 text-left font-mono text-xs transition-colors hover:border-[#bccca1] hover:bg-[#22261e]"
+                  >
+                    <div className="flex min-w-0 items-center gap-2">
+                      <span className="text-[10px] font-bold text-[#bccca1]">
+                        #0{idx + 1}
+                      </span>
+                      <span className="truncate font-bold text-[#e5e2e1] uppercase">
+                        {lang === 'ru' ? supporter.nameRu : supporter.name}
+                      </span>
+                      <span className="truncate text-[10px] text-[#8f9287]">
+                        · {lang === 'ru' ? supporter.locationRu : supporter.location}
+                      </span>
+                    </div>
+                    <span className="shrink-0 font-bold text-[#bccca1] tabular-nums">
+                      {supporter.amountDisplay} →
+                    </span>
+                  </button>
+                ))}
+              </div>
+              {onOpenSupporters && (
+                <button
+                  type="button"
+                  onClick={() => onOpenSupporters()}
+                  className="mt-3 flex min-h-[38px] w-full items-center justify-center gap-1.5 border border-[#bccca1]/60 bg-[#1e241b] px-3 font-mono text-[11px] font-bold tracking-wider text-[#bccca1] uppercase transition-colors hover:bg-[#bccca1] hover:text-[#121212]"
+                >
+                  <span>
+                    {lang === 'ru'
+                      ? 'ВСЕ САППОРТЕРЫ И ТОП-3 →'
+                      : 'VIEW TOP 3 & ALL SUPPORTERS →'}
+                  </span>
+                </button>
+              )}
+            </section>
           )}
         </main>
 

@@ -2,7 +2,11 @@ import React from 'react';
 import { Camera, ExternalLink, HeartHandshake } from 'lucide-react';
 import { CURRENCY_SYMBOL, MockGearItem } from '../../data/gearMock';
 import { GearUiStrings } from '../../i18n/gearUi';
-import { FighterRecord, getDeficitSummary } from '../../lib/gearInventory';
+import {
+  FighterRecord,
+  getDeficitSummary,
+  getItemStats,
+} from '../../lib/gearInventory';
 
 interface SupplySummaryCardProps {
   item: MockGearItem;
@@ -19,6 +23,15 @@ export default function SupplySummaryCard({
 }: SupplySummaryCardProps) {
   const isSized = item.type === 'sized';
   const summary = getDeficitSummary(fighters, item);
+  const stats = getItemStats(fighters, item.id);
+
+  const issuedValue = stats.issuedCount * item.unitPrice;
+  const effectiveRaised = Math.max(item.raisedAmount, issuedValue);
+  const totalScope = effectiveRaised + summary.neededAmount;
+  const effectiveProgressPct =
+    totalScope > 0
+      ? Math.min(100, Math.round((effectiveRaised / totalScope) * 100))
+      : summary.progressPct;
 
   const unitLabel = isSized ? t.kitLabel : t.unitLabel;
   const countLabel = isSized ? t.kitsUnit : t.patchesUnit;
@@ -30,15 +43,21 @@ export default function SupplySummaryCard({
         <span className="font-mono text-[11px] font-bold tracking-[0.14em] text-[#8f9287] uppercase">
           {t.statusLabel}
         </span>
-        <span
-          className={`font-mono text-xs font-bold tracking-wider uppercase ${
-            summary.missingCount > 0 ? 'text-[#ff8a80]' : 'text-[#bccca1]'
-          }`}
-        >
-          {summary.missingCount > 0
-            ? `${t.missingPrefix} ${summary.missingCount} ${countLabel}`
-            : t.noDeficit}
-        </span>
+        <div className="flex items-center gap-2 font-mono text-xs font-bold tracking-wider uppercase tabular-nums">
+          <span className="text-[#bccca1]">
+            {t.filterIssued}: {stats.issuedCount}
+          </span>
+          <span className="text-[#4a4e52]">|</span>
+          <span
+            className={
+              summary.missingCount > 0 ? 'text-[#ff8a80]' : 'text-[#8f9287]'
+            }
+          >
+            {summary.missingCount > 0
+              ? `${t.missingPrefix} ${summary.missingCount} ${countLabel}`
+              : t.noDeficit}
+          </span>
+        </div>
       </div>
 
       {/* Breakdown Chips */}
@@ -107,14 +126,16 @@ export default function SupplySummaryCard({
           </a>
         ))}
 
-        <button
-          type="button"
-          onClick={onOpenGallery}
-          className="inline-flex min-h-[38px] items-center gap-1.5 border border-[#bccca1]/60 bg-[#2e342b] px-2.5 py-1.5 font-mono text-[11px] font-bold tracking-wider text-[#bccca1] uppercase transition-colors hover:bg-[#54623f] hover:text-[#e5e2e1]"
-        >
-          <Camera className="h-3.5 w-3.5" />
-          <span>{t.galleryBtn} · {item.gallery.length}</span>
-        </button>
+        {item.gallery.some((slide) => Boolean(slide.imageUrl)) && (
+          <button
+            type="button"
+            onClick={onOpenGallery}
+            className="inline-flex min-h-[38px] items-center gap-1.5 border border-[#bccca1]/60 bg-[#2e342b] px-2.5 py-1.5 font-mono text-[11px] font-bold tracking-wider text-[#bccca1] uppercase transition-colors hover:bg-[#54623f] hover:text-[#e5e2e1]"
+          >
+            <Camera className="h-3.5 w-3.5" />
+            <span>{t.galleryBtn} · {item.gallery.length}</span>
+          </button>
+        )}
       </div>
 
       {/* Fundraising Progress & Donate */}
@@ -123,16 +144,16 @@ export default function SupplySummaryCard({
           <span className="text-[#8f9287] uppercase">{t.raisedLabel}</span>
           <span className="font-bold text-[#e5e2e1]">
             {CURRENCY_SYMBOL}
-            {item.raisedAmount.toLocaleString('en-US')} / {CURRENCY_SYMBOL}
-            {summary.neededAmount.toLocaleString('en-US')}{' '}
-            <span className="text-[#bccca1]">({summary.progressPct}%)</span>
+            {effectiveRaised.toLocaleString('en-US')} / {CURRENCY_SYMBOL}
+            {totalScope.toLocaleString('en-US')}{' '}
+            <span className="text-[#bccca1]">({effectiveProgressPct}%)</span>
           </span>
         </div>
 
         <div className="h-2 w-full overflow-hidden bg-[#2e342b]">
           <div
             className="h-full bg-[#bccca1] transition-all duration-300"
-            style={{ width: `${summary.progressPct}%` }}
+            style={{ width: `${effectiveProgressPct}%` }}
           />
         </div>
 

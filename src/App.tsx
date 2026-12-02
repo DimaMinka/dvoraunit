@@ -7,6 +7,7 @@ import {
 import MissionPrepPage from "./pages/MissionPrepPage";
 import PatchOrderPage from "./pages/PatchOrderPage";
 import GearPage from "./pages/GearPage";
+import SupportersPage from "./pages/SupportersPage";
 
 export default function App() {
   const [sysTime, setSysTime] = useState("");
@@ -24,6 +25,9 @@ export default function App() {
     if (path.includes("/gear") || hash.includes("/gear")) {
       return "/gear";
     }
+    if (path.includes("/supporters") || hash.includes("/supporters")) {
+      return "/supporters";
+    }
     return "/";
   });
 
@@ -38,6 +42,8 @@ export default function App() {
         setCurrentPath("/patch");
       } else if (path.includes("/gear") || hash.includes("/gear")) {
         setCurrentPath("/gear");
+      } else if (path.includes("/supporters") || hash.includes("/supporters")) {
+        setCurrentPath("/supporters");
       } else {
         setCurrentPath("/");
       }
@@ -52,7 +58,8 @@ export default function App() {
   }, []);
 
   const navigateTo = (path: string) => {
-    setCurrentPath(path);
+    const baseRoute = path.split("?")[0] || "/";
+    setCurrentPath(baseRoute);
     try {
       window.history.pushState({}, "", path);
     } catch {
@@ -84,7 +91,30 @@ export default function App() {
 
   // If on /gear, render GearPage
   if (currentPath === "/gear") {
-    return <GearPage onBackToMain={() => navigateTo("/")} />;
+    return (
+      <GearPage
+        onBackToMain={() => navigateTo("/")}
+        onOpenSupporters={(supporterId) =>
+          navigateTo(
+            supporterId
+              ? `/supporters?id=${supporterId}&from=gear`
+              : "/supporters",
+          )
+        }
+      />
+    );
+  }
+
+  // If on /supporters, render SupportersPage
+  if (currentPath === "/supporters") {
+    return (
+      <SupportersPage
+        onBackToMain={() => navigateTo("/")}
+        onNavigateToGear={(query) =>
+          navigateTo(query ? `/gear${query}` : "/gear")
+        }
+      />
+    );
   }
 
   return (
