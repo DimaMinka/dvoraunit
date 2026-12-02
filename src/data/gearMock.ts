@@ -90,6 +90,9 @@ export const FIXED_GEAR_STATUS: Partial<
       'lowa-zephyr-boots': 'MISSING',
     },
   },
+  'SQ-03': {
+    9: { 'uniform-511': 'MISSING' },
+  },
   'SQ-05': {
     5: { 'uniform-511': { status: 'ISSUED', supporterId: 'alex' } },
     13: {
