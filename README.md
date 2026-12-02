@@ -98,6 +98,16 @@ Mobile-first (`390px`) equipment tracking and fighter self-reporting module runn
 * **Localization (`src/i18n/gearUi.ts`):** EN / RU UI switch with RTL (`dir`) layout readiness.
 * **Tests:** `npm test` (`vitest run`).
 
+---
+
+## 🤝 `/supporters` — Supporters & Active Requests
+
+Transparent donor ledger synchronized with `/gear` via `FIXED_GEAR_STATUS` (`src/lib/supportersSync.ts`):
+
+* **Top 3 & All Supporters:** Dynamic totals in `₪` calculated from issued gear (`unitPrice × issued operators`) plus direct cash contributions (`cashContributionIls`).
+* **Active Requests (`ActiveRequestsSection.tsx`):** Live list of unfulfilled `'MISSING'` gear requests from operators (`SQ-07 #05`, `SQ-07 #07`, `SQ-07 #10`, `SQ-02 #01`, etc.) with store links and 1-tap WhatsApp sponsorship (single item or full kit).
+* **Supporter Drill-down (`/supporters?id=...`):** Shows funded equipment and the exact operators who received it.
+
 ### AI Quota Usage Log (`/gear` module)
 * **Total Weekly Quota Used (Gemini Models):** ~4% (`96% → 92%` remaining) across all 3 stages + Supabase Quick Claim integration (`Hydrogen Low/Medium` + `Neon Low/Medium`).
 * **Stage 1 (UI prototype, `SQ-01..07` views, gallery modal, `/gear` route) + quick fixes:** ~15% of the initial 5-hour Gemini Models pool (`Hydrogen Low/Medium`).

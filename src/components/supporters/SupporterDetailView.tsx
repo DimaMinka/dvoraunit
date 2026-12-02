@@ -147,17 +147,35 @@ export default function SupporterDetailView({
             </div>
 
             <div className="space-y-2">
-              {gearItems
-                .map((item) => ({
-                  item,
-                  issuedFighters: getIssuedFightersForSupporterItem(
-                    item.id,
-                    allSquadsState,
-                    supporter.id,
-                  ),
-                }))
-                .filter(({ issuedFighters }) => issuedFighters.length > 0)
-                .map(({ item, issuedFighters }) => {
+              {(() => {
+                const issuedItems = gearItems
+                  .map((item) => ({
+                    item,
+                    issuedFighters: getIssuedFightersForSupporterItem(
+                      item.id,
+                      allSquadsState,
+                      supporter.id,
+                    ),
+                  }))
+                  .filter(({ issuedFighters }) => issuedFighters.length > 0);
+
+                if (
+                  issuedItems.length === 0 &&
+                  (supporter.cashContributionIls ?? 0) > 0
+                ) {
+                  return (
+                    <div className="border border-[#54623f]/60 bg-[#181c15] p-3.5">
+                      <div className="font-mono text-xs font-bold tracking-wider text-[#bccca1] uppercase">
+                        {t.directFundingTitle}
+                      </div>
+                      <p className="mt-1 text-xs leading-relaxed text-[#c2c9bc]">
+                        {t.directFundingDesc}
+                      </p>
+                    </div>
+                  );
+                }
+
+                return issuedItems.map(({ item, issuedFighters }) => {
                   const isExpanded = expandedItemId === item.id;
 
                   return (
@@ -237,7 +255,8 @@ export default function SupporterDetailView({
                     )}
                   </div>
                 );
-              })}
+                });
+              })()}
             </div>
           </section>
         </main>

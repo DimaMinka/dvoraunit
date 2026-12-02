@@ -26,6 +26,8 @@ export interface SupportersUiStrings {
   itemsShort: string;
   sponsorBtn: string;
   sponsorFullKit: string;
+  directFundingTitle: string;
+  directFundingDesc: string;
 }
 
 export const SUPPORTERS_UI_TEXT: Record<GearLang, SupportersUiStrings> = {
@@ -53,6 +55,8 @@ export const SUPPORTERS_UI_TEXT: Record<GearLang, SupportersUiStrings> = {
     itemsShort: 'ITEMS',
     sponsorBtn: 'SPONSOR',
     sponsorFullKit: 'SPONSOR FULL KIT',
+    directFundingTitle: 'DIRECT UNIT FUNDING',
+    directFundingDesc: 'Direct financial contribution allocated to unit gear and logistics.',
   },
   ru: {
     dir: 'ltr',
@@ -78,5 +82,7 @@ export const SUPPORTERS_UI_TEXT: Record<GearLang, SupportersUiStrings> = {
     itemsShort: 'ПОЗ.',
     sponsorBtn: 'ПОМОЧЬ',
     sponsorFullKit: 'ЗАКРЫТЬ ВЕСЬ ЗАПРОС',
+    directFundingTitle: 'ПРЯМАЯ ФИНАНСОВАЯ ПОДДЕРЖКА',
+    directFundingDesc: 'Прямой денежный вклад на нужды отряда и закупку экипировки.',
   },
 };
