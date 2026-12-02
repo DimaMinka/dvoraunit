@@ -91,7 +91,7 @@ export const FIXED_GEAR_STATUS: Partial<
     },
   },
   'SQ-03': {
-    9: { 'uniform-511': 'MISSING' },
+    9: { 'uniform-511': 'MISSING', 'gbrs-riser-mount': 'MISSING' },
   },
   'SQ-05': {
     5: { 'uniform-511': { status: 'ISSUED', supporterId: 'alex' } },
@@ -133,7 +133,6 @@ export const FIXED_GEAR_STATUS: Partial<
       'tactical-tshirt': { status: 'ISSUED', supporterId: 'ilya' },
       'boots-511-xprt': { status: 'ISSUED', supporterId: 'ilya' },
       'boots-merrell-moab': { status: 'ISSUED', supporterId: 'ilya' },
-      'gbrs-riser-mount': 'MISSING',
     },
     10: {
       'imi-mlok-handguard': 'MISSING',
