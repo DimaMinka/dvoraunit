@@ -8,10 +8,31 @@ import MissionPrepPage from "./pages/MissionPrepPage";
 import PatchOrderPage from "./pages/PatchOrderPage";
 import GearPage from "./pages/GearPage";
 import SupportersPage from "./pages/SupportersPage";
+import { CURRENCY_SYMBOL, MOCK_GEAR_CATALOG } from "./data/gearMock";
+import { SUPPORTERS_LIST } from "./data/supportersMock";
+import { GearLang } from "./i18n/gearUi";
+import { createInitialAllSquadsState } from "./lib/gearInventory";
+import { loadGearLang, saveGearLang } from "./lib/gearStorage";
+import {
+  getActiveGearRequests,
+  getTotalSupportersImpactIls,
+} from "./lib/supportersSync";
 
 export default function App() {
   const [sysTime, setSysTime] = useState("");
   const [useFallback, setUseFallback] = useState(false);
+  const [lang, setLang] = useState<GearLang>(() => loadGearLang());
+
+  useEffect(() => {
+    saveGearLang(lang);
+  }, [lang]);
+
+  const totalRaisedIls = getTotalSupportersImpactIls(
+    SUPPORTERS_LIST,
+    createInitialAllSquadsState(),
+    MOCK_GEAR_CATALOG,
+  );
+  const activeRequestsCount = getActiveGearRequests(MOCK_GEAR_CATALOG).length;
   const [currentPath, setCurrentPath] = useState<string>(() => {
     if (typeof window === "undefined") return "/";
     const path = window.location.pathname;
@@ -159,6 +180,35 @@ export default function App() {
           >
             MAINT_BLOCK
           </button>
+
+          <div
+            className="flex items-center border border-brand-steel/60 bg-[#1a1a1a] font-mono text-[10px] font-bold"
+            role="group"
+            aria-label="Language switch"
+          >
+            <button
+              type="button"
+              onClick={() => setLang("en")}
+              className={`px-2 py-0.5 transition-colors ${
+                lang === "en"
+                  ? "bg-brand-primary text-black"
+                  : "text-brand-steel hover:text-white"
+              }`}
+            >
+              EN
+            </button>
+            <button
+              type="button"
+              onClick={() => setLang("ru")}
+              className={`px-2 py-0.5 transition-colors ${
+                lang === "ru"
+                  ? "bg-brand-primary text-black"
+                  : "text-brand-steel hover:text-white"
+              }`}
+            >
+              RU
+            </button>
+          </div>
         </div>
       </header>
 
@@ -197,7 +247,9 @@ export default function App() {
               {/* Upper Status Pill */}
               <div className="inline-flex items-center gap-2 px-3 py-1 bg-brand-primary-container text-brand-primary border border-brand-primary/30 text-[10px] font-mono tracking-wider mb-8">
                 <span className="w-1.5 h-1.5 bg-brand-primary rounded-full animate-pulse" />
-                STATUS: SYSTEM UPDATE IN PROGRESS
+                {lang === "ru"
+                  ? "СТАТУС: СИСТЕМА В СЕТИ // LIVE"
+                  : "STATUS: SYSTEM ONLINE // LIVE"}
               </div>
 
               {/* DVORA logo */}
@@ -232,16 +284,58 @@ export default function App() {
                 DVORA UNIT SYSTEM
               </h1>
               <h2 className="font-display text-3xl md:text-4xl font-semibold text-brand-primary tracking-widest leading-none uppercase mb-8">
-                OFFLINE
+                {lang === "ru" ? "В СЕТИ" : "ONLINE"}
               </h2>
 
               {/* Divider Line */}
-              <div className="w-24 h-0.5 bg-brand-steel/50 mx-auto mb-8" />
+              <div className="w-24 h-0.5 bg-brand-steel/50 mx-auto mb-6" />
 
               {/* Tactical Description Paragraph */}
               <p className="max-w-md mx-auto font-sans text-sm text-brand-secondary leading-relaxed">
-                Our digital operations center is currently undergoing scheduled maintenance and strategic upgrades. We will be back online shortly to continue our primary directives.
+                {lang === "ru"
+                  ? "Операционный и логистический портал DVORA UNIT. Прямая гражданская поддержка бойцов на передовой: прозрачный учёт экипировки, актуальные запросы от операторов и отчётность по каждому вкладу."
+                  : "Official operations and logistics hub for DVORA UNIT. Direct civilian support for frontline operators: transparent gear tracking, live equipment requests, and full accountability for every contribution."}
               </p>
+
+              {/* Live Telemetry Strip */}
+              <div className="mt-6 grid grid-cols-2 gap-2 max-w-md mx-auto">
+                <div className="border border-brand-steel/50 bg-[#121212] px-3 py-2 text-left">
+                  <div className="font-mono text-[10px] text-brand-steel uppercase">
+                    {lang === "ru" ? "СОБРАНО" : "RAISED"}
+                  </div>
+                  <div className="font-mono text-base font-bold text-brand-primary tabular-nums">
+                    {CURRENCY_SYMBOL} {totalRaisedIls.toLocaleString("en-US")}+
+                  </div>
+                </div>
+                <div className="border border-brand-steel/50 bg-[#121212] px-3 py-2 text-left">
+                  <div className="font-mono text-[10px] text-brand-steel uppercase">
+                    {lang === "ru" ? "ЗАПРОСЫ БОЙЦОВ" : "ACTIVE REQUESTS"}
+                  </div>
+                  <div className="font-mono text-base font-bold text-[#ff8a80] tabular-nums">
+                    {activeRequestsCount}
+                  </div>
+                </div>
+              </div>
+
+              {/* Center CTAs */}
+              <div className="mt-6 flex flex-col gap-2.5 max-w-md mx-auto">
+                <button
+                  type="button"
+                  onClick={() => navigateTo("/supporters")}
+                  className="w-full min-h-[46px] border border-brand-primary bg-brand-primary px-4 font-mono text-xs font-bold tracking-[0.14em] text-black uppercase transition-colors hover:bg-[#d8e8bb] cursor-pointer"
+                >
+                  {lang === "ru"
+                    ? "САППОРТЕРЫ И ЗАПРОСЫ →"
+                    : "SUPPORTERS & ACTIVE REQUESTS →"}
+                </button>
+                <button
+                  type="button"
+                  onClick={() => navigateTo("/gear")}
+                  className="w-full min-h-[40px] border border-brand-steel/60 bg-[#121212] px-4 font-mono text-[11px] font-bold tracking-[0.14em] text-brand-secondary uppercase transition-colors hover:border-brand-primary hover:text-brand-primary cursor-pointer"
+                >
+                  {lang === "ru" ? "УЧЁТ ЭКИПИРОВКИ (/GEAR)" : "GEAR SUPPLY (/GEAR)"}
+                </button>
+              </div>
 
               {/* Support Contact */}
               <div className="mt-8 font-mono text-[10px] tracking-wider text-brand-steel">

@@ -90,7 +90,7 @@ describe('gearInventory', () => {
 
   it('computes deficit summary and separates unknown-size MISSING fighters', () => {
     const uniformItem = MOCK_GEAR_CATALOG.find((i) => i.id === 'uniform-511')!;
-    let state = createInitialSquadState('SQ-07', 3);
+    let state = createInitialSquadState('SQ-01', 3);
 
     // Slot 1: MISSING with full size L / 34x32
     state = toggleItemStatus(state, 1, uniformItem.id);

@@ -96,6 +96,7 @@ export const FIXED_GEAR_STATUS: Partial<
       'uniform-511': { status: 'ISSUED', supporterId: 'alex' },
       'multimission-vest': { status: 'ISSUED', supporterId: 'alex' },
     },
+    15: { 'combatex-rf2-uniform': 'MISSING' },
   },
   'SQ-06': {
     2: {
@@ -107,6 +108,7 @@ export const FIXED_GEAR_STATUS: Partial<
   },
   'SQ-07': {
     1: { 'patches-numbered': 'ISSUED' },
+    3: { 'uniform-511': 'MISSING' },
     5: { 'uniform-511': 'MISSING' },
     7: {
       'patches-numbered': 'ISSUED',
@@ -544,6 +546,24 @@ export const MOCK_GEAR_CATALOG: MockGearItem[] = [
       {
         label: 'NERIA-DAVID',
         url: 'https://neria-david.co.il/product/%D7%A0%D7%A2%D7%9C%D7%99-%D7%9C%D7%95%D7%90%D7%94-%D7%98%D7%A7%D7%98%D7%99%D7%95%D7%AA-lowa-zephyr-mid-gtx/',
+      },
+    ],
+    gallery: [],
+    donateUrl: `mailto:${SUPPORT_EMAIL}`,
+  },
+  {
+    id: 'combatex-rf2-uniform',
+    category: 'UNIFORM',
+    title: 'COMBATEX RF2 COMBAT UNIFORM',
+    shortHeaderTitle: 'COMBATEX RF2',
+    type: 'sized',
+    active: true,
+    unitPrice: 1699,
+    raisedAmount: 0,
+    productLinks: [
+      {
+        label: 'COMBATEX',
+        url: 'https://combatex-tac.com/products/%D7%9E%D7%93%D7%99-%D7%9C%D7%97%D7%99%D7%9E%D7%94-rf2',
       },
     ],
     gallery: [],
