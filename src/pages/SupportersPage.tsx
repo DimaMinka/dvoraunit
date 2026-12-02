@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import SupporterDetailView from '../components/supporters/SupporterDetailView';
 import SupportersHubView from '../components/supporters/SupportersHubView';
-import { MOCK_GEAR_CATALOG, SquadId } from '../data/gearMock';
+import { MOCK_GEAR_CATALOG } from '../data/gearMock';
 import { SUPPORTERS_LIST } from '../data/supportersMock';
 import { GearLang } from '../i18n/gearUi';
 import { SUPPORTERS_UI_TEXT } from '../i18n/supportersUi';
@@ -75,11 +75,6 @@ export default function SupportersPage({
     }
   };
 
-  const handleOpenGearItem = (squadId: SquadId, itemId: string) => {
-    const sqNum = squadId.replace('SQ-0', '');
-    onNavigateToGear(`?sq=${sqNum}&item=${itemId}`);
-  };
-
   if (selectedSupporter) {
     const gearItems = getSupporterGearItems(
       selectedSupporter,
@@ -102,7 +97,6 @@ export default function SupportersPage({
             setSelectedId(null);
           }
         }}
-        onOpenGearItem={handleOpenGearItem}
       />
     );
   }

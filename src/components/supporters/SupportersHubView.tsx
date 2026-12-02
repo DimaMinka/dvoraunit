@@ -127,7 +127,7 @@ export default function SupportersHubView({
                     </div>
                   </div>
                   <span className="shrink-0 font-mono text-[10px] font-bold tracking-wider text-[#bccca1] uppercase">
-                    {top1.gearItemIds.length} {t.itemsCountLabel} →
+                    {top1.issuedItemsCount ?? top1.gearItemIds.length} {t.itemsCountLabel} →
                   </span>
                 </div>
               </button>
@@ -163,7 +163,7 @@ export default function SupportersHubView({
                         </div>
                       </div>
                       <div className="font-mono text-[10px] font-bold tracking-wider text-[#8f9287] uppercase">
-                        {supporter.gearItemIds.length} {t.itemsCountLabel} →
+                        {supporter.issuedItemsCount ?? supporter.gearItemIds.length} {t.itemsCountLabel} →
                       </div>
                     </button>
                   );

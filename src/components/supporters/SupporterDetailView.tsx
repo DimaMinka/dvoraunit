@@ -4,12 +4,11 @@ import {
   Check,
   ChevronDown,
   ChevronUp,
-  ExternalLink,
   MapPin,
   Share2,
   ShieldCheck,
 } from 'lucide-react';
-import { MockGearItem, SquadId } from '../../data/gearMock';
+import { MockGearItem } from '../../data/gearMock';
 import { SupporterRecord } from '../../data/supportersMock';
 import { GearLang } from '../../i18n/gearUi';
 import { SupportersUiStrings } from '../../i18n/supportersUi';
@@ -26,7 +25,6 @@ interface SupporterDetailViewProps {
   onCopyLink: () => void;
   onChangeLang: (lang: GearLang) => void;
   onBack: () => void;
-  onOpenGearItem: (squadId: SquadId, itemId: string) => void;
 }
 
 export default function SupporterDetailView({
@@ -39,7 +37,6 @@ export default function SupporterDetailView({
   onCopyLink,
   onChangeLang,
   onBack,
-  onOpenGearItem,
 }: SupporterDetailViewProps) {
   const [expandedItemId, setExpandedItemId] = useState<string | null>(
     gearItems[0]?.id ?? null,
@@ -162,8 +159,6 @@ export default function SupporterDetailView({
                 .filter(({ issuedFighters }) => issuedFighters.length > 0)
                 .map(({ item, issuedFighters }) => {
                   const isExpanded = expandedItemId === item.id;
-                  const firstSquad: SquadId =
-                    issuedFighters[0]?.squadId ?? 'SQ-07';
 
                   return (
                   <div

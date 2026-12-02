@@ -7,6 +7,7 @@ export interface SupporterRecord {
   amountDisplay: string;
   sortWeightIls: number;
   cashContributionIls?: number;
+  issuedItemsCount?: number;
   gearItemIds: string[];
 }
 

@@ -49,9 +49,18 @@ export function resolveSupportersWithDynamicTotals(
       const dynamicIls =
         getSupporterDynamicTotalIls(supporter, allSquadsState, catalog) +
         (supporter.cashContributionIls ?? 0);
+      const issuedItemsCount = supporter.gearItemIds.filter(
+        (itemId) =>
+          getIssuedFightersForSupporterItem(
+            itemId,
+            allSquadsState,
+            supporter.id,
+          ).length > 0,
+      ).length;
       return {
         ...supporter,
         sortWeightIls: dynamicIls,
+        issuedItemsCount,
         amountDisplay: `${CURRENCY_SYMBOL} ${dynamicIls.toLocaleString('en-US')}+`,
       };
     })
