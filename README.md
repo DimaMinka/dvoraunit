@@ -115,4 +115,16 @@ Transparent donor ledger synchronized with `/gear` via `FIXED_GEAR_STATUS` (`src
 
 ---
 
+## 📊 Analytics (GA4)
+
+* **Measurement ID:** `G-W7Q62FP29M` (embedded in `index.html`, project config in `.ga.json`).
+* **CLI reports** (via global `ga4` CLI):
+  ```bash
+  ga4 report              # last 7 days
+  ga4 report --days 30    # last 30 days
+  ga4 report --realtime   # live active users
+  ```
+
+---
+
 *Secure Uplink Stable. For Authorized Use Only.*
