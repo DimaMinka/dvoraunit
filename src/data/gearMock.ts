@@ -514,7 +514,12 @@ export const MOCK_GEAR_CATALOG: MockGearItem[] = [
     active: true,
     unitPrice: 2000,
     raisedAmount: 0,
-    productLinks: [],
+    productLinks: [
+      {
+        label: 'SPARTA-TACTICAL',
+        url: 'https://sparta-tactical.co.il/product/gbrs-group-hydra-v2-mount-kit-eotech-xps/',
+      },
+    ],
     gallery: [],
     donateUrl: `mailto:${SUPPORT_EMAIL}`,
   },
