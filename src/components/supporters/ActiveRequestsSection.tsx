@@ -3,9 +3,11 @@ import {
   ChevronDown,
   ChevronUp,
   ExternalLink,
+  LayoutGrid,
   MessageCircle,
+  X,
 } from 'lucide-react';
-import { CURRENCY_SYMBOL } from '../../data/gearMock';
+import { CURRENCY_SYMBOL, SQUADS, SquadId } from '../../data/gearMock';
 import { SupportersUiStrings } from '../../i18n/supportersUi';
 import {
   buildSponsorRequestMessage,
@@ -22,6 +24,7 @@ export default function ActiveRequestsSection({
   requests,
   t,
 }: ActiveRequestsSectionProps) {
+  const [selectedSquad, setSelectedSquad] = useState<SquadId | null>(null);
   const [expandedKey, setExpandedKey] = useState<string | null>(() => {
     if (requests.length === 0) return null;
     const first = requests[0];
@@ -30,7 +33,19 @@ export default function ActiveRequestsSection({
 
   if (requests.length === 0) return null;
 
-  const totalAllIls = requests.reduce((sum, req) => sum + req.totalIls, 0);
+  const squadCounts = SQUADS.map((sq) => ({
+    squadId: sq,
+    count: requests.filter((r) => r.squadId === sq).length,
+  })).filter((entry) => entry.count > 0);
+
+  const visibleRequests = selectedSquad
+    ? requests.filter((r) => r.squadId === selectedSquad)
+    : requests;
+
+  const totalVisibleIls = visibleRequests.reduce(
+    (sum, req) => sum + req.totalIls,
+    0,
+  );
 
   return (
     <section className="space-y-2.5">
@@ -39,13 +54,56 @@ export default function ActiveRequestsSection({
           {t.activeRequestsTitle}
         </span>
         <span className="font-mono text-[10px] font-bold tracking-wider text-[#8f9287] uppercase tabular-nums">
-          {requests.length} {t.operatorsUnit} · {CURRENCY_SYMBOL}{' '}
-          {totalAllIls.toLocaleString('en-US')}
+          {visibleRequests.length} {t.operatorsUnit} · {CURRENCY_SYMBOL}{' '}
+          {totalVisibleIls.toLocaleString('en-US')}
         </span>
       </div>
 
+      {/* Squad Filter Bar: icon (turns into X when squad is selected) + squad chips */}
+      {squadCounts.length > 1 && (
+        <div className="flex items-center gap-1.5 overflow-x-auto pb-0.5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+          <button
+            type="button"
+            onClick={() => setSelectedSquad(null)}
+            disabled={selectedSquad === null}
+            aria-label={selectedSquad ? 'Reset squad filter' : 'All squads'}
+            className={`flex h-8 w-8 shrink-0 items-center justify-center border transition-colors ${
+              selectedSquad !== null
+                ? 'border-[#ff8a80]/70 bg-[#231919] text-[#ff8a80] hover:bg-[#d32f2f]/25'
+                : 'border-[#bccca1] bg-[#2e342b] text-[#bccca1]'
+            }`}
+          >
+            {selectedSquad !== null ? (
+              <X className="h-3.5 w-3.5" />
+            ) : (
+              <LayoutGrid className="h-3.5 w-3.5" />
+            )}
+          </button>
+
+          {squadCounts.map(({ squadId, count }) => {
+            const isSelected = selectedSquad === squadId;
+            return (
+              <button
+                key={squadId}
+                type="button"
+                onClick={() =>
+                  setSelectedSquad((prev) => (prev === squadId ? null : squadId))
+                }
+                className={`h-8 shrink-0 border px-2.5 font-mono text-[10px] font-bold tracking-wider uppercase tabular-nums transition-colors ${
+                  isSelected
+                    ? 'border-[#bccca1] bg-[#bccca1] text-[#121212]'
+                    : 'border-[#4a4e52]/50 bg-[#171717] text-[#c2c9bc] hover:border-[#bccca1]/60'
+                }`}
+              >
+                {squadId} ({count})
+              </button>
+            );
+          })}
+        </div>
+      )}
+
       <div className="space-y-2">
-        {requests.map((req) => {
+        {visibleRequests.map((req) => {
           const key = `${req.squadId}-${req.slot}`;
           const isExpanded = expandedKey === key;
           const slotStr = String(req.slot).padStart(2, '0');
