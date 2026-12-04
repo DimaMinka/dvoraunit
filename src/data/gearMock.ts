@@ -187,15 +187,15 @@ export const FIXED_SIZES: Partial<
   Record<SquadId, Record<number, FixedSizeEntry>>
 > = {
   'SQ-03': {
-    1: { shirtSize: 'M', pantsWaist: 30, pantsInseam: 30, rf2ShirtSize: 'M', rf2PantsSize: 'S' },
-    2: { shirtSize: 'XL', pantsWaist: 34, pantsInseam: 30, rf2ShirtSize: 'EL', rf2PantsSize: 'L' },
-    3: { shirtSize: 'XL', pantsWaist: 34, pantsInseam: 30, rf2ShirtSize: 'EL', rf2PantsSize: 'L' },
+    1: { shirtSize: 'M', pantsWaist: 30, pantsInseam: 30, rf2ShirtSize: 'M', rf2PantsSize: 'M' },
+    2: { shirtSize: 'XL', pantsWaist: 34, pantsInseam: 30, rf2ShirtSize: 'EL', rf2PantsSize: 'EL' },
+    3: { shirtSize: 'XL', pantsWaist: 34, pantsInseam: 30, rf2ShirtSize: 'EL', rf2PantsSize: 'EL' },
     4: { shirtSize: 'L', pantsWaist: 34, pantsInseam: 30, rf2ShirtSize: 'L', rf2PantsSize: 'L' },
-    5: { shirtSize: 'XL', pantsWaist: 34, pantsInseam: 30, rf2ShirtSize: 'EL', rf2PantsSize: 'L' },
+    5: { shirtSize: 'XL', pantsWaist: 34, pantsInseam: 30, rf2ShirtSize: 'EL', rf2PantsSize: 'EL' },
     6: { shirtSize: 'L', pantsWaist: 34, pantsInseam: 30, rf2ShirtSize: 'L', rf2PantsSize: 'L' },
     7: { shirtSize: 'L', pantsWaist: 34, pantsInseam: 30, rf2ShirtSize: 'L', rf2PantsSize: 'L' },
-    8: { shirtSize: 'XL', pantsWaist: 34, pantsInseam: 32, rf2ShirtSize: 'EL', rf2PantsSize: 'L' },
-    9: { shirtSize: 'M', pantsWaist: 30, pantsInseam: 32, rf2ShirtSize: 'M', rf2PantsSize: 'S' },
+    8: { shirtSize: 'XL', pantsWaist: 34, pantsInseam: 32, rf2ShirtSize: 'EL', rf2PantsSize: 'EL' },
+    9: { shirtSize: 'M', pantsWaist: 30, pantsInseam: 32, rf2ShirtSize: 'M', rf2PantsSize: 'M' },
     10: { shirtSize: 'XXL', pantsWaist: 40, pantsInseam: 30, rf2ShirtSize: 'EE', rf2PantsSize: 'EE' },
   },
 };

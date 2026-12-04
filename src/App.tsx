@@ -21,6 +21,7 @@ import {
 export default function App() {
   const [sysTime, setSysTime] = useState("");
   const [useFallback, setUseFallback] = useState(false);
+  const [logoLoaded, setLogoLoaded] = useState(false);
   const [lang, setLang] = useState<GearLang>(() => loadGearLang());
   const showLangToggle = isLangToggleEnabled();
 
@@ -257,21 +258,37 @@ export default function App() {
 
               {/* DVORA logo */}
               {!useFallback ? (
-                <img 
-                  src="/logo.svg" 
-                  alt="DVORA UNIT Logo" 
-                  className="w-44 h-44 mx-auto mb-6 object-contain"
-                  onError={(e) => {
-                    const target = e.currentTarget;
-                    if (target.src.endsWith('/logo.svg')) {
-                      // Try fallback to PNG
-                      target.src = '/logo.png';
-                    } else {
-                      // If both are missing, switch to elegant text fallback
-                      setUseFallback(true);
-                    }
-                  }}
-                />
+                <div className="relative w-44 h-44 mx-auto mb-6 flex items-center justify-center">
+                  {!logoLoaded && (
+                    <div
+                      className="absolute inset-0 flex items-center justify-center"
+                      aria-label="Loading logo"
+                    >
+                      <span className="relative flex h-3 w-3 items-center justify-center">
+                        <span className="absolute inline-flex h-full w-full rounded-full bg-brand-primary animate-ping opacity-75" />
+                        <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-brand-primary" />
+                      </span>
+                    </div>
+                  )}
+                  <img 
+                    src="/logo.svg" 
+                    alt="DVORA UNIT Logo" 
+                    onLoad={() => setLogoLoaded(true)}
+                    className={`w-44 h-44 object-contain transition-opacity duration-300 ${
+                      logoLoaded ? "opacity-100" : "opacity-0"
+                    }`}
+                    onError={(e) => {
+                      const target = e.currentTarget;
+                      if (target.src.endsWith('/logo.svg')) {
+                        // Try fallback to PNG
+                        target.src = '/logo.png';
+                      } else {
+                        // If both are missing, switch to elegant text fallback
+                        setUseFallback(true);
+                      }
+                    }}
+                  />
+                </div>
               ) : (
                 <div 
                   id="logo_fallback" 
