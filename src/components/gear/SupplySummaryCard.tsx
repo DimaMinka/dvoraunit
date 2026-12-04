@@ -1,5 +1,5 @@
 import React from 'react';
-import { Camera, ExternalLink, HeartHandshake } from 'lucide-react';
+import { ExternalLink, HeartHandshake, Images } from 'lucide-react';
 import { CURRENCY_SYMBOL, MockGearItem } from '../../data/gearMock';
 import { GearUiStrings } from '../../i18n/gearUi';
 import {
@@ -64,41 +64,45 @@ export default function SupplySummaryCard({
       {summary.missingCount > 0 && (
         <div className="space-y-1.5">
           {isSized ? (
-            <>
-              <div className="flex flex-wrap items-center gap-1.5">
-                <span className="font-mono text-[10px] font-bold text-[#8f9287] uppercase">
-                  TOP:
+            <div className="divide-y divide-[#4a4e52]/30 border border-[#4a4e52]/40 bg-[#121212]/70">
+              <div className="flex items-stretch">
+                <span className="flex w-14 shrink-0 items-center border-r border-[#4a4e52]/30 px-2 py-1.5 font-mono text-[10px] font-bold text-[#8f9287] uppercase">
+                  TOP
                 </span>
-                {summary.sizeBreakdown.map((entry) => (
-                  <span
-                    key={`top-${entry.label}`}
-                    className="border border-[#d32f2f]/50 bg-[#d32f2f]/10 px-2 py-0.5 font-mono text-[11px] font-bold text-[#ffdad6] tabular-nums"
-                  >
-                    {entry.label}×{entry.count}
-                  </span>
-                ))}
-                {summary.unknownSizeCount > 0 && (
-                  <span className="border border-[#8f9287]/60 bg-[#262626] px-2 py-0.5 font-mono text-[11px] font-bold text-[#c2c9bc] tabular-nums">
-                    TBD×{summary.unknownSizeCount}
-                  </span>
-                )}
-              </div>
-              {summary.pantsBreakdown.length > 0 && (
-                <div className="flex flex-wrap items-center gap-1.5">
-                  <span className="font-mono text-[10px] font-bold text-[#8f9287] uppercase">
-                    PANTS:
-                  </span>
-                  {summary.pantsBreakdown.map((entry) => (
+                <div className="flex flex-wrap items-center gap-1.5 px-2 py-1.5">
+                  {summary.sizeBreakdown.map((entry) => (
                     <span
-                      key={`pants-${entry.label}`}
+                      key={`top-${entry.label}`}
                       className="border border-[#d32f2f]/50 bg-[#d32f2f]/10 px-2 py-0.5 font-mono text-[11px] font-bold text-[#ffdad6] tabular-nums"
                     >
                       {entry.label}×{entry.count}
                     </span>
                   ))}
+                  {summary.unknownSizeCount > 0 && (
+                    <span className="border border-[#8f9287]/60 bg-[#262626] px-2 py-0.5 font-mono text-[11px] font-bold text-[#c2c9bc] tabular-nums">
+                      TBD×{summary.unknownSizeCount}
+                    </span>
+                  )}
+                </div>
+              </div>
+              {summary.pantsBreakdown.length > 0 && (
+                <div className="flex items-stretch">
+                  <span className="flex w-14 shrink-0 items-center border-r border-[#4a4e52]/30 px-2 py-1.5 font-mono text-[10px] font-bold text-[#8f9287] uppercase">
+                    PANTS
+                  </span>
+                  <div className="flex flex-wrap items-center gap-1.5 px-2 py-1.5">
+                    {summary.pantsBreakdown.map((entry) => (
+                      <span
+                        key={`pants-${entry.label}`}
+                        className="border border-[#d32f2f]/50 bg-[#d32f2f]/10 px-2 py-0.5 font-mono text-[11px] font-bold text-[#ffdad6] tabular-nums"
+                      >
+                        {entry.label}×{entry.count}
+                      </span>
+                    ))}
+                  </div>
                 </div>
               )}
-            </>
+            </div>
           ) : (
             <div className="flex flex-wrap gap-1.5">
               {summary.missingSlots.map((slot) => (
@@ -152,10 +156,11 @@ export default function SupplySummaryCard({
           <button
             type="button"
             onClick={onOpenGallery}
-            className="inline-flex min-h-[38px] items-center gap-1.5 border border-[#bccca1]/60 bg-[#2e342b] px-2.5 py-1.5 font-mono text-[11px] font-bold tracking-wider text-[#bccca1] uppercase transition-colors hover:bg-[#54623f] hover:text-[#e5e2e1]"
+            aria-label={t.galleryBtn}
+            title={t.galleryBtn}
+            className="inline-flex min-h-[38px] min-w-[38px] items-center justify-center border border-[#bccca1]/60 bg-[#2e342b] p-2 text-[#bccca1] transition-colors hover:bg-[#54623f] hover:text-[#e5e2e1]"
           >
-            <Camera className="h-3.5 w-3.5" />
-            <span>{t.galleryBtn} · {item.gallery.length}</span>
+            <Images className="h-4 w-4" />
           </button>
         )}
       </div>

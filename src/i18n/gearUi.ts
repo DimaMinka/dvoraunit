@@ -73,7 +73,7 @@ export const GEAR_UI_TEXT: Record<GearLang, GearUiStrings> = {
     creditsOutro:
       'And to many others who know our unit and understand the importance of supporting the northern front.',
     emailSupport: 'EMAIL // SUPPORT THE UNIT',
-    copyLink: 'SHARE SQUAD LINK',
+    copyLink: 'SHARE LINK',
     linkCopied: 'LINK COPIED',
     filterAll: 'ALL',
     filterMissing: 'MISSING',
@@ -125,7 +125,7 @@ export const GEAR_UI_TEXT: Record<GearLang, GearUiStrings> = {
     creditsOutro:
       'И многим другим, кто знает нашу часть и понимает важность поддержки северного фронта.',
     emailSupport: 'EMAIL // ПОДДЕРЖАТЬ ОТРЯД',
-    copyLink: 'ССЫЛКА НА ОТРЯД',
+    copyLink: 'ПОДЕЛИТЬСЯ',
     linkCopied: 'ССЫЛКА СКОПИРОВАНА',
     filterAll: 'ВСЕ',
     filterMissing: 'НЕТ',

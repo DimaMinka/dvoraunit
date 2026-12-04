@@ -2,6 +2,7 @@ import React from 'react';
 import { ArrowLeft, ArrowRight, Award, Mail, MapPin } from 'lucide-react';
 import { SUPPORT_EMAIL } from '../../data/gearMock';
 import { SupporterRecord } from '../../data/supportersMock';
+import { isLangToggleEnabled } from '../../lib/gearStorage';
 import { GearLang } from '../../i18n/gearUi';
 import { SupportersUiStrings } from '../../i18n/supportersUi';
 import { ActiveGearRequest } from '../../lib/supportersSync';
@@ -57,34 +58,38 @@ export default function SupportersHubView({
             {t.hubTitle}
           </h1>
 
-          <div
-            className="flex h-10 items-center border border-[#4a4e52]/50 bg-[#1a1a1a] font-mono text-[11px] font-bold"
-            role="group"
-            aria-label="Language switch"
-          >
-            <button
-              type="button"
-              onClick={() => onChangeLang('en')}
-              className={`h-full px-2.5 transition-colors ${
-                lang === 'en'
-                  ? 'bg-[#bccca1] text-[#121212]'
-                  : 'text-[#8f9287] hover:text-[#e5e2e1]'
-              }`}
+          {isLangToggleEnabled() ? (
+            <div
+              className="flex h-10 items-center border border-[#4a4e52]/50 bg-[#1a1a1a] font-mono text-[11px] font-bold"
+              role="group"
+              aria-label="Language switch"
             >
-              EN
-            </button>
-            <button
-              type="button"
-              onClick={() => onChangeLang('ru')}
-              className={`h-full px-2.5 transition-colors ${
-                lang === 'ru'
-                  ? 'bg-[#bccca1] text-[#121212]'
-                  : 'text-[#8f9287] hover:text-[#e5e2e1]'
-              }`}
-            >
-              RU
-            </button>
-          </div>
+              <button
+                type="button"
+                onClick={() => onChangeLang('en')}
+                className={`h-full px-2.5 transition-colors ${
+                  lang === 'en'
+                    ? 'bg-[#bccca1] text-[#121212]'
+                    : 'text-[#8f9287] hover:text-[#e5e2e1]'
+                }`}
+              >
+                EN
+              </button>
+              <button
+                type="button"
+                onClick={() => onChangeLang('ru')}
+                className={`h-full px-2.5 transition-colors ${
+                  lang === 'ru'
+                    ? 'bg-[#bccca1] text-[#121212]'
+                    : 'text-[#8f9287] hover:text-[#e5e2e1]'
+                }`}
+              >
+                RU
+              </button>
+            </div>
+          ) : (
+            <div className="w-10 shrink-0" />
+          )}
         </header>
 
         {/* Main Content */}

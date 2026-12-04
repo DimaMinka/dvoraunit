@@ -12,7 +12,7 @@ import { CURRENCY_SYMBOL, MOCK_GEAR_CATALOG } from "./data/gearMock";
 import { SUPPORTERS_LIST } from "./data/supportersMock";
 import { GearLang } from "./i18n/gearUi";
 import { createInitialAllSquadsState } from "./lib/gearInventory";
-import { loadGearLang, saveGearLang } from "./lib/gearStorage";
+import { isLangToggleEnabled, loadGearLang, saveGearLang } from "./lib/gearStorage";
 import {
   getActiveGearRequests,
   getTotalSupportersImpactIls,
@@ -22,6 +22,7 @@ export default function App() {
   const [sysTime, setSysTime] = useState("");
   const [useFallback, setUseFallback] = useState(false);
   const [lang, setLang] = useState<GearLang>(() => loadGearLang());
+  const showLangToggle = isLangToggleEnabled();
 
   useEffect(() => {
     saveGearLang(lang);
@@ -181,34 +182,36 @@ export default function App() {
             MAINT_BLOCK
           </button>
 
-          <div
-            className="flex items-center border border-brand-steel/60 bg-[#1a1a1a] font-mono text-[10px] font-bold"
-            role="group"
-            aria-label="Language switch"
-          >
-            <button
-              type="button"
-              onClick={() => setLang("en")}
-              className={`px-2 py-0.5 transition-colors ${
-                lang === "en"
-                  ? "bg-brand-primary text-black"
-                  : "text-brand-steel hover:text-white"
-              }`}
+          {showLangToggle && (
+            <div
+              className="flex items-center border border-brand-steel/60 bg-[#1a1a1a] font-mono text-[10px] font-bold"
+              role="group"
+              aria-label="Language switch"
             >
-              EN
-            </button>
-            <button
-              type="button"
-              onClick={() => setLang("ru")}
-              className={`px-2 py-0.5 transition-colors ${
-                lang === "ru"
-                  ? "bg-brand-primary text-black"
-                  : "text-brand-steel hover:text-white"
-              }`}
-            >
-              RU
-            </button>
-          </div>
+              <button
+                type="button"
+                onClick={() => setLang("en")}
+                className={`px-2 py-0.5 transition-colors ${
+                  lang === "en"
+                    ? "bg-brand-primary text-black"
+                    : "text-brand-steel hover:text-white"
+                }`}
+              >
+                EN
+              </button>
+              <button
+                type="button"
+                onClick={() => setLang("ru")}
+                className={`px-2 py-0.5 transition-colors ${
+                  lang === "ru"
+                    ? "bg-brand-primary text-black"
+                    : "text-brand-steel hover:text-white"
+                }`}
+              >
+                RU
+              </button>
+            </div>
+          )}
         </div>
       </header>
 

@@ -21,6 +21,7 @@ import {
 
 const STORAGE_KEY = 'dvora_gear_state_v1';
 const LANG_STORAGE_KEY = 'dvora_gear_lang_v1';
+const LANG_UNLOCK_KEY = 'dvora_i18n_unlocked_v1';
 
 interface CompactFighterPayload {
   i: number;
@@ -35,8 +36,34 @@ interface CompactSquadPayload {
   f: CompactFighterPayload[];
 }
 
+export function isLangToggleEnabled(): boolean {
+  if (typeof window === 'undefined') return false;
+  try {
+    const params = new URLSearchParams(window.location.search);
+    const langParam = params.get('lang');
+    const ruParam = params.get('ru');
+
+    if (langParam === 'ru' || ruParam === '1') {
+      window.localStorage.setItem(LANG_UNLOCK_KEY, '1');
+      window.localStorage.setItem(LANG_STORAGE_KEY, 'ru');
+      return true;
+    }
+
+    if (langParam === 'en' || ruParam === '0') {
+      window.localStorage.removeItem(LANG_UNLOCK_KEY);
+      window.localStorage.setItem(LANG_STORAGE_KEY, 'en');
+      return false;
+    }
+
+    return window.localStorage.getItem(LANG_UNLOCK_KEY) === '1';
+  } catch {
+    return false;
+  }
+}
+
 export function loadGearLang(): GearLang {
   if (typeof window === 'undefined') return 'en';
+  if (!isLangToggleEnabled()) return 'en';
   try {
     const saved = window.localStorage.getItem(LANG_STORAGE_KEY);
     return saved === 'ru' ? 'ru' : 'en';
