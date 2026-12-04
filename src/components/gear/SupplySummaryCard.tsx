@@ -62,32 +62,54 @@ export default function SupplySummaryCard({
 
       {/* Breakdown Chips */}
       {summary.missingCount > 0 && (
-        <div className="flex flex-wrap gap-1.5">
+        <div className="space-y-1.5">
           {isSized ? (
             <>
-              {summary.sizeBreakdown.map((entry) => (
-                <span
-                  key={entry.label}
-                  className="border border-[#d32f2f]/50 bg-[#d32f2f]/10 px-2 py-0.5 font-mono text-[11px] font-bold text-[#ffdad6] tabular-nums"
-                >
-                  {entry.label}×{entry.count}
+              <div className="flex flex-wrap items-center gap-1.5">
+                <span className="font-mono text-[10px] font-bold text-[#8f9287] uppercase">
+                  TOP:
                 </span>
-              ))}
-              {summary.unknownSizeCount > 0 && (
-                <span className="border border-[#8f9287]/60 bg-[#262626] px-2 py-0.5 font-mono text-[11px] font-bold text-[#c2c9bc] tabular-nums">
-                  TBD×{summary.unknownSizeCount}
-                </span>
+                {summary.sizeBreakdown.map((entry) => (
+                  <span
+                    key={`top-${entry.label}`}
+                    className="border border-[#d32f2f]/50 bg-[#d32f2f]/10 px-2 py-0.5 font-mono text-[11px] font-bold text-[#ffdad6] tabular-nums"
+                  >
+                    {entry.label}×{entry.count}
+                  </span>
+                ))}
+                {summary.unknownSizeCount > 0 && (
+                  <span className="border border-[#8f9287]/60 bg-[#262626] px-2 py-0.5 font-mono text-[11px] font-bold text-[#c2c9bc] tabular-nums">
+                    TBD×{summary.unknownSizeCount}
+                  </span>
+                )}
+              </div>
+              {summary.pantsBreakdown.length > 0 && (
+                <div className="flex flex-wrap items-center gap-1.5">
+                  <span className="font-mono text-[10px] font-bold text-[#8f9287] uppercase">
+                    PANTS:
+                  </span>
+                  {summary.pantsBreakdown.map((entry) => (
+                    <span
+                      key={`pants-${entry.label}`}
+                      className="border border-[#d32f2f]/50 bg-[#d32f2f]/10 px-2 py-0.5 font-mono text-[11px] font-bold text-[#ffdad6] tabular-nums"
+                    >
+                      {entry.label}×{entry.count}
+                    </span>
+                  ))}
+                </div>
               )}
             </>
           ) : (
-            summary.missingSlots.map((slot) => (
-              <span
-                key={slot}
-                className="border border-[#d32f2f]/50 bg-[#d32f2f]/10 px-2 py-0.5 font-mono text-[11px] font-bold text-[#ffdad6] tabular-nums"
-              >
-                #{String(slot).padStart(2, '0')}
-              </span>
-            ))
+            <div className="flex flex-wrap gap-1.5">
+              {summary.missingSlots.map((slot) => (
+                <span
+                  key={slot}
+                  className="border border-[#d32f2f]/50 bg-[#d32f2f]/10 px-2 py-0.5 font-mono text-[11px] font-bold text-[#ffdad6] tabular-nums"
+                >
+                  #{String(slot).padStart(2, '0')}
+                </span>
+              ))}
+            </div>
           )}
         </div>
       )}

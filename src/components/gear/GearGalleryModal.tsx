@@ -20,17 +20,24 @@ export default function GearGalleryModal({
 }: GearGalleryModalProps) {
   const [activeIndex, setActiveIndex] = useState(0);
   const touchStartXRef = useRef<number | null>(null);
+  const onCloseRef = useRef(onClose);
+  onCloseRef.current = onClose;
+
+  useEffect(() => {
+    if (isOpen) {
+      setActiveIndex(0);
+    }
+  }, [isOpen]);
 
   useEffect(() => {
     if (!isOpen) return;
-    setActiveIndex(0);
 
     const prevOverflow = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
 
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
-        onClose();
+        onCloseRef.current();
       } else if (e.key === 'ArrowRight') {
         setActiveIndex((prev) => (prev + 1) % slides.length);
       } else if (e.key === 'ArrowLeft') {
@@ -43,7 +50,7 @@ export default function GearGalleryModal({
       document.body.style.overflow = prevOverflow;
       window.removeEventListener('keydown', handleKeyDown);
     };
-  }, [isOpen, slides.length, onClose]);
+  }, [isOpen, slides.length]);
 
   if (!isOpen || slides.length === 0) return null;
 

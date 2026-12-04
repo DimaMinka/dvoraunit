@@ -6,6 +6,8 @@ import {
   MOCK_GEAR_CATALOG,
   PantsInseam,
   PantsWaist,
+  Rf2PantsSize,
+  Rf2ShirtSize,
   ShirtSize,
   SquadId,
 } from '../data/gearMock';
@@ -20,6 +22,8 @@ import {
   getActiveFighters,
   setPantsInseam,
   setPantsWaist,
+  setRf2PantsSize,
+  setRf2ShirtSize,
   setShirtSize,
   setSquadSize,
   toggleItemStatus,
@@ -62,6 +66,15 @@ export default function GearPage({
           [targetSquad]: decoded,
         };
       }
+    }
+    if (targetSquad && initialParams.itemId && stored[targetSquad].activeCount === 0) {
+      return {
+        ...stored,
+        [targetSquad]: {
+          ...stored[targetSquad],
+          activeCount: DEFAULT_SQUAD_SIZE,
+        },
+      };
     }
     return stored;
   });
@@ -148,6 +161,20 @@ export default function GearPage({
     updateCurrentSquad((squad) => setPantsInseam(squad, slot, inseam));
   };
 
+  const handleChangeRf2ShirtSize = (
+    slot: number,
+    size: Rf2ShirtSize | null,
+  ) => {
+    updateCurrentSquad((squad) => setRf2ShirtSize(squad, slot, size));
+  };
+
+  const handleChangeRf2PantsSize = (
+    slot: number,
+    size: Rf2PantsSize | null,
+  ) => {
+    updateCurrentSquad((squad) => setRf2PantsSize(squad, slot, size));
+  };
+
   const handleCopyShareLink = async () => {
     if (typeof window === 'undefined' || !currentSquadState) return;
     const url = buildGearShareUrl(
@@ -183,6 +210,8 @@ export default function GearPage({
         onChangeShirtSize={handleChangeShirtSize}
         onChangePantsWaist={handleChangePantsWaist}
         onChangePantsInseam={handleChangePantsInseam}
+        onChangeRf2ShirtSize={handleChangeRf2ShirtSize}
+        onChangeRf2PantsSize={handleChangeRf2PantsSize}
       />
     );
   }

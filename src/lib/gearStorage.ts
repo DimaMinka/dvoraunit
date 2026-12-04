@@ -88,6 +88,8 @@ export function loadAllSquadsState(): AllSquadsState {
             shirtSize: rec.shirtSize ?? baseRec.shirtSize,
             pantsWaist: rec.pantsWaist ?? baseRec.pantsWaist,
             pantsInseam: rec.pantsInseam ?? baseRec.pantsInseam,
+            rf2ShirtSize: rec.rf2ShirtSize ?? baseRec.rf2ShirtSize ?? null,
+            rf2PantsSize: rec.rf2PantsSize ?? baseRec.rf2PantsSize ?? null,
             itemStatus:
               rec.itemStatus && typeof rec.itemStatus === 'object'
                 ? { ...rec.itemStatus, ...baseRec.itemStatus }

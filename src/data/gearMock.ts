@@ -42,6 +42,12 @@ export const PANTS_WAISTS: PantsWaist[] = [28, 30, 32, 34, 36, 38, 40];
 export type PantsInseam = 30 | 32 | 34;
 export const PANTS_INSEAMS: PantsInseam[] = [30, 32, 34];
 
+export type Rf2ShirtSize = 'S' | 'M' | 'L' | 'EL' | 'EE' | '3E' | '4E';
+export const RF2_SHIRT_SIZES: Rf2ShirtSize[] = ['S', 'M', 'L', 'EL', 'EE', '3E', '4E'];
+
+export type Rf2PantsSize = 'S' | 'M' | 'L' | 'EL' | 'EE' | '3E';
+export const RF2_PANTS_SIZES: Rf2PantsSize[] = ['S', 'M', 'L', 'EL', 'EE', '3E'];
+
 export interface MockGearProductLink {
   label: string;
   url: string;
@@ -173,22 +179,24 @@ export interface FixedSizeEntry {
   shirtSize: ShirtSize;
   pantsWaist: PantsWaist;
   pantsInseam: PantsInseam;
+  rf2ShirtSize?: Rf2ShirtSize;
+  rf2PantsSize?: Rf2PantsSize;
 }
 
 export const FIXED_SIZES: Partial<
   Record<SquadId, Record<number, FixedSizeEntry>>
 > = {
   'SQ-03': {
-    1: { shirtSize: 'M', pantsWaist: 30, pantsInseam: 30 },
-    2: { shirtSize: 'XL', pantsWaist: 34, pantsInseam: 30 },
-    3: { shirtSize: 'XL', pantsWaist: 34, pantsInseam: 30 },
-    4: { shirtSize: 'L', pantsWaist: 34, pantsInseam: 30 },
-    5: { shirtSize: 'XL', pantsWaist: 34, pantsInseam: 30 },
-    6: { shirtSize: 'L', pantsWaist: 34, pantsInseam: 30 },
-    7: { shirtSize: 'L', pantsWaist: 34, pantsInseam: 30 },
-    8: { shirtSize: 'XL', pantsWaist: 34, pantsInseam: 32 },
-    9: { shirtSize: 'M', pantsWaist: 30, pantsInseam: 32 },
-    10: { shirtSize: 'XXL', pantsWaist: 40, pantsInseam: 30 },
+    1: { shirtSize: 'M', pantsWaist: 30, pantsInseam: 30, rf2ShirtSize: 'M', rf2PantsSize: 'S' },
+    2: { shirtSize: 'XL', pantsWaist: 34, pantsInseam: 30, rf2ShirtSize: 'EL', rf2PantsSize: 'L' },
+    3: { shirtSize: 'XL', pantsWaist: 34, pantsInseam: 30, rf2ShirtSize: 'EL', rf2PantsSize: 'L' },
+    4: { shirtSize: 'L', pantsWaist: 34, pantsInseam: 30, rf2ShirtSize: 'L', rf2PantsSize: 'L' },
+    5: { shirtSize: 'XL', pantsWaist: 34, pantsInseam: 30, rf2ShirtSize: 'EL', rf2PantsSize: 'L' },
+    6: { shirtSize: 'L', pantsWaist: 34, pantsInseam: 30, rf2ShirtSize: 'L', rf2PantsSize: 'L' },
+    7: { shirtSize: 'L', pantsWaist: 34, pantsInseam: 30, rf2ShirtSize: 'L', rf2PantsSize: 'L' },
+    8: { shirtSize: 'XL', pantsWaist: 34, pantsInseam: 32, rf2ShirtSize: 'EL', rf2PantsSize: 'L' },
+    9: { shirtSize: 'M', pantsWaist: 30, pantsInseam: 32, rf2ShirtSize: 'M', rf2PantsSize: 'S' },
+    10: { shirtSize: 'XXL', pantsWaist: 40, pantsInseam: 30, rf2ShirtSize: 'EE', rf2PantsSize: 'EE' },
   },
 };
 
@@ -243,29 +251,33 @@ export const MOCK_GEAR_CATALOG: MockGearItem[] = [
     unitPrice: 2400,
     raisedAmount: 1950,
     productLinks: [
-      { label: '5.11 SHIRT', url: 'https://www.511tactical.com/rapid-assault-shirt.html' },
-      { label: '5.11 PANTS', url: 'https://www.511tactical.com/stryke-pant.html' },
+      {
+        label: '5.11 SHIRT',
+        url: 'https://www.511unidress-israel.com/items/6304831-%D7%97%D7%95%D7%9C%D7%A6%D7%94-%D7%98%D7%A7%D7%98%D7%99%D7%AA-%D7%93%D7%92%D7%9D-V-XI-XTU-RAPID-5-11',
+      },
+      {
+        label: '5.11 PANTS',
+        url: 'https://www.511unidress-israel.com/items/9739520-%D7%9E%D7%9B%D7%A0%D7%A1%D7%99%D7%99%D7%9D-%D7%98%D7%A7%D7%98%D7%99%D7%99%D7%9D-%D7%93%D7%92%D7%9D-XTU-STRAIGHT-FIT-PANT-5-11',
+      },
     ],
     gallery: [
       {
         id: 'u-1',
         title: '5.11 RAPID ASSAULT SHIRT',
-        caption: 'Moisture-wicking torso with reinforced ripstop sleeves (Ranger Green / Multicam).',
+        caption: 'Moisture-wicking torso with reinforced ripstop sleeves (Ranger Green).',
+        imageUrl: '/uniform-511-shirt.jpg',
       },
       {
         id: 'u-2',
-        title: '5.11 STRYKE PANT',
-        caption: 'Flex-Tac mechanical stretch ripstop with articulated knees and cargo pockets.',
+        title: '5.11 COMBAT & STRYKE PANTS',
+        caption: 'Articulated knees with cargo pockets and reinforced ripstop.',
+        imageUrl: '/uniform-511-pants.jpg',
       },
       {
         id: 'u-3',
-        title: 'CUFF & COLLAR DETAIL',
-        caption: 'Hook-and-loop cuffs and quarter-zip collar for plate carrier comfort.',
-      },
-      {
-        id: 'u-4',
         title: 'FIELD LOADOUT FIT',
-        caption: 'Standardized SQ-07 combat uniform configuration.',
+        caption: 'Standardized combat uniform configuration under plate carrier.',
+        imageUrl: '/uniform-511-field.jpg',
       },
     ],
     donateUrl: `mailto:${SUPPORT_EMAIL}?subject=DVORA%20Support%20-%205.11%20Uniform`,
@@ -610,7 +622,26 @@ export const MOCK_GEAR_CATALOG: MockGearItem[] = [
         url: 'https://combatex-tac.com/products/%D7%9E%D7%93%D7%99-%D7%9C%D7%97%D7%99%D7%9E%D7%94-rf2',
       },
     ],
-    gallery: [],
+    gallery: [
+      {
+        id: 'rf2-1',
+        title: 'COMBATEX RF2 FIELD SET',
+        caption: 'Flame-retardant RF2 combat uniform in field conditions.',
+        imageUrl: '/combatex-rf2-field.jpg',
+      },
+      {
+        id: 'rf2-2',
+        title: 'COMBATEX RF2 COMBAT SHIRT',
+        caption: 'Breathable FR torso with reinforced ripstop sleeves.',
+        imageUrl: '/combatex-rf2-shirt.png',
+      },
+      {
+        id: 'rf2-3',
+        title: 'COMBATEX RF2 COMBAT PANTS',
+        caption: 'Tactical RF2 pants with knee-pad slots and cargo pockets.',
+        imageUrl: '/combatex-rf2-pants.jpg',
+      },
+    ],
     donateUrl: `mailto:${SUPPORT_EMAIL}`,
   },
 ];

@@ -6,6 +6,10 @@ import {
   PANTS_WAISTS,
   PantsInseam,
   PantsWaist,
+  RF2_PANTS_SIZES,
+  RF2_SHIRT_SIZES,
+  Rf2PantsSize,
+  Rf2ShirtSize,
   SHIRT_SIZES,
   ShirtSize,
   SquadId,
@@ -37,6 +41,8 @@ interface FighterRowProps {
   onChangeShirtSize: (size: ShirtSize | null) => void;
   onChangePantsWaist: (waist: PantsWaist | null) => void;
   onChangePantsInseam: (inseam: PantsInseam | null) => void;
+  onChangeRf2ShirtSize?: (size: Rf2ShirtSize | null) => void;
+  onChangeRf2PantsSize?: (size: Rf2PantsSize | null) => void;
 }
 
 export default function FighterRow({
@@ -54,8 +60,11 @@ export default function FighterRow({
   onChangeShirtSize,
   onChangePantsWaist,
   onChangePantsInseam,
+  onChangeRf2ShirtSize,
+  onChangeRf2PantsSize,
 }: FighterRowProps) {
   const isSized = item.type === 'sized';
+  const isRf2 = item.id === 'combatex-rf2-uniform';
   const isFixed = getFixedItemStatus(squadId, fighter.slot, item.id) !== null || isClaimedRemote;
   const isMissing = status === 'MISSING';
   const isIssued = status === 'ISSUED' || isClaimedRemote;
@@ -153,10 +162,22 @@ export default function FighterRow({
               <div className="flex shrink-0 items-center gap-1.5">
                 <span
                   className={`font-mono text-[11px] font-medium tabular-nums ${
-                    hasAnySize ? 'text-[#c2c9bc]' : 'text-[#8f9287]'
+                    (
+                      isRf2
+                        ? Boolean(fighter.rf2ShirtSize || fighter.rf2PantsSize)
+                        : hasAnySize
+                    )
+                      ? 'text-[#c2c9bc]'
+                      : 'text-[#8f9287]'
                   }`}
                 >
-                  {hasAnySize ? sizeLabel : t.sizeTbd}
+                  {isRf2
+                    ? fighter.rf2ShirtSize || fighter.rf2PantsSize
+                      ? `${fighter.rf2ShirtSize ?? 'TBD'} · ${fighter.rf2PantsSize ?? 'TBD'}`
+                      : t.sizeTbd
+                    : hasAnySize
+                      ? sizeLabel
+                      : t.sizeTbd}
                 </span>
                 {isExpanded ? (
                   <ChevronUp className="h-4 w-4 text-[#bccca1]" />
@@ -176,7 +197,69 @@ export default function FighterRow({
       {/* Expandable Size Picker + Self-Report for Sized Gear */}
       {isSized && isExpanded && (
         <div className="space-y-3 border-t border-[#4a4e52]/30 bg-[#121212] px-3 py-3">
-          {/* Shirt Size */}
+          {isRf2 ? (
+            <>
+              {/* RF2 Shirt Size (S..4E) */}
+              <div className="space-y-1.5">
+                <div className="flex items-center justify-between font-mono text-[10px] tracking-wider uppercase">
+                  <span className="text-[#8f9287]">{t.shirtSizeLabel}</span>
+                  <span className="font-bold text-[#bccca1]">
+                    [{t.selectedLabel}: {fighter.rf2ShirtSize ?? t.tbdLabel}]
+                  </span>
+                </div>
+                <div className="grid grid-cols-7 gap-1">
+                  {RF2_SHIRT_SIZES.map((size) => {
+                    const active = fighter.rf2ShirtSize === size;
+                    return (
+                      <button
+                        key={size}
+                        type="button"
+                        onClick={() => onChangeRf2ShirtSize?.(active ? null : size)}
+                        className={`min-h-[38px] border font-mono text-xs font-bold transition-colors ${
+                          active
+                            ? 'border-[#bccca1] bg-[#bccca1] text-[#121212]'
+                            : 'border-[#4a4e52]/50 bg-[#1a1a1a] text-[#c2c9bc] hover:border-[#bccca1]/60'
+                        }`}
+                      >
+                        {size}
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+
+              {/* RF2 Pants Size (S..3E) */}
+              <div className="space-y-1.5 border-t border-[#4a4e52]/25 pt-2.5">
+                <div className="flex items-center justify-between font-mono text-[10px] tracking-wider uppercase">
+                  <span className="text-[#8f9287]">{t.pantsSizeLabel}</span>
+                  <span className="font-bold text-[#bccca1]">
+                    [{t.selectedLabel}: {fighter.rf2PantsSize ?? t.tbdLabel}]
+                  </span>
+                </div>
+                <div className="grid grid-cols-6 gap-1.5">
+                  {RF2_PANTS_SIZES.map((size) => {
+                    const active = fighter.rf2PantsSize === size;
+                    return (
+                      <button
+                        key={size}
+                        type="button"
+                        onClick={() => onChangeRf2PantsSize?.(active ? null : size)}
+                        className={`min-h-[38px] border font-mono text-xs font-bold transition-colors ${
+                          active
+                            ? 'border-[#bccca1] bg-[#bccca1] text-[#121212]'
+                            : 'border-[#4a4e52]/50 bg-[#1a1a1a] text-[#c2c9bc] hover:border-[#bccca1]/60'
+                        }`}
+                      >
+                        {size}
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+            </>
+          ) : (
+            <>
+              {/* 5.11 Shirt Size */}
           <div className="space-y-1.5">
             <div className="flex items-center justify-between font-mono text-[10px] tracking-wider uppercase">
               <span className="text-[#8f9287]">{t.shirtSizeLabel}</span>
@@ -270,6 +353,8 @@ export default function FighterRow({
               </div>
             </div>
           </div>
+            </>
+          )}
 
           {/* 1-tap Fighter Self-Report via WhatsApp */}
           <div className="border-t border-[#4a4e52]/25 pt-2.5">

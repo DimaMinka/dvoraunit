@@ -4,6 +4,8 @@ import {
   MockGearItem,
   PantsInseam,
   PantsWaist,
+  Rf2PantsSize,
+  Rf2ShirtSize,
   ShirtSize,
   SquadId,
 } from '../../data/gearMock';
@@ -47,6 +49,8 @@ interface GearRosterViewProps {
   onChangeShirtSize: (slot: number, size: ShirtSize | null) => void;
   onChangePantsWaist: (slot: number, waist: PantsWaist | null) => void;
   onChangePantsInseam: (slot: number, inseam: PantsInseam | null) => void;
+  onChangeRf2ShirtSize: (slot: number, size: Rf2ShirtSize | null) => void;
+  onChangeRf2PantsSize: (slot: number, size: Rf2PantsSize | null) => void;
 }
 
 export default function GearRosterView({
@@ -65,6 +69,8 @@ export default function GearRosterView({
   onChangeShirtSize,
   onChangePantsWaist,
   onChangePantsInseam,
+  onChangeRf2ShirtSize,
+  onChangeRf2PantsSize,
 }: GearRosterViewProps) {
   const [filter, setFilter] = useState<RosterFilter>('ALL');
   const [expandedSlot, setExpandedSlot] = useState<number | null>(null);
@@ -345,6 +351,8 @@ export default function GearRosterView({
                     onChangeShirtSize={(size) => onChangeShirtSize(fighter.slot, size)}
                     onChangePantsWaist={(waist) => onChangePantsWaist(fighter.slot, waist)}
                     onChangePantsInseam={(inseam) => onChangePantsInseam(fighter.slot, inseam)}
+                    onChangeRf2ShirtSize={(size) => onChangeRf2ShirtSize(fighter.slot, size)}
+                    onChangeRf2PantsSize={(size) => onChangeRf2PantsSize(fighter.slot, size)}
                   />
                 </React.Fragment>
               ))

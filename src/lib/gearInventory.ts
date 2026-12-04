@@ -9,6 +9,10 @@ import {
   MockGearItem,
   PantsInseam,
   PantsWaist,
+  RF2_PANTS_SIZES,
+  RF2_SHIRT_SIZES,
+  Rf2PantsSize,
+  Rf2ShirtSize,
   SHIRT_SIZES,
   SQUADS,
   ShirtSize,
@@ -23,6 +27,8 @@ export interface FighterRecord {
   shirtSize: ShirtSize | null;
   pantsWaist: PantsWaist | null;
   pantsInseam: PantsInseam | null;
+  rf2ShirtSize?: Rf2ShirtSize | null;
+  rf2PantsSize?: Rf2PantsSize | null;
   itemStatus: Record<string, FighterStatus>;
 }
 
@@ -51,6 +57,7 @@ export interface DeficitSummary {
   neededAmount: number;
   progressPct: number;
   sizeBreakdown: SizeBreakdownEntry[];
+  pantsBreakdown: SizeBreakdownEntry[];
   unknownSizeCount: number;
   missingSlots: number[];
 }
@@ -81,6 +88,8 @@ export function createFighterRecord(squadId: SquadId, slot: number): FighterReco
     shirtSize: fixedSizes?.shirtSize ?? null,
     pantsWaist: fixedSizes?.pantsWaist ?? null,
     pantsInseam: fixedSizes?.pantsInseam ?? null,
+    rf2ShirtSize: fixedSizes?.rf2ShirtSize ?? null,
+    rf2PantsSize: fixedSizes?.rf2PantsSize ?? null,
     itemStatus,
   };
 }
@@ -282,6 +291,42 @@ export function setPantsInseam(
   };
 }
 
+export function setRf2ShirtSize(
+  state: SquadState,
+  slot: number,
+  rf2ShirtSize: Rf2ShirtSize | null,
+): SquadState {
+  const current = state.fighters[slot] ?? createFighterRecord(state.squadId, slot);
+  return {
+    ...state,
+    fighters: {
+      ...state.fighters,
+      [slot]: {
+        ...current,
+        rf2ShirtSize,
+      },
+    },
+  };
+}
+
+export function setRf2PantsSize(
+  state: SquadState,
+  slot: number,
+  rf2PantsSize: Rf2PantsSize | null,
+): SquadState {
+  const current = state.fighters[slot] ?? createFighterRecord(state.squadId, slot);
+  return {
+    ...state,
+    fighters: {
+      ...state.fighters,
+      [slot]: {
+        ...current,
+        rf2PantsSize,
+      },
+    },
+  };
+}
+
 export function formatFighterSizeLabel(fighter: FighterRecord): string {
   const hasShirt = fighter.shirtSize !== null;
   const hasWaist = fighter.pantsWaist !== null;
@@ -342,20 +387,49 @@ export function getDeficitSummary(
 
   let unknownSizeCount = 0;
   const sizeBreakdown: SizeBreakdownEntry[] = [];
+  const pantsBreakdown: SizeBreakdownEntry[] = [];
 
   if (isSized) {
-    for (const size of SHIRT_SIZES) {
-      const count = missingFighters.filter((f) => f.shirtSize === size).length;
-      if (count > 0) {
-        sizeBreakdown.push({ label: size, count });
+    if (item.id === 'combatex-rf2-uniform') {
+      for (const size of RF2_SHIRT_SIZES) {
+        const count = missingFighters.filter((f) => f.rf2ShirtSize === size).length;
+        if (count > 0) {
+          sizeBreakdown.push({ label: size, count });
+        }
       }
+      for (const size of RF2_PANTS_SIZES) {
+        const count = missingFighters.filter((f) => f.rf2PantsSize === size).length;
+        if (count > 0) {
+          pantsBreakdown.push({ label: size, count });
+        }
+      }
+      unknownSizeCount = missingFighters.filter(
+        (f) => !f.rf2ShirtSize || !f.rf2PantsSize,
+      ).length;
+    } else {
+      for (const size of SHIRT_SIZES) {
+        const count = missingFighters.filter((f) => f.shirtSize === size).length;
+        if (count > 0) {
+          sizeBreakdown.push({ label: size, count });
+        }
+      }
+      const pantsCounts = new Map<string, number>();
+      for (const f of missingFighters) {
+        if (f.pantsWaist !== null && f.pantsInseam !== null) {
+          const key = `${f.pantsWaist}×${f.pantsInseam}`;
+          pantsCounts.set(key, (pantsCounts.get(key) ?? 0) + 1);
+        }
+      }
+      for (const [label, count] of pantsCounts.entries()) {
+        pantsBreakdown.push({ label, count });
+      }
+      unknownSizeCount = missingFighters.filter(
+        (f) =>
+          f.shirtSize === null ||
+          f.pantsWaist === null ||
+          f.pantsInseam === null,
+      ).length;
     }
-    unknownSizeCount = missingFighters.filter(
-      (f) =>
-        f.shirtSize === null ||
-        f.pantsWaist === null ||
-        f.pantsInseam === null,
-    ).length;
   }
 
   const missingSlots = missingFighters.map((f) => f.slot);
@@ -365,6 +439,7 @@ export function getDeficitSummary(
     neededAmount,
     progressPct,
     sizeBreakdown,
+    pantsBreakdown,
     unknownSizeCount,
     missingSlots,
   };
