@@ -2,6 +2,7 @@ import { getSquadCallsign } from '../data/gearCallsigns';
 import {
   DEFAULT_SQUAD_SIZE,
   FIXED_GEAR_STATUS,
+  FIXED_SIZES,
   FixedGearEntry,
   MAX_SQUAD_SIZE,
   MIN_SQUAD_SIZE,
@@ -66,6 +67,7 @@ function resolveEntryStatus(entry: FixedGearEntry | undefined): FighterStatus {
 
 export function createFighterRecord(squadId: SquadId, slot: number): FighterRecord {
   const fixedEntries = FIXED_GEAR_STATUS[squadId]?.[slot];
+  const fixedSizes = FIXED_SIZES[squadId]?.[slot];
   const itemStatus: Record<string, FighterStatus> = {};
   if (fixedEntries) {
     for (const [itemId, entry] of Object.entries(fixedEntries)) {
@@ -76,9 +78,9 @@ export function createFighterRecord(squadId: SquadId, slot: number): FighterReco
   return {
     slot,
     callsign: getSquadCallsign(squadId, slot),
-    shirtSize: null,
-    pantsWaist: null,
-    pantsInseam: null,
+    shirtSize: fixedSizes?.shirtSize ?? null,
+    pantsWaist: fixedSizes?.pantsWaist ?? null,
+    pantsInseam: fixedSizes?.pantsInseam ?? null,
     itemStatus,
   };
 }

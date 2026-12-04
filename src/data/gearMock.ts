@@ -36,8 +36,8 @@ export type GearItemType = 'sized' | 'numbered' | 'placeholder';
 export type ShirtSize = 'XS' | 'S' | 'M' | 'L' | 'XL' | 'XXL';
 export const SHIRT_SIZES: ShirtSize[] = ['XS', 'S', 'M', 'L', 'XL', 'XXL'];
 
-export type PantsWaist = 28 | 30 | 32 | 34 | 36 | 38;
-export const PANTS_WAISTS: PantsWaist[] = [28, 30, 32, 34, 36, 38];
+export type PantsWaist = 28 | 30 | 32 | 34 | 36 | 38 | 40;
+export const PANTS_WAISTS: PantsWaist[] = [28, 30, 32, 34, 36, 38, 40];
 
 export type PantsInseam = 30 | 32 | 34;
 export const PANTS_INSEAMS: PantsInseam[] = [30, 32, 34];
@@ -91,7 +91,20 @@ export const FIXED_GEAR_STATUS: Partial<
     },
   },
   'SQ-03': {
-    9: { 'uniform-511': 'MISSING', 'gbrs-riser-mount': 'MISSING' },
+    1: { 'combatex-rf2-uniform': 'MISSING', 'uniform-511': 'MISSING' },
+    2: { 'combatex-rf2-uniform': 'MISSING', 'uniform-511': 'MISSING' },
+    3: { 'combatex-rf2-uniform': 'MISSING', 'uniform-511': 'MISSING' },
+    4: { 'combatex-rf2-uniform': 'MISSING', 'uniform-511': 'MISSING' },
+    5: { 'combatex-rf2-uniform': 'MISSING', 'uniform-511': 'MISSING' },
+    6: { 'combatex-rf2-uniform': 'MISSING', 'uniform-511': 'MISSING' },
+    7: { 'combatex-rf2-uniform': 'MISSING', 'uniform-511': 'MISSING' },
+    8: {
+      'combatex-rf2-uniform': 'MISSING',
+      'uniform-511': 'MISSING',
+      'gbrs-riser-mount': 'MISSING',
+    },
+    9: { 'combatex-rf2-uniform': 'MISSING', 'uniform-511': 'MISSING' },
+    10: { 'combatex-rf2-uniform': 'MISSING', 'uniform-511': 'MISSING' },
   },
   'SQ-05': {
     5: { 'uniform-511': { status: 'ISSUED', supporterId: 'alex' } },
@@ -153,6 +166,29 @@ export const FIXED_CALLSIGNS: Partial<
   'SQ-07': {
     7: 'CONDOR',
     9: 'HAWK',
+  },
+};
+
+export interface FixedSizeEntry {
+  shirtSize: ShirtSize;
+  pantsWaist: PantsWaist;
+  pantsInseam: PantsInseam;
+}
+
+export const FIXED_SIZES: Partial<
+  Record<SquadId, Record<number, FixedSizeEntry>>
+> = {
+  'SQ-03': {
+    1: { shirtSize: 'M', pantsWaist: 30, pantsInseam: 30 },
+    2: { shirtSize: 'XL', pantsWaist: 34, pantsInseam: 30 },
+    3: { shirtSize: 'XL', pantsWaist: 34, pantsInseam: 30 },
+    4: { shirtSize: 'L', pantsWaist: 34, pantsInseam: 30 },
+    5: { shirtSize: 'XL', pantsWaist: 34, pantsInseam: 30 },
+    6: { shirtSize: 'L', pantsWaist: 34, pantsInseam: 30 },
+    7: { shirtSize: 'L', pantsWaist: 34, pantsInseam: 30 },
+    8: { shirtSize: 'XL', pantsWaist: 34, pantsInseam: 32 },
+    9: { shirtSize: 'M', pantsWaist: 30, pantsInseam: 32 },
+    10: { shirtSize: 'XXL', pantsWaist: 40, pantsInseam: 30 },
   },
 };
 

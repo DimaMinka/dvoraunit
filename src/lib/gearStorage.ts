@@ -85,9 +85,9 @@ export function loadAllSquadsState(): AllSquadsState {
               (typeof rec.callsign === 'string' && rec.callsign.trim()
                 ? rec.callsign
                 : baseRec.callsign),
-            shirtSize: rec.shirtSize ?? null,
-            pantsWaist: rec.pantsWaist ?? null,
-            pantsInseam: rec.pantsInseam ?? null,
+            shirtSize: rec.shirtSize ?? baseRec.shirtSize,
+            pantsWaist: rec.pantsWaist ?? baseRec.pantsWaist,
+            pantsInseam: rec.pantsInseam ?? baseRec.pantsInseam,
             itemStatus:
               rec.itemStatus && typeof rec.itemStatus === 'object'
                 ? { ...rec.itemStatus, ...baseRec.itemStatus }
