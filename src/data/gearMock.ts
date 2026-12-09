@@ -158,6 +158,7 @@ export const FIXED_GEAR_STATUS: Partial<
       'tactical-tshirt': { status: 'ISSUED', supporterId: 'ilya' },
       'boots-511-xprt': { status: 'ISSUED', supporterId: 'ilya' },
       'boots-merrell-moab': { status: 'ISSUED', supporterId: 'ilya' },
+      'storm-suit-em': 'MISSING',
     },
     10: {
       'imi-mlok-handguard': 'MISSING',
@@ -298,8 +299,8 @@ export const MOCK_GEAR_CATALOG: MockGearItem[] = [
     title: 'EM TACTICAL STORM SUIT',
     shortHeaderTitle: 'STORM SUIT',
     type: 'sized',
-    active: false,
-    unitPrice: 0,
+    active: true,
+    unitPrice: 870,
     raisedAmount: 0,
     productLinks: [
       {
