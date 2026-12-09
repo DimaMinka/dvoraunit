@@ -192,6 +192,10 @@ export interface FixedSizeEntry {
 export const FIXED_SIZES: Partial<
   Record<SquadId, Record<number, FixedSizeEntry>>
 > = {
+  'SQ-00': {
+    2: { shirtSize: 'L', pantsWaist: 34, pantsInseam: 30, rf2ShirtSize: 'L', rf2PantsSize: 'L' },
+    3: { shirtSize: 'L', pantsWaist: 34, pantsInseam: 30, rf2ShirtSize: 'L', rf2PantsSize: 'L' },
+  },
   'SQ-03': {
     1: { shirtSize: 'M', pantsWaist: 30, pantsInseam: 30, rf2ShirtSize: 'M', rf2PantsSize: 'M' },
     2: { shirtSize: 'XL', pantsWaist: 34, pantsInseam: 30, rf2ShirtSize: 'EL', rf2PantsSize: 'EL' },
