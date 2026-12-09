@@ -5,6 +5,14 @@ import { FIXED_CALLSIGNS, SquadId } from './gearMock';
  * Distributed non-alphabetically across all squads with zero duplicates.
  */
 export const SQUAD_CALLSIGNS: Record<SquadId, readonly string[]> = {
+  'SQ-00': [
+    'VECTOR', 'WARDEN', 'TITANIUM', 'SPARK', 'STORM',
+    'ZEPHYR', 'TALON', 'VORTEX', 'SHIELD', 'STRIKE',
+    'FLARE', 'SUMMIT', 'RANGER', 'THUNDER', 'CRESTFALL',
+    'VALKYRIE', 'ORACLE', 'GUARDIAN', 'TEMPEST', 'SPECTRAL',
+    'BASTION', 'CITADEL', 'ZENITH', 'AURORA', 'SOLARIS',
+    'VANGUARD', 'CENTURION', 'PALADIN', 'AEGIS', 'HORIZON',
+  ],
   'SQ-01': [
     'FOX', 'IMPACT', 'EDGE', 'ONYX', 'MUSTANG',
     'HAVOC', 'MAVERICK', 'MATRIX', 'PULSE', 'CROW',

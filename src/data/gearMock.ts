@@ -1,4 +1,5 @@
 export type SquadId =
+  | 'SQ-00'
   | 'SQ-01'
   | 'SQ-02'
   | 'SQ-03'
@@ -8,6 +9,7 @@ export type SquadId =
   | 'SQ-07';
 
 export const SQUADS: SquadId[] = [
+  'SQ-00',
   'SQ-01',
   'SQ-02',
   'SQ-03',
@@ -90,6 +92,9 @@ export type FixedGearEntry =
 export const FIXED_GEAR_STATUS: Partial<
   Record<SquadId, Record<number, Record<string, FixedGearEntry>>>
 > = {
+  'SQ-00': {
+    2: { 'combatex-rf2-uniform': 'MISSING' },
+  },
   'SQ-02': {
     1: {
       'uniform-511': { status: 'ISSUED', supporterId: 'alex' },
