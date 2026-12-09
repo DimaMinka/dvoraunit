@@ -94,6 +94,7 @@ export const FIXED_GEAR_STATUS: Partial<
 > = {
   'SQ-00': {
     2: { 'combatex-rf2-uniform': 'MISSING' },
+    3: { 'combatex-rf2-uniform': 'MISSING' },
   },
   'SQ-02': {
     1: {
