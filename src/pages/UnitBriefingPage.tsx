@@ -104,14 +104,6 @@ export default function UnitBriefingPage({
           </div>
 
           <div className="flex items-center gap-2">
-            <button
-              type="button"
-              onClick={scrollToReviews}
-              className="h-9 rounded-lg border border-[#4a4e52]/50 bg-[#1A1A19] px-3 text-xs font-medium text-[#c2c9bc] transition-colors hover:border-[#bccca1] hover:text-[#bccca1] cursor-pointer"
-            >
-              {t.headerReviewsBtn}
-            </button>
-
             <div
               className="flex h-9 items-center rounded-lg border border-[#4a4e52]/50 bg-[#1A1A19] p-0.5 text-xs font-semibold"
               role="group"
@@ -201,6 +193,13 @@ export default function UnitBriefingPage({
                   className="inline-flex min-h-[48px] items-center justify-center rounded-xl border border-[#4a4e52]/60 bg-[#121212]/80 backdrop-blur-sm px-5 text-sm font-medium text-[#e5e2e1] transition-colors hover:border-[#bccca1] hover:text-[#bccca1] cursor-pointer"
                 >
                   {t.heroSecondaryCta}
+                </button>
+                <button
+                  type="button"
+                  onClick={scrollToReviews}
+                  className="inline-flex min-h-[48px] items-center justify-center rounded-xl border border-[#4a4e52]/60 bg-[#121212]/80 backdrop-blur-sm px-5 text-sm font-medium text-[#c2c9bc] transition-colors hover:border-[#bccca1] hover:text-[#bccca1] cursor-pointer"
+                >
+                  {t.headerReviewsBtn}
                 </button>
               </div>
 
@@ -469,7 +468,9 @@ export default function UnitBriefingPage({
 
           <div className="grid gap-4 md:grid-cols-2">
             {t.reviews.map((review, idx) => {
-              const isLongReview = review.text.length > 260;
+              const isFullWidth =
+                review.text.length > 260 || review.videoLayout === 'full';
+              const isSideVideo = Boolean(review.video) && review.videoLayout === 'side';
               return (
                 <motion.article
                   key={review.id}
@@ -478,7 +479,7 @@ export default function UnitBriefingPage({
                   viewport={{ once: true, amount: 0.15 }}
                   transition={{ duration: 0.35, delay: idx * 0.05 }}
                   className={`rounded-2xl border border-[#4a4e52]/45 bg-[#1A1A19] p-4 sm:p-5 flex flex-col gap-3 ${
-                    isLongReview ? 'md:col-span-2' : ''
+                    isFullWidth ? 'md:col-span-2' : ''
                   }`}
                 >
                 <div className="flex items-start justify-between gap-3">
@@ -511,23 +512,33 @@ export default function UnitBriefingPage({
 
                 <div
                   className={
-                    review.video
-                      ? 'grid gap-4 md:grid-cols-[1fr_240px] md:items-start'
-                      : ''
+                    isSideVideo
+                      ? 'grid gap-4 md:grid-cols-[1fr_200px] md:items-start'
+                      : 'flex flex-col gap-3'
                   }
                 >
-                  <p className="whitespace-pre-line text-sm leading-snug text-[#c2c9bc] sm:leading-relaxed">
+                  <p className="whitespace-pre-line text-[15px] leading-snug text-[#c2c9bc] sm:text-base sm:leading-relaxed">
                     {review.text}
                   </p>
 
                   {review.video && (
-                    <div className="mx-auto w-full max-w-[240px] overflow-hidden rounded-xl border border-[#4a4e52]/40 bg-[#121212] aspect-[9/16]">
+                    <div
+                      className={
+                        isSideVideo
+                          ? 'mx-auto w-full max-w-[200px] overflow-hidden rounded-xl border border-[#4a4e52]/40 bg-[#121212] aspect-[9/16]'
+                          : 'w-full overflow-hidden rounded-xl border border-[#4a4e52]/40 bg-[#121212]'
+                      }
+                    >
                       <video
                         src={review.video}
                         controls
                         playsInline
                         preload="metadata"
-                        className="h-full w-full object-cover"
+                        className={
+                          isSideVideo
+                            ? 'h-full w-full object-cover'
+                            : 'max-h-[420px] w-full object-contain'
+                        }
                       />
                     </div>
                   )}
