@@ -453,17 +453,19 @@ export default function UnitBriefingPage({
           </div>
 
           <div className="grid gap-4 md:grid-cols-2">
-            {t.reviews.map((review, idx) => (
-              <motion.article
-                key={review.id}
-                initial={{ opacity: 0, y: 12 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.15 }}
-                transition={{ duration: 0.35, delay: idx * 0.05 }}
-                className={`rounded-2xl border border-[#4a4e52]/45 bg-[#1A1A19] p-4 sm:p-5 flex flex-col gap-3 ${
-                  idx === 0 ? 'md:col-span-2' : ''
-                }`}
-              >
+            {t.reviews.map((review, idx) => {
+              const isLongReview = review.text.length > 260;
+              return (
+                <motion.article
+                  key={review.id}
+                  initial={{ opacity: 0, y: 12 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, amount: 0.15 }}
+                  transition={{ duration: 0.35, delay: idx * 0.05 }}
+                  className={`rounded-2xl border border-[#4a4e52]/45 bg-[#1A1A19] p-4 sm:p-5 flex flex-col gap-3 ${
+                    isLongReview ? 'md:col-span-2' : ''
+                  }`}
+                >
                 <div className="flex items-start justify-between gap-3">
                   <div className="flex items-center gap-3 min-w-0">
                     {review.avatar ? (
@@ -496,7 +498,8 @@ export default function UnitBriefingPage({
                   {review.text}
                 </p>
               </motion.article>
-            ))}
+              );
+            })}
           </div>
         </section>
       </main>
