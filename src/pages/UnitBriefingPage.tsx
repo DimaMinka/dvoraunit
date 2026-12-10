@@ -501,6 +501,13 @@ export default function UnitBriefingPage({
         </section>
       </main>
 
+      <footer className="border-t border-[#4a4e52]/30 bg-[#121212]/80 px-4 py-6">
+        <div className="mx-auto flex max-w-5xl flex-col items-center justify-between gap-2 text-center text-xs text-[#8f9287] sm:flex-row sm:text-left">
+          <span>© {new Date().getFullYear()} {t.headerBrand}</span>
+          <span>{t.footerNote}</span>
+        </div>
+      </footer>
+
       <SupportModal
         isOpen={supportModalOpen}
         lang={lang}

@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { Check, Copy, Mail, MessageCircle, X } from 'lucide-react';
 import { SUPPORT_EMAIL } from '../../data/gearMock';
 import {
+  COORDINATOR_PHONE,
   SUPPORT_PAYMENT_SLOTS,
   UnitBriefingStrings,
 } from '../../i18n/unitBriefingUi';
@@ -30,7 +31,7 @@ export default function SupportModal({
       ? 'Привет! Увидел страницу DVORA UNIT и хочу помочь с экипировкой для ребят.'
       : 'Hi! I saw the DVORA UNIT page and would like to help equip the guys.';
 
-  const whatsappUrl = buildWhatsAppUrl(whatsappMessage);
+  const whatsappUrl = buildWhatsAppUrl(whatsappMessage, COORDINATOR_PHONE);
 
   const handleCopy = async (id: string, value: string) => {
     try {

@@ -10,18 +10,18 @@ export interface PaymentMethodSlot {
   placeholder?: boolean;
 }
 
+export const COORDINATOR_PHONE = '+972546885244';
+
 export const SUPPORT_PAYMENT_SLOTS: PaymentMethodSlot[] = [
   {
     id: 'bit',
     label: 'Bit / PayBox',
-    value: '+972-50-000-0000 (Coordinator)',
-    placeholder: true,
+    value: '+972 54-688-5244',
   },
   {
-    id: 'bank',
-    label: 'Bank Transfer (ILS)',
-    value: 'Bank / Branch / Account — ask coordinator',
-    placeholder: true,
+    id: 'paypal',
+    label: 'PayPal',
+    value: 'support@dvoraunit.co.il',
   },
 ];
 
@@ -104,6 +104,8 @@ export interface UnitBriefingStrings {
   modalCopyBtn: string;
   modalCopiedBtn: string;
   modalCloseBtn: string;
+
+  footerNote: string;
 }
 
 export const UNIT_BRIEFING_TEXT: Record<GearLang, UnitBriefingStrings> = {
@@ -278,6 +280,8 @@ export const UNIT_BRIEFING_TEXT: Record<GearLang, UnitBriefingStrings> = {
     modalCopyBtn: 'Copy',
     modalCopiedBtn: 'Copied',
     modalCloseBtn: 'Close',
+
+    footerNote: 'An initiative by one of the unit’s fighters who cares.',
   },
   ru: {
     headerBrand: 'DVORA UNIT',
@@ -450,5 +454,7 @@ export const UNIT_BRIEFING_TEXT: Record<GearLang, UnitBriefingStrings> = {
     modalCopyBtn: 'Копировать',
     modalCopiedBtn: 'Скопировано',
     modalCloseBtn: 'Закрыть',
+
+    footerNote: 'Инициатива одного из бойцов части, которому не всё равно.',
   },
 };
