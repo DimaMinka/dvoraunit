@@ -24,10 +24,19 @@ interface UnitBriefingPageProps {
 
 function getInitialBriefingLang(): GearLang {
   if (typeof window === 'undefined') return 'en';
+  const pathname = window.location.pathname.toLowerCase();
+  const hash = window.location.hash.toLowerCase();
+  if (pathname.includes('/mission/ru') || hash.includes('/mission/ru')) {
+    return 'ru';
+  }
+  if (pathname.includes('/mission/en') || hash.includes('/mission/en')) {
+    return 'en';
+  }
   const params = new URLSearchParams(window.location.search);
   const langParam = params.get('lang');
-  if (langParam === 'ru') return 'ru';
-  if (langParam === 'en') return 'en';
+  const ruParam = params.get('ru');
+  if (langParam === 'ru' || ruParam === '1') return 'ru';
+  if (langParam === 'en' || ruParam === '0') return 'en';
   if (typeof navigator !== 'undefined' && navigator.language?.startsWith('ru')) {
     return 'ru';
   }
@@ -45,6 +54,15 @@ export default function UnitBriefingPage({
   const handleLangChange = (nextLang: GearLang) => {
     setLang(nextLang);
     saveGearLang(nextLang);
+    if (typeof window !== 'undefined') {
+      try {
+        const url = new URL(window.location.href);
+        url.searchParams.set('lang', nextLang);
+        window.history.replaceState({}, '', url.toString());
+      } catch {
+        // Ignore history errors
+      }
+    }
   };
 
   const needsSummary = useMemo(() => {
