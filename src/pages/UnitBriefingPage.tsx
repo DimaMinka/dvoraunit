@@ -77,6 +77,13 @@ export default function UnitBriefingPage({
     }
   };
 
+  const scrollToReviews = () => {
+    const el = document.getElementById('unit-reviews');
+    if (el) {
+      el.scrollIntoView({ behavior: 'smooth' });
+    }
+  };
+
   return (
     <div className="grid-backdrop min-h-screen bg-[#121212] text-[#e5e2e1] selection:bg-[#bccca1] selection:text-[#121212]">
       {/* Sticky mobile-first header */}
@@ -97,6 +104,14 @@ export default function UnitBriefingPage({
           </div>
 
           <div className="flex items-center gap-2">
+            <button
+              type="button"
+              onClick={scrollToReviews}
+              className="h-9 rounded-lg border border-[#4a4e52]/50 bg-[#1A1A19] px-3 text-xs font-medium text-[#c2c9bc] transition-colors hover:border-[#bccca1] hover:text-[#bccca1] cursor-pointer"
+            >
+              {t.headerReviewsBtn}
+            </button>
+
             <div
               className="flex h-9 items-center rounded-lg border border-[#4a4e52]/50 bg-[#1A1A19] p-0.5 text-xs font-semibold"
               role="group"
@@ -442,7 +457,7 @@ export default function UnitBriefingPage({
         </section>
 
         {/* Supporter Reviews (Google Review style, no stars) */}
-        <section className="pt-10 md:pt-14">
+        <section id="unit-reviews" className="pt-10 md:pt-14 scroll-mt-16">
           <div className="mb-5 max-w-2xl">
             <h2 className="font-display text-2xl font-bold text-[#e5e2e1] sm:text-3xl">
               {t.reviewsTitle}
@@ -494,9 +509,29 @@ export default function UnitBriefingPage({
                   </span>
                 </div>
 
-                <p className="whitespace-pre-line text-sm leading-snug text-[#c2c9bc] sm:leading-relaxed">
-                  {review.text}
-                </p>
+                <div
+                  className={
+                    review.video
+                      ? 'grid gap-4 md:grid-cols-[1fr_240px] md:items-start'
+                      : ''
+                  }
+                >
+                  <p className="whitespace-pre-line text-sm leading-snug text-[#c2c9bc] sm:leading-relaxed">
+                    {review.text}
+                  </p>
+
+                  {review.video && (
+                    <div className="mx-auto w-full max-w-[240px] overflow-hidden rounded-xl border border-[#4a4e52]/40 bg-[#121212] aspect-[9/16]">
+                      <video
+                        src={review.video}
+                        controls
+                        playsInline
+                        preload="metadata"
+                        className="h-full w-full object-cover"
+                      />
+                    </div>
+                  )}
+                </div>
               </motion.article>
               );
             })}

@@ -27,6 +27,7 @@ export const SUPPORT_PAYMENT_SLOTS: PaymentMethodSlot[] = [
 
 export interface UnitBriefingStrings {
   headerBrand: string;
+  headerReviewsBtn: string;
   headerSupportBtn: string;
   backHome: string;
 
@@ -91,6 +92,7 @@ export interface UnitBriefingStrings {
     location: string;
     date: string;
     avatar?: string;
+    video?: string;
     initials: string;
     text: string;
   }[];
@@ -111,6 +113,7 @@ export interface UnitBriefingStrings {
 export const UNIT_BRIEFING_TEXT: Record<GearLang, UnitBriefingStrings> = {
   en: {
     headerBrand: 'DVORA UNIT',
+    headerReviewsBtn: 'Reviews',
     headerSupportBtn: 'Support',
     backHome: 'Home',
 
@@ -245,14 +248,6 @@ export const UNIT_BRIEFING_TEXT: Record<GearLang, UnitBriefingStrings> = {
         text: 'Somewhere in early November 2023, someone sent me Dima’s number with a short text: “the guys are in a tough spot.” In that first call everything clicked — the pub in Malkia I never got to visit, mutual friends, shared pain for our country. That very day the guys got what was vital for them, miraculously found in a single shop in Modi’in.\n\nBack then requests came in by the dozen, but the guys from Dvora were different. They knew exactly what they needed and why, and never asked for anything that wasn’t critical.\n\nThis bond has lasted three years now, and I’m glad I gained a true friend in November ’23 — someone I trust and would stand next to without a second thought. I hope one day our call starts not with “Are you back, everyone safe?” but with “Bro, need some AI advice.” I’m proud to have Dima and his guys from Dvora in my life. Thank you, and know that we remember you and what you do.',
       },
       {
-        id: 'alex-de',
-        name: 'Alex',
-        location: 'Germany',
-        date: 'Supporting since 2024',
-        initials: 'AL',
-        text: 'What stands out most about Dvora Unit is zero noise and 100% clarity. You know exactly which squad needs gear, why it’s needed, and you see it tracked in the system. Real people doing hard work on the northern border.',
-      },
-      {
         id: 'dave-ny',
         name: 'David',
         location: 'New York, USA',
@@ -266,8 +261,18 @@ export const UNIT_BRIEFING_TEXT: Record<GearLang, UnitBriefingStrings> = {
         name: 'Denis',
         location: 'Israel',
         date: 'Supporting since 2024',
+        avatar: '/mission/reviewer-denis.jpg',
         initials: 'DE',
-        text: 'These guys have been carrying an insane reserve load since October 7. Helping them with proper equipment is the least we can do from the home front. Always straight to the point, always grateful, always accountable.',
+        text: 'I’ve known Dima for many years — I used to live up north myself and know how things work there. We’ve always helped out, bringing different kinds of aid to the northern communities, and it wasn’t the first time when Dima reached out in spring 2026.\n\nThey were spending a month in one of the border villages, and he told me that because they didn’t have a proper carry bag, his squad’s drone often couldn’t even be taken out on missions. I didn’t think twice — ordered the bag right away and closed that request. They know exactly what they need and why, and wouldn’t ask without a real reason. I believe God is with them and we pray for the guys, but sometimes you just have to step up and do something yourself — that’s the strength of our people.',
+      },
+      {
+        id: 'alex-de',
+        name: 'Alex',
+        location: 'Germany',
+        date: 'Supporting since 2024',
+        video: '/mission/alex-thanks.mov',
+        initials: 'AL',
+        text: 'What stands out most about Dvora Unit is zero noise and 100% clarity. You know exactly which squad needs gear, why it’s needed, and you see it tracked in the system. Real people doing hard work on the northern border.',
       },
     ],
 
@@ -286,6 +291,7 @@ export const UNIT_BRIEFING_TEXT: Record<GearLang, UnitBriefingStrings> = {
   },
   ru: {
     headerBrand: 'DVORA UNIT',
+    headerReviewsBtn: 'Отзывы',
     headerSupportBtn: 'Помочь',
     backHome: 'На главную',
 
@@ -420,14 +426,6 @@ export const UNIT_BRIEFING_TEXT: Record<GearLang, UnitBriefingStrings> = {
         text: 'Где-то в начале ноября 2023 мне скинули телефон Димы и коротким текстом: «у ребят жопа». И в разговоре срослось многое: паб в Малкии, где я не успел побывать, общие знакомые, общая боль за нашу страну. В тот день ребята получили то, что им было жизненно важно и было чудом найдено в одном магазине в Модиине.\n\nВ то время просьбы шли десятками, но парни из Дворы отличались от многих. Они знали, что им нужно, для чего, и никогда не просили помочь с чем-то, что им не было критично.\n\nЭта связь идёт уже три года, и я рад тому, что мне довелось тогда, в ноябре 23-го, приобрести друга — одного из тех людей, кому я доверяю и с которым встану рядом, не задумываясь ни минуты. Надеюсь, что когда-то разговор начнётся не с «Вернулись, все целы?», а с «Бро, нужен совет по AI». Я горжусь тем, что в моей жизни появился Дима и его парни из Дворы. Спасибо вам и знайте, что мы помним о вас и о том, что вы делаете.',
       },
       {
-        id: 'alex-de',
-        name: 'Алекс',
-        location: 'Германия',
-        date: 'С нами с 2024',
-        initials: 'АЛ',
-        text: 'Больше всего в Dvora Unit цепляет отсутствие лишнего шума и полная ясность. Всегда понятно, что именно нужно бойцам, зачем это в поле, и всё честно отмечается в системе. Настоящие ребята, которые делают тяжёлую работу на севере.',
-      },
-      {
         id: 'dave-ny',
         name: 'Давид',
         location: 'Нью-Йорк, США',
@@ -441,8 +439,18 @@ export const UNIT_BRIEFING_TEXT: Record<GearLang, UnitBriefingStrings> = {
         name: 'Денис',
         location: 'Израиль',
         date: 'С нами с 2024',
+        avatar: '/mission/reviewer-denis.jpg',
         initials: 'ДН',
-        text: 'Ребята тянут огромную нагрузку с 7 октября. Помочь им с нормальной экипировкой — это минимум, который мы можем сделать в тылу. Всегда чётко, по делу и с полной отдачей.',
+        text: 'С Димой я знаком уже много лет — сам жил на севере и знаю, как там всё устроено. Я всегда ему помогал, мы возили в приграничные поселения разную помощь, и весной 2026 года Дима обратился снова.\n\nОни как раз провели месяц в одной из деревень, и он рассказал, что из-за отсутствия подходящей сумки дрон его отряда часто просто не используется на вылазках. Я не раздумывая заказал ему сумку и сразу закрыл этот запрос — ребята точно знают, что им нужно и почему, и просто так не попросили бы. Я верю, что с ними Бог, мы молимся за них, но иногда нужно просто взять и самим что-то сделать — в этом сила нашего народа.',
+      },
+      {
+        id: 'alex-de',
+        name: 'Алекс',
+        location: 'Германия',
+        date: 'С нами с 2024',
+        video: '/mission/alex-thanks.mov',
+        initials: 'АЛ',
+        text: 'Больше всего в Dvora Unit цепляет отсутствие лишнего шума и полная ясность. Всегда понятно, что именно нужно бойцам, зачем это в поле, и всё честно отмечается в системе. Настоящие ребята, которые делают тяжёлую работу на севере.',
       },
     ],
 
