@@ -78,7 +78,7 @@ export default function UnitBriefingPage({
   };
 
   return (
-    <div className="min-h-screen bg-[#121212] text-[#e5e2e1] selection:bg-[#bccca1] selection:text-[#121212]">
+    <div className="grid-backdrop min-h-screen bg-[#121212] text-[#e5e2e1] selection:bg-[#bccca1] selection:text-[#121212]">
       {/* Sticky mobile-first header */}
       <header className="sticky top-0 z-30 border-b border-[#4a4e52]/30 bg-[#121212]/90 backdrop-blur-md">
         <div className="mx-auto flex max-w-5xl items-center justify-between px-4 py-3">
