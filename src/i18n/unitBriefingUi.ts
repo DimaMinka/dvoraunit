@@ -308,7 +308,7 @@ export const UNIT_BRIEFING_TEXT: Record<GearLang, UnitBriefingStrings> = {
     heroPhotoAlt: 'Боец в технике на закате',
 
     idfBadgeLabel: 'Проверенная часть',
-    idfBadgeTitle: 'Публикация о нас на официальном сайте ЦАХАЛа',
+    idfBadgeTitle: 'Статья о нас на сайте ЦАХАЛа',
     idfBadgeAction: 'Читать статью (idf.il)',
 
     metricsTitle: 'Насколько тяжело мы работаем',
