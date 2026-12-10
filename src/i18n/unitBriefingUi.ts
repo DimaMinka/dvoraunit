@@ -254,11 +254,11 @@ export const UNIT_BRIEFING_TEXT: Record<GearLang, UnitBriefingStrings> = {
       },
       {
         id: 'dave-ny',
-        name: 'Dave',
+        name: 'David',
         location: 'New York, USA',
         date: 'Supporting since 2024',
         initials: 'DA',
-        text: 'Being far away in New York, you always want to be sure your help actually reaches the fighters on the ground. With Dvora there’s no middleman fog — direct contact, clear needs, and guys who put in their own 50% for quality kit.',
+        text: 'I worked with Dima before the war, and since then he has spent almost all his time on reserve duty (miluim). When he reached out for help buying uniforms for a few guys in his unit, I tried rallying other supporters around me — honestly, people simply couldn’t believe that soldiers aren’t issued everything they need.\n\nBut I know Dima well. He left his job, his home, and his family, and for years now has been doing whatever is needed up north. Years of friendship and trust mean I know firsthand what he is giving to the country. So I didn’t wait for anyone else — I stepped in to help Dima and his fighters with the gear, and got a clear report and heartfelt thanks in return.',
       },
       {
         id: 'denis-il',
@@ -428,11 +428,11 @@ export const UNIT_BRIEFING_TEXT: Record<GearLang, UnitBriefingStrings> = {
       },
       {
         id: 'dave-ny',
-        name: 'Дейв',
+        name: 'Давид',
         location: 'Нью-Йорк, США',
         date: 'С нами с 2024',
-        initials: 'ДЕ',
-        text: 'Когда ты далеко, в Нью-Йорке, важнее всего быть уверенным, что помощь доходит прямо до бойцов. С Дворой нет никаких посредников — прямой контакт, понятные запросы и ребята, которые сами вкладывают 50% ради качественного снаряжения.',
+        initials: 'ДА',
+        text: 'Я работал с Димой ещё до войны, но с тех пор он почти всё время проводит в резерве (милуим). Когда он обратился за помощью с покупкой формы для нескольких ребят, я попробовал подключить знакомых и найти ещё саппортеров — но люди просто не верят, что бойцам в армии не выдают всё, что им положено.\n\nНо я-то точно знаю: Дима оставил работу, дом, семью и уже несколько лет делает на севере всё, что нужно. За нашими плечами годы дружбы и доверия, и я по-настоящему ценю его вклад в страну. Поэтому не стал никого ждать — помог Диме и его бойцам со сбором, а в ответ получил чёткий отчёт и искреннюю благодарность.',
       },
       {
         id: 'denis-il',
