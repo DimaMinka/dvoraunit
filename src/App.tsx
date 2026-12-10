@@ -8,6 +8,7 @@ import MissionPrepPage from "./pages/MissionPrepPage";
 import PatchOrderPage from "./pages/PatchOrderPage";
 import GearPage from "./pages/GearPage";
 import SupportersPage from "./pages/SupportersPage";
+import UnitBriefingPage from "./pages/UnitBriefingPage";
 import { CURRENCY_SYMBOL, MOCK_GEAR_CATALOG } from "./data/gearMock";
 import { SUPPORTERS_LIST } from "./data/supportersMock";
 import { GearLang } from "./i18n/gearUi";
@@ -51,6 +52,9 @@ export default function App() {
     if (path.includes("/supporters") || hash.includes("/supporters")) {
       return "/supporters";
     }
+    if (path.includes("/mission") || hash.includes("/mission")) {
+      return "/mission";
+    }
     return "/";
   });
 
@@ -67,6 +71,8 @@ export default function App() {
         setCurrentPath("/gear");
       } else if (path.includes("/supporters") || hash.includes("/supporters")) {
         setCurrentPath("/supporters");
+      } else if (path.includes("/mission") || hash.includes("/mission")) {
+        setCurrentPath("/mission");
       } else {
         setCurrentPath("/");
       }
@@ -138,6 +144,11 @@ export default function App() {
         }
       />
     );
+  }
+
+  // Direct link /mission — Unit Briefing landing page (not listed in main nav)
+  if (currentPath === "/mission") {
+    return <UnitBriefingPage onBackToMain={() => navigateTo("/")} />;
   }
 
   return (
