@@ -45,6 +45,11 @@ export const SUPPORTERS_LIST: SupporterRecord[] = [
       'gatorz-eyewear',
       'multimission-vest',
       'marom-dolphin-pouch',
+      'reflex-rifle-sling',
+      'lowa-zephyr-mk2-boots',
+      'imi-mlok-handguard',
+      'storm-suit-em',
+      'kiro-cp30-stock',
     ],
   },
   {

@@ -99,7 +99,7 @@ export const FIXED_GEAR_STATUS: Partial<
   'SQ-02': {
     1: {
       'uniform-511': { status: 'ISSUED', supporterId: 'alex' },
-      'lowa-zephyr-boots': 'MISSING',
+      'lowa-zephyr-mk2-boots': { status: 'ISSUED', supporterId: 'alex' },
     },
   },
   'SQ-03': {
@@ -142,7 +142,7 @@ export const FIXED_GEAR_STATUS: Partial<
       'patches-numbered': 'ISSUED',
       'gatorz-eyewear': { status: 'ISSUED', supporterId: 'ilya' },
       'marom-atlas-55': { status: 'ISSUED', supporterId: 'denis' },
-      'imi-mlok-handguard': 'MISSING',
+      'imi-mlok-handguard': { status: 'ISSUED', supporterId: 'alex' },
     },
     9: {
       'patches-numbered': 'ISSUED',
@@ -158,11 +158,12 @@ export const FIXED_GEAR_STATUS: Partial<
       'tactical-tshirt': { status: 'ISSUED', supporterId: 'ilya' },
       'boots-511-xprt': { status: 'ISSUED', supporterId: 'ilya' },
       'boots-merrell-moab': { status: 'ISSUED', supporterId: 'ilya' },
-      'storm-suit-em': 'MISSING',
+      'reflex-rifle-sling': { status: 'ISSUED', supporterId: 'alex' },
+      'storm-suit-em': { status: 'ISSUED', supporterId: 'alex' },
     },
     10: {
       'imi-mlok-handguard': 'MISSING',
-      'kiro-cp30-stock': 'MISSING',
+      'kiro-cp30-stock': { status: 'ISSUED', supporterId: 'alex' },
       'magpul-mlok-handstop': 'MISSING',
       'gbrs-riser-mount': 'MISSING',
       'zerodark-z101-sling': 'MISSING',
@@ -323,7 +324,7 @@ export const MOCK_GEAR_CATALOG: MockGearItem[] = [
     title: 'RE-FLEX3D™ RIFLE SLING',
     shortHeaderTitle: 'RIFLE SLING',
     type: 'numbered',
-    active: false,
+    active: true,
     unitPrice: 0,
     raisedAmount: 0,
     productLinks: [
@@ -517,7 +518,7 @@ export const MOCK_GEAR_CATALOG: MockGearItem[] = [
     shortHeaderTitle: 'IMI M-LOK',
     type: 'placeholder',
     active: true,
-    unitPrice: 900,
+    unitPrice: 980,
     raisedAmount: 0,
     productLinks: [
       {
@@ -601,18 +602,18 @@ export const MOCK_GEAR_CATALOG: MockGearItem[] = [
     donateUrl: `mailto:${SUPPORT_EMAIL}`,
   },
   {
-    id: 'lowa-zephyr-boots',
+    id: 'lowa-zephyr-mk2-boots',
     category: 'UNIFORM',
-    title: 'LOWA ZEPHYR MID GTX BOOTS',
-    shortHeaderTitle: 'LOWA ZEPHYR',
+    title: 'LOWA ZEPHYR MK2 MID BOOTS',
+    shortHeaderTitle: 'ZEPHYR MK2',
     type: 'placeholder',
     active: true,
-    unitPrice: 850,
+    unitPrice: 780,
     raisedAmount: 0,
     productLinks: [
       {
         label: 'NERIA-DAVID',
-        url: 'https://neria-david.co.il/product/%D7%A0%D7%A2%D7%9C%D7%99-%D7%9C%D7%95%D7%90%D7%94-%D7%98%D7%A7%D7%98%D7%99%D7%95%D7%AA-lowa-zephyr-mid-gtx/',
+        url: 'https://neria-david.co.il/',
       },
     ],
     gallery: [],
