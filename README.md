@@ -105,6 +105,7 @@ Mobile-first (`390px`) equipment tracking and fighter self-reporting module runn
 Transparent donor ledger synchronized with `/gear` via `FIXED_GEAR_STATUS` (`src/lib/supportersSync.ts`):
 
 * **Top 3 & All Supporters:** Dynamic totals in `₪` calculated from issued gear (`unitPrice × issued operators`) plus direct cash contributions (`cashContributionIls`).
+* **High Priority (`HighPrioritySection.tsx`):** Supporter-friendly amber-accented zone placed directly after Top 3, configured via `HIGH_PRIORITY_ITEMS` in `src/data/supportersMock.ts` (human-readable EN/RU labels + optional `squads` filter). Aggregates duplicate `'MISSING'` requests with `×N` badges, category tags, compact squad summary, store links, and 1-tap WhatsApp sponsorship priced per unit (`₪/ea`).
 * **Active Requests (`ActiveRequestsSection.tsx`):** Live list of unfulfilled `'MISSING'` gear requests from operators (`SQ-07 #05`, `SQ-07 #07`, `SQ-07 #10`, `SQ-02 #01`, etc.) with store links and 1-tap WhatsApp sponsorship (single item or full kit).
 * **Supporter Drill-down (`/supporters?id=...`):** Shows funded equipment and the exact operators who received it.
 
