@@ -38,6 +38,11 @@ export const HIGH_PRIORITY_ITEMS: HighPriorityConfig[] = [
     label: 'Rifle Bipod',
     labelRu: 'Сошки для винтовки',
   },
+  {
+    itemId: 'lowa-zephyr-mk2-boots',
+    label: 'Lowa Zephyr MK2 Boots',
+    labelRu: 'Ботинки Lowa Zephyr MK2',
+  },
 ];
 
 export const SUPPORTERS_LIST: SupporterRecord[] = [
