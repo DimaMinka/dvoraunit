@@ -34,16 +34,6 @@ export const HIGH_PRIORITY_ITEMS: HighPriorityConfig[] = [
     labelRu: 'Цевьё M-LOK',
   },
   {
-    itemId: 'uniform-511',
-    label: '5.11 Tactical Uniform',
-    labelRu: 'Тактическая форма 5.11',
-  },
-  {
-    itemId: 'gbrs-riser-mount',
-    label: 'Optic Riser Mount',
-    labelRu: 'Крепление оптики',
-  },
-  {
     itemId: 'magpul-moe-qd-bipod',
     label: 'Rifle Bipod',
     labelRu: 'Сошки для винтовки',
