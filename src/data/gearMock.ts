@@ -220,6 +220,9 @@ export const FIXED_SIZES: Partial<
     9: { shirtSize: 'M', pantsWaist: 30, pantsInseam: 32, rf2ShirtSize: 'M', rf2PantsSize: 'M' },
     10: { shirtSize: 'XXL', pantsWaist: 40, pantsInseam: 30, rf2ShirtSize: 'EE', rf2PantsSize: 'EE' },
   },
+  'SQ-07': {
+    4: { shirtSize: 'S', pantsWaist: 32, pantsInseam: 32 },
+  },
 };
 
 export const MOCK_GEAR_CATALOG: MockGearItem[] = [
