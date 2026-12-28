@@ -29,6 +29,11 @@ export const HIGH_PRIORITY_ITEMS: HighPriorityConfig[] = [
     labelRu: 'Боевая форма RF2',
   },
   {
+    itemId: 'imi-mlok-handguard',
+    label: 'M-LOK Handguard',
+    labelRu: 'Цевьё M-LOK',
+  },
+  {
     itemId: 'uniform-511',
     label: '5.11 Tactical Uniform',
     labelRu: 'Тактическая форма 5.11',
