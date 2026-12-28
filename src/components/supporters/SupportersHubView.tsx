@@ -5,11 +5,13 @@ import { SupporterRecord } from '../../data/supportersMock';
 import { isLangToggleEnabled } from '../../lib/gearStorage';
 import { GearLang } from '../../i18n/gearUi';
 import { SupportersUiStrings } from '../../i18n/supportersUi';
-import { ActiveGearRequest } from '../../lib/supportersSync';
+import { ActiveGearRequest, HighPriorityItem } from '../../lib/supportersSync';
 import ActiveRequestsSection from './ActiveRequestsSection';
+import HighPrioritySection from './HighPrioritySection';
 
 interface SupportersHubViewProps {
   supporters: SupporterRecord[];
+  highPriorityItems: HighPriorityItem[];
   activeRequests: ActiveGearRequest[];
   lang: GearLang;
   t: SupportersUiStrings;
@@ -21,6 +23,7 @@ interface SupportersHubViewProps {
 
 export default function SupportersHubView({
   supporters,
+  highPriorityItems,
   activeRequests,
   lang,
   t,
@@ -180,6 +183,9 @@ export default function SupportersHubView({
               </div>
             )}
           </section>
+
+          {/* High Priority Items */}
+          <HighPrioritySection items={highPriorityItems} lang={lang} t={t} />
 
           {/* Active Fighter Requests */}
           <ActiveRequestsSection requests={activeRequests} t={t} />

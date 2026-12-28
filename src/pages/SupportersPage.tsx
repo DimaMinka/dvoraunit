@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react';
 import SupporterDetailView from '../components/supporters/SupporterDetailView';
 import SupportersHubView from '../components/supporters/SupportersHubView';
 import { MOCK_GEAR_CATALOG } from '../data/gearMock';
-import { SUPPORTERS_LIST } from '../data/supportersMock';
+import { HIGH_PRIORITY_ITEMS, SUPPORTERS_LIST } from '../data/supportersMock';
 import { GearLang } from '../i18n/gearUi';
 import { SUPPORTERS_UI_TEXT } from '../i18n/supportersUi';
 import { AllSquadsState } from '../lib/gearInventory';
@@ -13,6 +13,7 @@ import {
 } from '../lib/gearStorage';
 import {
   getActiveGearRequests,
+  getHighPriorityItems,
   getSupporterGearItems,
   resolveSupportersWithDynamicTotals,
 } from '../lib/supportersSync';
@@ -58,6 +59,10 @@ export default function SupportersPage({
   const sortedSupporters = resolveSupportersWithDynamicTotals(
     SUPPORTERS_LIST,
     allSquadsState,
+    MOCK_GEAR_CATALOG,
+  );
+  const highPriorityItems = getHighPriorityItems(
+    HIGH_PRIORITY_ITEMS,
     MOCK_GEAR_CATALOG,
   );
   const activeRequests = getActiveGearRequests(MOCK_GEAR_CATALOG);
@@ -106,6 +111,7 @@ export default function SupportersPage({
   return (
     <SupportersHubView
       supporters={sortedSupporters}
+      highPriorityItems={highPriorityItems}
       activeRequests={activeRequests}
       lang={lang}
       t={t}
