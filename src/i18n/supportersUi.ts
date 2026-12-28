@@ -20,6 +20,9 @@ export interface SupportersUiStrings {
   soonBadge: string;
   activeBadge: string;
   backToGear: string;
+  // High Priority
+  highPriorityTitle: string;
+  eachShort: string;
   // Active Requests
   activeRequestsTitle: string;
   operatorsUnit: string;
@@ -50,6 +53,8 @@ export const SUPPORTERS_UI_TEXT: Record<GearLang, SupportersUiStrings> = {
     soonBadge: 'SOON',
     activeBadge: 'ACTIVE',
     backToGear: 'OPEN GEAR SUPPLY →',
+    highPriorityTitle: '// HIGH PRIORITY',
+    eachShort: ' / EA',
     activeRequestsTitle: '// ACTIVE REQUESTS',
     operatorsUnit: 'OPERATORS',
     itemsShort: 'ITEMS',
@@ -77,6 +82,8 @@ export const SUPPORTERS_UI_TEXT: Record<GearLang, SupportersUiStrings> = {
     soonBadge: 'СКОРО',
     activeBadge: 'АКТИВНО',
     backToGear: 'ПЕРЕЙТИ В /GEAR →',
+    highPriorityTitle: '// ВЫСОКИЙ ПРИОРИТЕТ',
+    eachShort: ' / ШТ',
     activeRequestsTitle: '// АКТИВНЫЕ ЗАПРОСЫ БОЙЦОВ',
     operatorsUnit: 'БОЙЦОВ',
     itemsShort: 'ПОЗ.',
