@@ -136,13 +136,17 @@ export const FIXED_GEAR_STATUS: Partial<
   },
   'SQ-07': {
     1: { 'patches-numbered': 'ISSUED' },
-    3: { 'uniform-511': 'MISSING' },
+    3: {
+      'uniform-511': 'MISSING',
+      'magpul-moe-qd-bipod': 'MISSING',
+    },
     5: { 'uniform-511': 'MISSING' },
     7: {
       'patches-numbered': 'ISSUED',
       'gatorz-eyewear': { status: 'ISSUED', supporterId: 'ilya' },
       'marom-atlas-55': { status: 'ISSUED', supporterId: 'denis' },
       'imi-mlok-handguard': { status: 'ISSUED', supporterId: 'alex' },
+      'magpul-moe-qd-bipod': 'MISSING',
     },
     9: {
       'patches-numbered': 'ISSUED',
@@ -160,6 +164,7 @@ export const FIXED_GEAR_STATUS: Partial<
       'boots-merrell-moab': { status: 'ISSUED', supporterId: 'ilya' },
       'reflex-rifle-sling': { status: 'ISSUED', supporterId: 'alex' },
       'storm-suit-em': { status: 'ISSUED', supporterId: 'alex' },
+      'magpul-moe-qd-bipod': 'MISSING',
     },
     10: {
       'imi-mlok-handguard': 'MISSING',
@@ -654,6 +659,24 @@ export const MOCK_GEAR_CATALOG: MockGearItem[] = [
         imageUrl: '/combatex-rf2-pants.jpg',
       },
     ],
+    donateUrl: `mailto:${SUPPORT_EMAIL}`,
+  },
+  {
+    id: 'magpul-moe-qd-bipod',
+    category: 'WEAPONS',
+    title: 'MAGPUL MOE QD M-LOK BIPOD',
+    shortHeaderTitle: 'MOE QD BIPOD',
+    type: 'placeholder',
+    active: true,
+    unitPrice: 580,
+    raisedAmount: 0,
+    productLinks: [
+      {
+        label: 'ELEVEN-PRO',
+        url: 'https://www.eleven.pro/product/%D7%93%D7%95%D7%A8%D7%92%D7%9C%D7%99-mlok-moe-qd-eleven-pro-magpul/',
+      },
+    ],
+    gallery: [],
     donateUrl: `mailto:${SUPPORT_EMAIL}`,
   },
 ];
