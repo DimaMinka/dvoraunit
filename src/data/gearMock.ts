@@ -113,9 +113,12 @@ export const FIXED_GEAR_STATUS: Partial<
     8: {
       'combatex-rf2-uniform': 'MISSING',
       'uniform-511': 'MISSING',
+    },
+    9: {
+      'combatex-rf2-uniform': 'MISSING',
+      'uniform-511': 'MISSING',
       'gbrs-riser-mount': 'MISSING',
     },
-    9: { 'combatex-rf2-uniform': 'MISSING', 'uniform-511': 'MISSING' },
     10: { 'combatex-rf2-uniform': 'MISSING', 'uniform-511': 'MISSING' },
   },
   'SQ-05': {
