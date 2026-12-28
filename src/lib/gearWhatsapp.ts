@@ -6,7 +6,7 @@ import {
   getItemStatus,
 } from './gearInventory';
 import { WHATSAPP_NUMBER } from './patchOrder';
-import { ActiveGearRequest } from './supportersSync';
+import { ActiveGearRequest, HighPriorityItem } from './supportersSync';
 
 /**
  * Single-fighter self-report line for 1-tap WhatsApp send.
@@ -117,6 +117,21 @@ export function buildSponsorRequestMessage(
     ...itemNames,
     `TOTAL: ${CURRENCY_SYMBOL}${request.totalIls.toLocaleString('en-US')}`,
   ].join('\n');
+}
+
+export function buildHighPriorityMessage(entry: HighPriorityItem): string {
+  const pricePart =
+    entry.unitPrice > 0
+      ? `, ${CURRENCY_SYMBOL}${entry.unitPrice.toLocaleString('en-US')}/unit`
+      : '';
+  const lines = [
+    `DVORA // HIGH PRIORITY`,
+    `ITEM: ${entry.label} (1+ of ${entry.quantity} needed${pricePart})`,
+  ];
+  if (entry.squads.length > 0) {
+    lines.push(`SQUADS: ${entry.squads.join(', ')}`);
+  }
+  return lines.join('\n');
 }
 
 export function buildWhatsAppUrl(

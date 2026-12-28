@@ -2,11 +2,12 @@ import { getSquadCallsign } from '../data/gearCallsigns';
 import {
   CURRENCY_SYMBOL,
   FIXED_GEAR_STATUS,
+  GearCategory,
   MockGearItem,
   SQUADS,
   SquadId,
 } from '../data/gearMock';
-import { SupporterRecord } from '../data/supportersMock';
+import { HighPriorityConfig, SupporterRecord } from '../data/supportersMock';
 import {
   AllSquadsState,
   getFixedItemStatus,
@@ -20,6 +21,17 @@ export interface ActiveGearRequest {
   callsign: string;
   items: MockGearItem[];
   totalIls: number;
+}
+
+export interface HighPriorityItem {
+  itemId: string;
+  label: string;
+  labelRu: string;
+  category: GearCategory;
+  quantity: number;
+  squads: SquadId[];
+  unitPrice: number;
+  productUrl?: string;
 }
 
 export interface IssuedFighterRef {
@@ -131,6 +143,57 @@ export function getActiveGearRequests(
   }
 
   return requests;
+}
+
+export function getHighPriorityItems(
+  configs: HighPriorityConfig[],
+  catalog: MockGearItem[],
+): HighPriorityItem[] {
+  const byId = new Map(catalog.map((item) => [item.id, item]));
+  const results: HighPriorityItem[] = [];
+
+  for (const config of configs) {
+    const item = byId.get(config.itemId);
+    if (!item) continue;
+
+    const targetSquads = config.squads?.length ? config.squads : SQUADS;
+    let quantity = 0;
+    const squadsWithMissing: SquadId[] = [];
+
+    for (const squadId of targetSquads) {
+      const squadFixed = FIXED_GEAR_STATUS[squadId];
+      if (!squadFixed) continue;
+
+      let squadHasMissing = false;
+      for (const slotKey of Object.keys(squadFixed)) {
+        const slot = Number(slotKey);
+        if (!Number.isInteger(slot)) continue;
+        if (getFixedItemStatus(squadId, slot, config.itemId) === 'MISSING') {
+          quantity += 1;
+          squadHasMissing = true;
+        }
+      }
+
+      if (squadHasMissing && !squadsWithMissing.includes(squadId)) {
+        squadsWithMissing.push(squadId);
+      }
+    }
+
+    if (quantity === 0) continue;
+
+    results.push({
+      itemId: item.id,
+      label: config.label?.trim() || item.shortHeaderTitle || item.title,
+      labelRu: config.labelRu?.trim() || config.label?.trim() || item.shortHeaderTitle || item.title,
+      category: item.category,
+      quantity,
+      squads: squadsWithMissing,
+      unitPrice: item.unitPrice,
+      productUrl: item.productLinks[0]?.url,
+    });
+  }
+
+  return results;
 }
 
 export function getSupporterGearItems(

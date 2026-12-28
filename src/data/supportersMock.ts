@@ -1,3 +1,5 @@
+import { SquadId } from './gearMock';
+
 export interface SupporterRecord {
   id: string;
   name: string;
@@ -10,6 +12,38 @@ export interface SupporterRecord {
   issuedItemsCount?: number;
   gearItemIds: string[];
 }
+
+export interface HighPriorityConfig {
+  itemId: string;
+  /** Human-readable short label (falls back to item.shortHeaderTitle) */
+  label?: string;
+  labelRu?: string;
+  /** Optional squad filter (when omitted, includes all squads with MISSING status) */
+  squads?: SquadId[];
+}
+
+export const HIGH_PRIORITY_ITEMS: HighPriorityConfig[] = [
+  {
+    itemId: 'combatex-rf2-uniform',
+    label: 'Combat Uniform RF2',
+    labelRu: 'Боевая форма RF2',
+  },
+  {
+    itemId: 'uniform-511',
+    label: '5.11 Tactical Uniform',
+    labelRu: 'Тактическая форма 5.11',
+  },
+  {
+    itemId: 'gbrs-riser-mount',
+    label: 'Optic Riser Mount',
+    labelRu: 'Крепление оптики',
+  },
+  {
+    itemId: 'magpul-moe-qd-bipod',
+    label: 'Rifle Bipod',
+    labelRu: 'Сошки для винтовки',
+  },
+];
 
 export const SUPPORTERS_LIST: SupporterRecord[] = [
   {
