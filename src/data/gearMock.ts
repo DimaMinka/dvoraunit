@@ -140,6 +140,11 @@ export const FIXED_GEAR_STATUS: Partial<
       'uniform-511': 'MISSING',
       'magpul-moe-qd-bipod': 'MISSING',
     },
+    4: {
+      'lowa-zephyr-mk2-boots': 'MISSING',
+      'g3-combat-uniform': 'MISSING',
+      'kiro-cp30-stock': 'MISSING',
+    },
     5: { 'uniform-511': 'MISSING' },
     7: {
       'patches-numbered': 'ISSUED',
@@ -674,6 +679,24 @@ export const MOCK_GEAR_CATALOG: MockGearItem[] = [
       {
         label: 'ELEVEN-PRO',
         url: 'https://www.eleven.pro/product/%D7%93%D7%95%D7%A8%D7%92%D7%9C%D7%99-mlok-moe-qd-eleven-pro-magpul/',
+      },
+    ],
+    gallery: [],
+    donateUrl: `mailto:${SUPPORT_EMAIL}`,
+  },
+  {
+    id: 'g3-combat-uniform',
+    category: 'UNIFORM',
+    title: 'G3 COMBAT UNIFORM',
+    shortHeaderTitle: 'G3 UNIFORM',
+    type: 'sized',
+    active: true,
+    unitPrice: 950,
+    raisedAmount: 0,
+    productLinks: [
+      {
+        label: 'NERIA-DAVID',
+        url: 'https://neria-david.co.il/product/%D7%91%D7%99%D7%92%D7%95%D7%93-%D7%98%D7%A7%D7%98%D7%99/',
       },
     ],
     gallery: [],
