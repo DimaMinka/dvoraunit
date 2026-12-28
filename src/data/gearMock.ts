@@ -199,6 +199,7 @@ export interface FixedSizeEntry {
   pantsInseam: PantsInseam;
   rf2ShirtSize?: Rf2ShirtSize;
   rf2PantsSize?: Rf2PantsSize;
+  bootSize?: number;
 }
 
 export const FIXED_SIZES: Partial<
@@ -221,7 +222,7 @@ export const FIXED_SIZES: Partial<
     10: { shirtSize: 'XXL', pantsWaist: 40, pantsInseam: 30, rf2ShirtSize: 'EE', rf2PantsSize: 'EE' },
   },
   'SQ-07': {
-    4: { shirtSize: 'S', pantsWaist: 32, pantsInseam: 32 },
+    4: { shirtSize: 'S', pantsWaist: 32, pantsInseam: 32, bootSize: 43 },
   },
 };
 
