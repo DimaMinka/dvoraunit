@@ -222,7 +222,7 @@ export const FIXED_SIZES: Partial<
     10: { shirtSize: 'XXL', pantsWaist: 40, pantsInseam: 30, rf2ShirtSize: 'EE', rf2PantsSize: 'EE' },
   },
   'SQ-07': {
-    4: { shirtSize: 'S', pantsWaist: 32, pantsInseam: 32, bootSize: 43 },
+    4: { shirtSize: 'S', pantsWaist: 32, pantsInseam: 32, bootSize: 43.5 },
   },
 };
 
@@ -627,7 +627,7 @@ export const MOCK_GEAR_CATALOG: MockGearItem[] = [
     productLinks: [
       {
         label: 'NERIA-DAVID',
-        url: 'https://neria-david.co.il/',
+        url: 'https://neria-david.co.il/product/%D7%A0%D7%A2%D7%9C%D7%99-%D7%9C%D7%95%D7%90%D7%94-%D7%98%D7%A7%D7%98%D7%99%D7%95%D7%AA-lowa-zephyr-mk2-mid-%D7%9C%D7%9C%D7%90-%D7%92%D7%95%D7%A8%D7%98%D7%A7%D7%A1/',
       },
     ],
     gallery: [],
