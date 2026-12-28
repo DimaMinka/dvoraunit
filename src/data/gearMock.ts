@@ -706,4 +706,22 @@ export const MOCK_GEAR_CATALOG: MockGearItem[] = [
     gallery: [],
     donateUrl: `mailto:${SUPPORT_EMAIL}`,
   },
+  {
+    id: 'g4-combat-uniform',
+    category: 'UNIFORM',
+    title: 'G4 COMBAT UNIFORM',
+    shortHeaderTitle: 'G4 UNIFORM',
+    type: 'sized',
+    active: true,
+    unitPrice: 850,
+    raisedAmount: 0,
+    productLinks: [
+      {
+        label: 'NERIA-DAVID',
+        url: 'https://neria-david.co.il/product/%D7%A1%D7%98-%D7%9E%D7%93%D7%99%D7%9D-%D7%98%D7%A7%D7%98%D7%99-g4-%D7%A2%D7%9E%D7%99%D7%93%D7%99%D7%9D-%D7%9C%D7%90%D7%A9/',
+      },
+    ],
+    gallery: [],
+    donateUrl: `mailto:${SUPPORT_EMAIL}`,
+  },
 ];
